@@ -4,6 +4,7 @@ import android.content.Intent
 import android.os.Bundle
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 /** The helper's hand-off to Dashwheel across the activity manager's releases (SystemDisplayHelper). */
@@ -87,4 +88,11 @@ class SystemDisplayHelperTest {
         assertEquals(flags or (1 shl 10), SystemDisplayHelper.systemFlags(30, flags))
         assertEquals(flags or (1 shl 10), SystemDisplayHelper.systemFlags(35, flags))
     }
+
+    @Test
+    fun exemptHiddenApisIsSafeOnTheJvm() {
+        // On the JVM this just returns; it must not throw (the helper calls it at start).
+        SystemDisplayHelper.exemptHiddenApis()
+    }
+
 }

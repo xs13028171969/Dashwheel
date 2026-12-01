@@ -17,10 +17,12 @@ import android.os.Parcel
 import android.system.Os
 import android.util.Log
 import android.hardware.input.InputManager
+import android.view.InputDevice
 import android.view.InputEvent
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.Surface
+import java.lang.reflect.Method
 import kotlin.system.exitProcess
 
 /**
@@ -94,6 +96,12 @@ object SystemDisplayHelper {
     }
 
     private fun run(token: String, pkg: String, selfTest: Boolean) {
+        // This process loads Dashwheel's APK, so Android treats its code as an
+        // app's even after it has become the system user. Without an exemption,
+        // setDisplayId and injectInputEvent are blocked, the event keeps the
+        // dashboard's display id, and a tap on the tile never reaches the app
+        // (the picture still shows).
+        if (!exemptHiddenApis()) Log.w(TAG, "hidden APIs still restricted")
         Looper.prepareMainLooper()
         Os.setgid(SYSTEM_UID)
         Os.setuid(SYSTEM_UID)
@@ -119,6 +127,41 @@ object SystemDisplayHelper {
             }, HELLO_TIMEOUT_MS)
         }
         Looper.loop()
+    }
+
+    /**
+     * Lets this process call the @hide input methods. Tries HiddenApiBypass
+     * when the GitHub edition put it on the classpath, then the runtime's
+     * own exemption; either is enough. Used from [run] before any inject.
+     */
+    internal fun exemptHiddenApis(): Boolean {
+        val bypass = runCatching {
+            val cls = Class.forName("org.lsposed.hiddenapibypass.HiddenApiBypass")
+            val method = cls.methods.firstOrNull { it.name == "addHiddenApiExemptions" }
+                ?: return@runCatching false
+            method.invoke(null, arrayOf("L"))
+            true
+        }.getOrDefault(false)
+        val vm = runCatching {
+            val forName = Class::class.java.getDeclaredMethod("forName", String::class.java)
+            val classArrayType = emptyArray<Class<*>>().javaClass
+            val getDeclared = Class::class.java.getDeclaredMethod(
+                "getDeclaredMethod",
+                String::class.java,
+                classArrayType,
+            )
+            @Suppress("UNCHECKED_CAST")
+            val vmClass = forName.invoke(null, "dalvik.system.VMRuntime") as Class<*>
+            val getRuntime = getDeclared.invoke(vmClass, "getRuntime", emptyArray<Class<*>>()) as Method
+            val setExemptions = getDeclared.invoke(
+                vmClass,
+                "setHiddenApiExemptions",
+                arrayOf(arrayOf("").javaClass),
+            ) as Method
+            setExemptions.invoke(getRuntime.invoke(null), arrayOf("L"))
+            true
+        }.getOrDefault(false)
+        return bypass || vm
     }
 
     /** The system's own context: the package "android", which the system user owns. */
@@ -279,16 +322,64 @@ object SystemDisplayHelper {
             return true
         }
 
-        /** Sends [event] to display [id] the way the app would, as the system user. */
+        /**
+         * Sends [event] to display [id] as the system user. setDisplayId first,
+         * so a failure of the later inject still leaves the event addressed to
+         * the tile (it was born on the dashboard's display); if injectInputEvent
+         * is still refused, `input --display` is the same event another way.
+         */
         private fun inject(event: InputEvent, displayId: Int): Boolean {
-            val im = input ?: return false
+            markForDisplay(event, displayId)
+            if (injectManager(event)) return true
+            Log.w(TAG, "injectInputEvent missed display $displayId, trying input")
+            return injectCommand(event, displayId)
+        }
+
+        private fun markForDisplay(event: InputEvent, displayId: Int) {
             runCatching {
-                InputEvent::class.java.getMethod("setDisplayId", Int::class.javaPrimitiveType).invoke(event, displayId)
+                InputEvent::class.java.getMethod("setDisplayId", Int::class.javaPrimitiveType)
+                    .invoke(event, displayId)
+            }.onFailure { Log.w(TAG, "setDisplayId $displayId failed", it) }
+            if (event is MotionEvent && event.source and InputDevice.SOURCE_CLASS_POINTER == 0) {
+                event.source = InputDevice.SOURCE_TOUCHSCREEN
             }
-            val taken = InputManager::class.java
-                .getMethod("injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType)
-                .invoke(im, event, 0)
-            return taken == true
+        }
+
+        private fun injectManager(event: InputEvent): Boolean {
+            val im = input ?: inputInstance() ?: return false
+            return runCatching {
+                InputManager::class.java
+                    .getMethod("injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType)
+                    .invoke(im, event, 0) == true
+            }.onFailure { Log.w(TAG, "injectInputEvent failed", it) }.getOrDefault(false)
+        }
+
+        /** InputManager.getInstance(), when the context's service was missing. */
+        private fun inputInstance(): InputManager? = runCatching {
+            InputManager::class.java.getMethod("getInstance").invoke(null) as InputManager
+        }.getOrNull()
+
+        private fun injectCommand(event: InputEvent, displayId: Int): Boolean = when (event) {
+            is MotionEvent -> {
+                val name = TileInput.motionName(event.actionMasked) ?: return false
+                TileInput.motionCommands(displayId, name, event.x, event.y).any { runCommand(it) }
+            }
+            is KeyEvent -> {
+                // keyevent already presses and lifts: a matching Up is already done.
+                if (event.action != KeyEvent.ACTION_DOWN) true
+                else runCommand(TileInput.keyCommand(displayId, event.keyCode))
+            }
+            else -> false
+        }
+
+        private fun runCommand(cmd: String): Boolean = try {
+            val p = Runtime.getRuntime().exec(arrayOf("sh", "-c", cmd))
+            val code = p.waitFor()
+            if (code != 0) Log.w(TAG, "$cmd exited $code")
+            code == 0
+        } catch (e: Exception) {
+            Log.w(TAG, cmd, e)
+            false
         }
 
         private fun find(id: Int): VirtualDisplay =

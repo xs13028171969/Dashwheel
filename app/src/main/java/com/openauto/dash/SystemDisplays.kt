@@ -12,6 +12,7 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Parcel
 import android.util.Log
+import android.view.InputDevice
 import android.view.InputEvent
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -207,6 +208,9 @@ internal object SystemDisplays {
      */
     fun inject(id: Int, event: InputEvent): Boolean {
         val b = binder ?: return false
+        // Address the event to the tile before it is parcelled, so the helper
+        // still has the right display id if its own setDisplayId is blocked.
+        prepareForDisplay(event, id)
         var taken = false
         return runCatching {
             transact(b, SystemDisplayHelper.INJECT, {
@@ -216,6 +220,14 @@ internal object SystemDisplays {
             }) { taken = it.readInt() != 0 }
             taken
         }.onFailure { Log.w(TAG, "display $id missed an event", it) }.getOrDefault(false)
+    }
+
+    /** Puts [event] on display [id] and, for a touch, gives it a touchscreen source if it had none. */
+    internal fun prepareForDisplay(event: InputEvent, id: Int) {
+        runCatching { HiddenApi.invoke(InputEvent::class.java, event, "setDisplayId", id) }
+        if (event is MotionEvent && event.source and InputDevice.SOURCE_CLASS_POINTER == 0) {
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+        }
     }
 
     private fun writeSurface(p: Parcel, surface: Surface?) {
