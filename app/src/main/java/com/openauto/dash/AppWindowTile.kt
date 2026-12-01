@@ -271,15 +271,7 @@ internal fun PipAnchorCard(
             if (status.mode != "freeform") {
                 Spacer(Modifier.height(12.dp))
                 Button(
-                    onClick = {
-                        val rect = target
-                        val bounds = rect?.let { android.graphics.Rect(it.left, it.top, it.right, it.bottom) }
-                        PipAnchor.setAutoOpen(context, true, packageName)
-                        PipAnchor.openedByTile(packageName)
-                        if (!SplitLauncher.launchFreeform(context, packageName, bounds)) {
-                            AppLauncher.launchIntent(context, packageName)?.let { context.launchSafely(it) }
-                        }
-                    },
+                    onClick = { PipAnchor.openInWindow(context, packageName, target) },
                     colors = ButtonDefaults.buttonColors(containerColor = DashColors.Accent, contentColor = DashColors.OnAccent),
                     shape = DashShape.Medium,
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),

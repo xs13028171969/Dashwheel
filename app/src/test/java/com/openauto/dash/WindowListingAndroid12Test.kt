@@ -1,6 +1,7 @@
 package com.openauto.dash
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -72,5 +73,62 @@ RootTask id=1 bounds=[0,0][1200,1666] displayId=0 userId=0
         val (mapsBlock, dashBlock) = mapsFullscreen.trim().split("\n\n")
         val dashFront = dashBlock + "\n\n" + mapsBlock.replace("visible=true", "visible=false")
         assertNull(WindowListing.fullscreenInFront(dashFront, "com.google.android.apps.maps"))
+    }
+    /**
+     * What the tile showed on a rooted tablet after "Open Amap here": the
+     * dashboard stayed in front, and Amap (`com.autonavi.minimap`) was left
+     * as a fullscreen task at the back. The floating-window parser must still
+     * miss it, but [WindowListing.windowOf] must find that task so it can be
+     * pulled into the tile.
+     */
+    private val amapBehindDashboard = """
+RootTask id=1 bounds=[0,0][1200,1920] displayId=0 userId=0
+ configuration={ winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mWindowingMode=fullscreen mActivityType=standard} }
+  taskId=9: com.openauto.dash/com.openauto.dash.MainActivity bounds=[0,0][1200,1920] userId=0 visible=true topActivity=ComponentInfo{com.openauto.dash/com.openauto.dash.MainActivity}
+
+RootTask id=3 bounds=[0,0][1200,1920] displayId=0 userId=0
+ configuration={ winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mWindowingMode=fullscreen mActivityType=standard} }
+  taskId=12: com.topjohnwu.magisk/com.topjohnwu.magisk.ui.MainActivity bounds=[0,0][1200,1920] userId=0 visible=false
+
+RootTask id=8 bounds=[0,0][1200,1920] displayId=0 userId=0
+ configuration={ winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mWindowingMode=fullscreen mActivityType=standard} }
+
+RootTask id=14 bounds=[0,0][1200,1920] displayId=0 userId=0
+ configuration={ winConfig={ mBounds=Rect(0, 0 - 1200, 1920) mWindowingMode=fullscreen mActivityType=standard} }
+  taskId=31: com.autonavi.minimap/com.autonavi.minimap.SplashActivity bounds=[0,0][1200,1920] userId=0 visible=true topActivity=ComponentInfo{com.autonavi.minimap/com.autonavi.minimap.SplashActivity}
+"""
+
+    @Test
+    fun amapFullscreenBehindTheDashboardIsFoundForTheTile() {
+        assertNull(WindowListing.parseFloatingWindow(amapBehindDashboard, packageName = "com.autonavi.minimap"))
+        assertNull(WindowListing.fullscreenInFront(amapBehindDashboard, "com.autonavi.minimap"))
+        assertEquals("fullscreen dash \u00b7 fullscreen magisk \u00b7 fullscreen (empty) \u00b7 fullscreen minimap", WindowListing.summarizeStacks(amapBehindDashboard))
+        val win = WindowListing.windowOf(amapBehindDashboard, "com.autonavi.minimap")
+        assertNotNull(win)
+        assertEquals("fullscreen", win!!.mode)
+        assertEquals(14, win.stackId)
+        assertEquals(31, win.taskId)
+        assertEquals("com.autonavi.minimap", win.packageName)
+        assertEquals(ScreenRect(0, 0, 1200, 1920), win.bounds)
+        assertTrue(win.behindDashboard)
+    }
+
+    @Test
+    fun windowOfStillPrefersAFreeformWindowOverAFullscreenTask() {
+        val maps = WindowListing.windowOf(listing, "com.google.android.apps.maps")
+        assertEquals("freeform", maps?.mode)
+        assertEquals(9, maps?.stackId)
+        assertEquals(11, maps?.taskId)
+    }
+
+    @Test
+    fun windowOfFindsMapsWhenItIsFullscreenAndTheDashboardIsInFront() {
+        val (mapsBlock, dashBlock) = mapsFullscreen.trim().split("\n\n")
+        val dashFront = dashBlock + "\n\n" + mapsBlock.replace("visible=true", "visible=false")
+        assertNull(WindowListing.fullscreenInFront(dashFront, "com.google.android.apps.maps"))
+        val win = WindowListing.windowOf(dashFront, "com.google.android.apps.maps")
+        assertEquals("fullscreen", win?.mode)
+        assertEquals(14, win?.taskId)
+        assertTrue(win?.behindDashboard == true)
     }
 }

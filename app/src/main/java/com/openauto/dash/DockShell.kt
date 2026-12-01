@@ -79,6 +79,59 @@ object DockShell {
     }
 
     /**
+     * Turns on the system switches that let apps run in windows (freeform, and
+     * forced resize for apps that declare they cannot). Run once; some builds
+     * only honour "enable freeform windows" after a reboot.
+     */
+    suspend fun enableFreeformSettings(context: Context): String =
+        shellOrRefusal(context, FreeformLaunch.enableSettingsCommand())
+
+    /**
+     * Marks [taskId] resizeable and sizes it to [rect], which on many builds
+     * also puts a fullscreen task into freeform. Throws when every resize
+     * command is refused.
+     */
+    suspend fun convertToFreeform(context: Context, taskId: Int, rect: ScreenRect): String {
+        val parts = mutableListOf<String>()
+        val resizeable = shellOrRefusal(context, FreeformLaunch.resizeableCommand(taskId))
+        parts += if (looksLikeError(resizeable)) {
+            Log.w(TAG, "`${FreeformLaunch.resizeableCommand(taskId)}` failed: ${resizeable.trim()}")
+            "am task resizeable: ${resizeable.trim().lines().firstOrNull().orEmpty().ifBlank { "refused" }}"
+        } else {
+            "am task resizeable: ok"
+        }
+        var last = ""
+        for (cmd in FreeformLaunch.resizeCommands(taskId, rect)) {
+            last = shellOrRefusal(context, cmd)
+            if (!looksLikeError(last)) {
+                Log.d(TAG, "task $taskId -> $rect via `$cmd`")
+                parts += "${cmd.substringBefore(rect.left.toString()).trim()}: ok"
+                return parts.joinToString(" · ")
+            }
+            Log.w(TAG, "`$cmd` failed: ${last.trim()}")
+        }
+        error(last.trim().lines().firstOrNull().orEmpty().ifBlank { "convert refused" })
+    }
+
+    /**
+     * Starts [component] ("pkg/class") as a freeform window through the
+     * privileged shell, which a regular [android.app.ActivityOptions] launch
+     * often is not. Throws when every form of the command is refused.
+     */
+    suspend fun startFreeform(context: Context, component: String): String {
+        var last = ""
+        for (cmd in FreeformLaunch.startCommands(component)) {
+            last = shellOrRefusal(context, cmd)
+            if (!looksLikeError(last)) {
+                Log.d(TAG, "started $component in freeform via `$cmd`")
+                return "${cmd.substringBefore(" -f")}: ok"
+            }
+            Log.w(TAG, "`$cmd` failed: ${last.trim()}")
+        }
+        error(last.trim().lines().firstOrNull().orEmpty().ifBlank { "freeform start refused" })
+    }
+
+    /**
      * Moves a floating task into [stackId], a fullscreen stack, at its bottom
      * (or top): the app then shows full screen instead of in a window, and keeps
      * running (a navigation or a song goes on), unlike `am stack remove`.

@@ -27,6 +27,25 @@ object DockSupport {
     /** The developer switch "Enable freeform windows" (`Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT`, hidden from apps). */
     private const val ENABLE_FREEFORM_SUPPORT = "enable_freeform_support"
 
+    @Volatile private var settingsEnsured = false
+
+    /**
+     * Turns on the developer switches that let apps run in windows, once per
+     * process, through the privileged shell. "Force activities to be resizable"
+     * is included: apps such as Amap declare they cannot resize, and without
+     * that switch they stay full screen even when freeform is on. [systemFloats]
+     * may become true at once; some builds still need a reboot before the
+     * window manager honours the first switch.
+     */
+    suspend fun ensureFloats(context: Context) {
+        if (Edition.play || settingsEnsured) return
+        settingsEnsured = true
+        val out = runCatching { DockShell.enableFreeformSettings(context) }
+            .onFailure { Log.w(TAG, "could not enable freeform settings", it) }
+            .getOrNull()
+        Log.i(TAG, "enable freeform settings: ${out?.trim() ?: "failed"} (system floats: ${systemFloats(context)})")
+    }
+
     /** What the system says: apps can be opened in a window. */
     fun systemFloats(context: Context): Boolean {
         val feature = runCatching {
