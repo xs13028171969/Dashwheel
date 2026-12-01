@@ -110,6 +110,40 @@ object WindowListing {
         return found.firstOrNull { it.mode == "freeform" } ?: found.firstOrNull()
     }
 
+    /**
+     * [packageName]'s window in the listing, in any windowing mode: a freeform
+     * or pinned window first, else its fullscreen (or other) task even when the
+     * dashboard is in front of it. The tile's "Open here" can leave the app
+     * running full screen behind the dashboard; [parseFloatingWindow] would
+     * miss it, and the tile would stay on its placeholder. Null when the
+     * package has no task.
+     */
+    internal fun windowOf(output: String, packageName: String, selfPackage: String = "com.openauto.dash"): FloatingWindow? {
+        pickFloatingWindow(allFloatingWindows(output, selfPackage), packageName)?.let { return it }
+        val blocks = stackBlocks(output)
+        val selfIndex = blocks.indexOfFirst { holds(it, selfPackage) }
+        val selfDisplay = blocks.getOrNull(selfIndex)?.let { displayId(it) } ?: DEFAULT_DISPLAY
+        var found: FloatingWindow? = null
+        for ((index, block) in blocks.withIndex()) {
+            if (block.contains("ActivityType=home")) continue
+            val task = TASK.findAll(block).firstOrNull { it.groupValues[2] == packageName } ?: continue
+            val mode = windowingMode(block) ?: "fullscreen"
+            val id = block.takeWhile { it.isDigit() }.toIntOrNull() ?: continue
+            val taskLine = block.substring(task.range.first).lineSequence().first()
+            val b = (BOUNDS.find(taskLine) ?: BOUNDS.find(block))?.groupValues
+            val bounds = b?.let { ScreenRect(it[1].toInt(), it[2].toInt(), it[3].toInt(), it[4].toInt()) }
+            val visible = !taskLine.contains("visible=false")
+            val display = displayId(block) ?: DEFAULT_DISPLAY
+            val offDisplay = display != selfDisplay
+            val behind = !offDisplay && selfIndex in 0 until index
+            val win = FloatingWindow(id, task.groupValues[1].toIntOrNull(), packageName, bounds, mode, visible, behind, display, offDisplay)
+            if (mode == "freeform" || mode == "pinned") return win
+            if (found == null) found = win
+        }
+        return found
+    }
+
+
     /** Every pinned or freeform window in the listing, front to back, ours excluded. */
     internal fun allFloatingWindows(output: String, selfPackage: String = "com.openauto.dash"): List<FloatingWindow> {
         val found = mutableListOf<FloatingWindow>()

@@ -94,6 +94,8 @@
     <string name="apps_window_open_full">在这里打开完整的 %1$s</string>
     <string name="apps_window_error_gave_up">无法让它以窗口形式保持打开</string>
     <string name="apps_window_error_no_shell">没有 ROOT（Magisk），而且端口 %1$d 上的 ADB 套接字也未在监听</string>
+    <string name="apps_window_error_still_fullscreen">无法把 %1$s 移入此图块，它仍在全屏运行。请在开发者选项中打开「自由窗口」和「强制活动可调整大小」后重启，或改用「应用内嵌」图块。</string>
+    <string name="apps_window_error_embed_failed">无法在此图块中运行 %1$s。需要 ROOT 才能把它放到图块自己的屏幕上，但该服务没有启动成功。</string>
 
     <!-- Docked app window tile: diagnostics (%1$s / %2$s are pixel rectangles or system output) -->
     <string name="apps_window_diag_position">窗口 %1$s → 目标 %2$s</string>

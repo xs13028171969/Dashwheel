@@ -91,6 +91,49 @@ internal fun PipAnchorCard(
     val view = LocalView.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val status by PipAnchor.statusOf(packageName).collectAsState()
+    val embedFor by PipAnchor.embedPackages.collectAsState()
+    val displayState by SystemDisplays.state.collectAsState()
+    val embedUsable = EmbeddedApp.allowed(context) || displayState == SystemDisplays.State.READY
+    LaunchedEffect(packageName) {
+        // The helper is started early so a failed open can fall back to an
+        // in-tile display at once. A previous failure does not skip freeform:
+        // this unit has been seen to float an app after all.
+        SystemDisplays.ensure(context)
+    }
+    // This open (or this session's give-up) could not float the app: show it
+    // inside the tile through a virtual display made by root, no PMPatch needed.
+    if (packageName in embedFor && embedUsable) {
+        EmbeddedAppCard(packageName, appLabel, modifier)
+        return
+    }
+    if (packageName in embedFor && displayState == SystemDisplays.State.STARTING) {
+        Card(modifier = modifier) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.apps_window_title, appLabel.uppercase()), color = DashColors.AccentInk, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.apps_embed_app_starting, appLabel), color = DashColors.TextSecondary, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        return
+    }
+    if (packageName in embedFor && displayState == SystemDisplays.State.GONE && !embedUsable) {
+        Card(modifier = modifier) {
+            Column(
+                modifier = Modifier.fillMaxSize().padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.apps_window_title, appLabel.uppercase()), color = DashColors.AccentInk, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.labelMedium)
+                Spacer(Modifier.height(8.dp))
+                Text(stringResource(R.string.apps_window_error_embed_failed, appLabel), color = DashColors.Warning, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        return
+    }
     // The dock sits beside the pages and is always on screen. A page tile kept
     // composed off screen does nothing with the window until its page shows,
     // exactly as if it were not composed at all.
@@ -271,15 +314,7 @@ internal fun PipAnchorCard(
             if (status.mode != "freeform") {
                 Spacer(Modifier.height(12.dp))
                 Button(
-                    onClick = {
-                        val rect = target
-                        val bounds = rect?.let { android.graphics.Rect(it.left, it.top, it.right, it.bottom) }
-                        PipAnchor.setAutoOpen(context, true, packageName)
-                        PipAnchor.openedByTile(packageName)
-                        if (!SplitLauncher.launchFreeform(context, packageName, bounds)) {
-                            AppLauncher.launchIntent(context, packageName)?.let { context.launchSafely(it) }
-                        }
-                    },
+                    onClick = { PipAnchor.openInWindow(context, packageName, target) },
                     colors = ButtonDefaults.buttonColors(containerColor = DashColors.Accent, contentColor = DashColors.OnAccent),
                     shape = DashShape.Medium,
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),

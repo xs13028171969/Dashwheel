@@ -138,6 +138,7 @@ object PipAnchor {
         managed.add(packageName)
         lastReopenAt.remove(packageName) // back on screen: reopen at once if needed
         lastRaiseAt.remove(packageName) // and raise a window parked behind the dashboard at once
+        convertAttempts.remove(packageName) // try again to pull a leftover fullscreen task in
         pollAgainSoon()
     }
 
@@ -266,6 +267,7 @@ object PipAnchor {
      */
     fun isLent(packageName: String): Boolean {
         if (EmbeddedApp.holds(packageName)) return true
+        if (packageName in embedPackages.value) return true
         if (packageName in SecondScreenController.heldPackages.value) return true
         val until = lentUntil[packageName] ?: return false
         if (SystemClock.elapsedRealtime() < until) return true
@@ -533,7 +535,46 @@ object PipAnchor {
                 publishError(context, packageName, lookup.exceptionOrNull()!!)
                 mem = mem.copy(attempts = 0, lastStack = null)
             } else if (win == null) {
-                status.value = status.value.copy(pipPackage = null, docked = false, mode = null, seen = lastSeen, windowBounds = null, oversizePx = null, checkedAt = now, visible = null, behindDashboard = null)
+                // Already running full screen, often behind the dashboard after
+                // "Open here" was ignored: pull that task into a window instead
+                // of launching another copy, or the tile stays on its placeholder.
+                val existing = listing?.let { WindowListing.windowOf(it, packageName, context.packageName) }
+                if (existing != null && existing.mode != "freeform" && existing.mode != "pinned") {
+                    val maxTries = EmbedFallback.convertTriesBeforeInside(DockSupport.freeformFailed(context))
+                    val tries = convertAttempts[packageName] ?: 0
+                    if (tries < maxTries) {
+                        convertAttempts[packageName] = tries + 1
+                        Log.i(TAG, "$packageName is running ${existing.mode} (task ${existing.taskId}); pulling it into a window (attempt ${tries + 1})")
+                        val result = runGuarded {
+                            DockSupport.ensureFloats(context)
+                            val taskId = existing.taskId ?: error("no task id for $packageName")
+                            DockShell.convertToFreeform(context, taskId, rect)
+                        }
+                        lastResult = result.fold({ it }, { "failed: ${it.message}" })
+                        val exhausted = tries + 1 >= maxTries
+                        status.value = status.value.copy(
+                            pipPackage = existing.packageName, docked = false, mode = existing.mode, seen = lastSeen,
+                            windowBounds = existing.bounds, target = rect, lastResult = lastResult,
+                            checkedAt = now, visible = existing.visible, behindDashboard = existing.behindDashboard,
+                            error = if (exhausted && result.isFailure) context.getString(R.string.apps_window_error_still_fullscreen, packageName.substringAfterLast('.')) else null
+                        )
+                        result.onFailure { Log.w(TAG, "could not pull $packageName into a window", it) }
+                        if (exhausted) lastReopenAt[packageName] = now
+                        DockShell.forgetListing()
+                        delay(CONVERT_SETTLE_MS)
+                        val after = runGuarded { DockShell.listStacks(context) }.getOrNull()
+                        val floated = after?.let { WindowListing.windowOf(it, packageName, context.packageName) }
+                            ?.mode.let { it == "freeform" || it == "pinned" }
+                        if (!floated && exhausted && EmbedFallback.useInside(embedPossible(context), stillFullscreenAfterConvert = true)) {
+                            DockSupport.noteFreeformFailed(context)
+                            requestEmbed(context, packageName)
+                            continue
+                        }
+                        delay(POLL_MS)
+                        continue
+                    }
+                }
+                status.value = status.value.copy(pipPackage = null, docked = false, mode = null, seen = lastSeen, windowBounds = null, oversizePx = null, target = rect, checkedAt = now, visible = null, behindDashboard = null)
                 unpark(context, packageName)
                 noteFreeform(packageName, false)
                 if (onScreenWindows().isEmpty()) setDashboardFocusable(context, true)
@@ -567,16 +608,20 @@ object PipAnchor {
                     is DockPolicy.Step.Reopen -> {
                         if (died) Log.w(TAG, "$packageName died with its window; opening it again")
                         lastReopenAt[packageName] = now
-                        val bounds = android.graphics.Rect(rect.left, rect.top, rect.right, rect.bottom)
                         Log.i(TAG, "opening $packageName at $rect (attempt ${step.attempt})")
                         openedByTile(packageName)
                         FreeformBar.onScreen(context, packageName, rect.top)
-                        SplitLauncher.launchFreeform(context, packageName, bounds)
+                        lastResult = runGuarded { dockIntoWindow(context, packageName, rect) }
+                            .fold({ it }, { "failed: ${it.message}" })
                     }
                     else -> Unit
                 }
             } else {
                 expectedGone.remove(packageName)
+                convertAttempts.remove(packageName)
+                if (EmbedFallback.resumeWindow(win.mode == "freeform" || win.mode == "pinned", EmbeddedApp.holds(packageName))) {
+                    releaseEmbed(packageName)
+                }
                 // Back from being parked (another page, a dialog): placed below.
                 unpark(context, packageName)
                 val (step, next) = DockPolicy.onPresent(
@@ -910,6 +955,75 @@ object PipAnchor {
     }
 
     /**
+     * The tile's "Open here": turn the freeform switches on, pull an already
+     * running fullscreen task into a window when there is one, else start the
+     * app in freeform. A regular ActivityOptions launch is tried as well, for
+     * units that honour it, but is no longer the only path: on a tablet it is
+     * often ignored, and the app stayed full screen behind the dashboard.
+     */
+    fun openInWindow(context: Context, packageName: String, rect: ScreenRect?) {
+        val app = context.applicationContext
+        SystemDisplays.ensure(app)
+        setAutoOpen(app, true, packageName)
+        openedByTile(packageName)
+        lastReopenAt[packageName] = SystemClock.elapsedRealtime()
+        convertAttempts.remove(packageName)
+        releaseEmbed(packageName)
+        scope.launch {
+            val result = runGuarded { dockIntoWindow(app, packageName, rect) }
+            val msg = result.fold({ it }, { "failed: ${it.message}" })
+            Log.i(TAG, "open $packageName in a window: $msg")
+            DockShell.forgetListing()
+            delay(CONVERT_SETTLE_MS)
+            val after = runGuarded { DockShell.listStacks(app) }.getOrNull()
+            val floated = after?.let { WindowListing.windowOf(it, packageName, app.packageName) }
+                ?.mode.let { it == "freeform" || it == "pinned" }
+            if (!floated && EmbedFallback.useInside(embedPossible(app), stillFullscreenAfterConvert = true)) {
+                DockSupport.noteFreeformFailed(app)
+                requestEmbed(app, packageName)
+                return@launch
+            }
+            statusFlow(packageName).update {
+                it.copy(lastResult = msg, target = rect ?: it.target, error = if (result.isFailure) it.error else null)
+            }
+            result.onFailure { publishError(app, packageName, it) }
+        }
+    }
+
+    /**
+     * Starts or converts [packageName] into a freeform window on [rect].
+     * Settings first, then a running task, then a privileged `am start`, with
+     * the unprivileged launch kept as a fallback.
+     */
+    private suspend fun dockIntoWindow(context: Context, packageName: String, rect: ScreenRect?): String {
+        DockSupport.ensureFloats(context)
+        DockShell.forgetListing()
+        val listing = runGuarded { DockShell.listStacks(context) }.getOrNull()
+        val existing = listing?.let { WindowListing.windowOf(it, packageName, context.packageName) }
+        if (existing != null && (existing.mode == "freeform" || existing.mode == "pinned")) {
+            return if (rect != null) DockShell.resize(context, existing, rect) else "already ${existing.mode}"
+        }
+        if (existing?.taskId != null && rect != null) {
+            Log.i(TAG, "$packageName is running ${existing.mode} (task ${existing.taskId}); pulling it into a window")
+            return DockShell.convertToFreeform(context, existing.taskId, rect)
+        }
+        val bounds = rect?.let { android.graphics.Rect(it.left, it.top, it.right, it.bottom) }
+        val started = SplitLauncher.launchFreeform(context, packageName, bounds)
+        val component = AppLauncher.launchIntent(context, packageName)?.component?.flattenToShortString()
+        val shell = component?.let { runGuarded { DockShell.startFreeform(context, it) } }
+        val parts = mutableListOf<String>()
+        parts += if (started) "activity options: ok" else "activity options: ignored"
+        if (shell != null) parts += shell.fold({ it }, { "am start: ${it.message}" })
+        if (component == null && !started) error("no launch intent for $packageName")
+        if (!started && shell?.isFailure == true) error(shell.exceptionOrNull()?.message ?: "freeform start refused")
+        return parts.joinToString(" · ")
+    }
+
+    /** Times we tried to pull each app out of fullscreen since it last floated. */
+    private val convertAttempts = java.util.concurrent.ConcurrentHashMap<String, Int>()
+
+
+    /**
      * The tile's own launch can come up fullscreen instead of in its window,
      * after a reboot above all, and the dashboard then stays covered by Maps
      * until Back is pressed. So when the dashboard is covered right after the
@@ -926,6 +1040,17 @@ object PipAnchor {
             if (!DockPolicy.sendBackFromFullscreen(autoOpen(context, packageName), ownLaunchAt[packageName] ?: 0L, lastTouchAt, returns, now)) return
             val listing = runGuarded { DockShell.listStacks(context) }.getOrNull() ?: return
             val full = WindowListing.fullscreenInFront(listing, packageName, context.packageName) ?: return@repeat
+            val tile = statusFlow(packageName).value.target
+            if (tile != null && full.taskId != null) {
+                DockSupport.ensureFloats(context)
+                val converted = runGuarded { DockShell.convertToFreeform(context, full.taskId, tile) }
+                if (converted.isSuccess) {
+                    Log.i(TAG, "$packageName came up fullscreen (task ${full.taskId}); pulled into a window: ${converted.getOrNull()}")
+                    DockShell.forgetListing()
+                    return
+                }
+                Log.w(TAG, "could not pull $packageName out of fullscreen", converted.exceptionOrNull())
+            }
             fullscreenReturns[packageName] = returns + 1
             val out = runGuarded { DockShell.shell(context, "input keyevent $KEYCODE_BACK") }
                 .fold({ it.trim().ifEmpty { "ok" } }, { "failed: ${it.message}" })
@@ -950,6 +1075,40 @@ object PipAnchor {
     val dockDropped = MutableStateFlow(0)
 
     /**
+     * Apps a window tile will show inside itself ([EmbeddedApp]) because
+     * freeform failed on this unit. The card reads this and swaps to the
+     * in-tile host; the tracker leaves those packages alone ([isLent]).
+     */
+    val embedPackages = MutableStateFlow<Set<String>>(emptySet())
+
+    /** Whether a display for [EmbeddedApp] can be made: the permission, or root's system helper. */
+    fun embedPossible(context: Context): Boolean =
+        EmbeddedApp.allowed(context) || SystemDisplays.ready || PrivilegedShell.access.value.root
+
+    /**
+     * This tile will show [packageName] inside itself. Starts the display
+     * helper if it was not up yet, so the host can place the app there.
+     */
+    fun requestEmbed(context: Context, packageName: String) {
+        SystemDisplays.ensure(context.applicationContext)
+        if (packageName in embedPackages.value) return
+        embedPackages.update { it + packageName }
+        Log.i(TAG, "showing $packageName inside its tile instead of as a window")
+        pollAgainSoon()
+    }
+
+    /** A freeform window came back: the tile docks it again instead of the in-tile host. */
+    fun releaseEmbed(packageName: String) {
+        if (packageName !in embedPackages.value) return
+        embedPackages.update { it - packageName }
+        Log.i(TAG, "a window of $packageName is back; leaving the in-tile fallback")
+        pollAgainSoon()
+    }
+
+    /** How long a convert or start is given to show up as a freeform window before the listing is read again. */
+    private const val CONVERT_SETTLE_MS = 400L
+
+    /**
      * The tile's launches keep coming up fullscreen, or never as a window: it
      * stops opening [packageName], so Home is no longer handed straight back
      * to the app. The Maps dock on a unit that never floated a window goes
@@ -958,8 +1117,14 @@ object PipAnchor {
     private fun giveUpWindow(context: Context, packageName: String) {
         setAutoOpen(context, false, packageName)
         openAttemptsSoFar.remove(packageName)
-        statusFlow(packageName).update { it.copy(error = context.getString(R.string.apps_window_error_gave_up)) }
+        DockSupport.noteFreeformFailed(context)
         val isDock = packageName == MAPS_PACKAGE && dockActive.value
+        if (!isDock && embedPossible(context)) {
+            requestEmbed(context, packageName)
+            statusFlow(packageName).update { it.copy(error = null, gaveUp = true) }
+            return
+        }
+        statusFlow(packageName).update { it.copy(error = context.getString(R.string.apps_window_error_gave_up)) }
         if (DockPolicy.onGivenUp(isDock, DockSupport.dockedBefore(context)) != DockPolicy.GivenUp.DASHBOARDS_ONLY) return
         Log.w(TAG, "the Maps dock never floated Maps; back to the dashboards only")
         DockSupport.noteRefused(context)

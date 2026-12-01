@@ -12,6 +12,10 @@ import android.os.IBinder
 import android.os.Looper
 import android.os.Parcel
 import android.util.Log
+import android.view.InputDevice
+import android.view.InputEvent
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.Surface
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.CoroutineScope
@@ -67,12 +71,16 @@ internal object SystemDisplays {
     @Volatile private var binder: IBinder? = null
     @Volatile private var token = ""
     private var started = false
+    private var receiverRegistered = false
 
     fun start(context: Context) {
         if (started || Edition.play) return
         started = true
         val app = context.applicationContext
-        ContextCompat.registerReceiver(app, receiver, IntentFilter(SystemDisplayHelper.ACTION), ContextCompat.RECEIVER_EXPORTED)
+        if (!receiverRegistered) {
+            ContextCompat.registerReceiver(app, receiver, IntentFilter(SystemDisplayHelper.ACTION), ContextCompat.RECEIVER_EXPORTED)
+            receiverRegistered = true
+        }
         _state.value = State.STARTING
         scope.launch(Dispatchers.IO) { spawn(app) }
         main.postDelayed({
@@ -81,6 +89,24 @@ internal object SystemDisplays {
                 _state.value = State.GONE
             }
         }, START_TIMEOUT_MS)
+    }
+
+    /**
+     * Starts the helper if it was never asked, or tries again when it was
+     * given up on. A window tile falling back to [EmbeddedApp] needs the
+     * helper: Dashwheel itself cannot make a display other apps may occupy
+     * without INTERNAL_SYSTEM_WINDOW.
+     */
+    fun ensure(context: Context) {
+        if (Edition.play) return
+        when (_state.value) {
+            State.READY, State.STARTING -> return
+            State.OFF -> start(context)
+            State.GONE -> {
+                started = false
+                start(context)
+            }
+        }
     }
 
     /** Waits until the helper answered or was given up on; a tile makes its display after. */
@@ -173,6 +199,35 @@ internal object SystemDisplays {
         runCatching {
             transact(b, SystemDisplayHelper.RELEASE, { it.writeInt(id) })
         }.onFailure { Log.w(TAG, "display $id not released", it) }
+    }
+
+    /**
+     * Sends [event] to display [id] as the system user, so a tile can be
+     * touched without INJECT_EVENTS on Dashwheel itself. False when the
+     * helper is down or refused the event.
+     */
+    fun inject(id: Int, event: InputEvent): Boolean {
+        val b = binder ?: return false
+        // Address the event to the tile before it is parcelled, so the helper
+        // still has the right display id if its own setDisplayId is blocked.
+        prepareForDisplay(event, id)
+        var taken = false
+        return runCatching {
+            transact(b, SystemDisplayHelper.INJECT, {
+                it.writeInt(id)
+                it.writeInt(if (event is KeyEvent) 1 else 0)
+                event.writeToParcel(it, 0)
+            }) { taken = it.readInt() != 0 }
+            taken
+        }.onFailure { Log.w(TAG, "display $id missed an event", it) }.getOrDefault(false)
+    }
+
+    /** Puts [event] on display [id] and, for a touch, gives it a touchscreen source if it had none. */
+    internal fun prepareForDisplay(event: InputEvent, id: Int) {
+        runCatching { HiddenApi.invoke(InputEvent::class.java, event, "setDisplayId", id) }
+        if (event is MotionEvent && event.source and InputDevice.SOURCE_CLASS_POINTER == 0) {
+            event.source = InputDevice.SOURCE_TOUCHSCREEN
+        }
     }
 
     private fun writeSurface(p: Parcel, surface: Surface?) {

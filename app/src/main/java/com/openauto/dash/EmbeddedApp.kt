@@ -9,6 +9,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Matrix
 import android.graphics.SurfaceTexture
 import android.hardware.input.InputManager
 import android.os.Build
@@ -378,8 +379,10 @@ internal object EmbeddedApp {
 
     /** Whether this Android lets touches and keys be sent to a tile's display at all. */
     private val canInject: Boolean
-        get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setDisplayId != null && injectInputEvent != null
-        else createInputForwarder != null && forwardEvent != null
+        get() = SystemDisplays.ready || PrivilegedShell.access.value.shell ||
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+                setDisplayId != null && injectInputEvent != null
+            else createInputForwarder != null && forwardEvent != null
 
     // --- The unit's keys ---------------------------------------------------
 
@@ -1267,6 +1270,18 @@ internal object EmbeddedApp {
         private var shownHeight = 0
         private var shownDpi = 0
 
+        /** The tile the finger is on, in its own pixels: may differ from [shownWidth] while a resize is still on its way. */
+        @Volatile
+        private var touchViewWidth = 0
+        @Volatile
+        private var touchViewHeight = 0
+
+        /** The tile under the finger is [width] x [height] pixels (its TextureView). */
+        fun noteTouchView(width: Int, height: Int) {
+            touchViewWidth = width
+            touchViewHeight = height
+        }
+
         /**
          * A picture nobody looks at, for the display while no tile can take
          * it (arranging, a page no longer kept): with no picture at all
@@ -1970,9 +1985,20 @@ internal object EmbeddedApp {
             // Full size on the tile's display, not the floating window it may have had before.
             runCatching { HiddenApi.invoke(ActivityOptions::class.java, options, "setLaunchWindowingMode", WINDOWING_MODE_FULLSCREEN) }
                 .onFailure { Log.w(TAG, "no windowing mode for $packageName", it) }
-            _status.value = runCatching { context.startActivity(intent, options.toBundle()) }
+            val started = runCatching { context.startActivity(intent, options.toBundle()) }
                 .onFailure { Log.w(TAG, "$packageName refused on display ${vd.displayId}", it) }
-                .fold({ Status.SHOWN }, { Status.BLOCKED })
+                .isSuccess
+            // Without INTERNAL_SYSTEM_WINDOW a regular start often lands on the
+            // main screen, or is ignored: the privileged shell puts it on the tile.
+            val component = intent.component?.flattenToShortString()
+            val shelled = if (!started || !allowed(context)) {
+                component?.let { cmd ->
+                    runGuarded { DockShell.shell(context, FreeformLaunch.startOnDisplayCommand(cmd, vd.displayId)) }
+                        .onFailure { Log.w(TAG, "$packageName refused am start on display ${vd.displayId}", it) }
+                        .isSuccess
+                } == true
+            } else false
+            _status.value = if (started || shelled) Status.SHOWN else Status.BLOCKED
             if (_status.value == Status.SHOWN) {
                 startedAt = SystemClock.elapsedRealtime()
                 launchedOnTile()
@@ -2196,18 +2222,73 @@ internal object EmbeddedApp {
          * refused the event (Android 9's forwarder says nothing, taken as yes).
          */
         private fun inject(event: InputEvent, id: Int): Boolean {
-            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                val to = forwarder?.takeIf { it.first == id }?.second ?: run {
-                    dropForwarder()
-                    val made = createInputForwarder?.invoke(context.getSystemService(InputManager::class.java), id) ?: error("no forwarder")
-                    forwarder = id to made
-                    made
+            val prepared = preparedTouch(event)
+            try {
+                // The helper runs as the system user and can inject without
+                // INJECT_EVENTS on Dashwheel (the usual case on a rooted tablet).
+                if (SystemDisplays.ready && SystemDisplays.inject(id, prepared)) return true
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    val to = forwarder?.takeIf { it.first == id }?.second ?: run {
+                        dropForwarder()
+                        val made = createInputForwarder?.invoke(context.getSystemService(InputManager::class.java), id) ?: error("no forwarder")
+                        forwarder = id to made
+                        made
+                    }
+                    forwardEvent?.invoke(to, prepared)
+                    return true
                 }
-                forwardEvent?.invoke(to, event)
-                return true
+                val setId = setDisplayId
+                val injectEvent = injectInputEvent
+                if (setId != null && injectEvent != null) {
+                    setId.invoke(prepared, id)
+                    if (injectEvent.invoke(context.getSystemService(InputManager::class.java), prepared, INJECT_ASYNC) == true) {
+                        return true
+                    }
+                }
+                // Helper missed it (hidden APIs, a dead binder): the same event through `input`.
+                return injectViaShell(prepared, id)
+            } finally {
+                if (prepared !== event) (prepared as? MotionEvent)?.recycle()
             }
-            setDisplayId?.invoke(event, id)
-            return injectInputEvent?.invoke(context.getSystemService(InputManager::class.java), event, INJECT_ASYNC) == true
+        }
+
+        /**
+         * [event] in the display's pixels, with a touchscreen source when a
+         * touch had none. A new MotionEvent when the original had to change
+         * size; the caller recycles that copy.
+         */
+        private fun preparedTouch(event: InputEvent): InputEvent {
+            if (event !is MotionEvent) return event
+            val sx = TileInput.scale(touchViewWidth, shownWidth)
+            val sy = TileInput.scale(touchViewHeight, shownHeight)
+            val needScale = sx != 1f || sy != 1f
+            val needSource = event.source and InputDevice.SOURCE_CLASS_POINTER == 0
+            if (!needScale && !needSource) return event
+            val copy = MotionEvent.obtain(event)
+            if (needScale) copy.transform(Matrix().apply { setScale(sx, sy) })
+            if (needSource) copy.source = InputDevice.SOURCE_TOUCHSCREEN
+            return copy
+        }
+
+        /** Last resort: `su -c input --display`, when neither the helper nor INJECT_EVENTS took the event. */
+        private fun injectViaShell(event: InputEvent, id: Int): Boolean {
+            val cmd = when (event) {
+                is MotionEvent -> {
+                    val name = TileInput.motionName(event.actionMasked) ?: return false
+                    TileInput.motionCommand(id, name, event.x, event.y)
+                }
+                is KeyEvent -> {
+                    if (event.action != KeyEvent.ACTION_DOWN) return true
+                    TileInput.keyCommand(id, event.keyCode)
+                }
+                else -> return false
+            }
+            return runCatching {
+                val p = Runtime.getRuntime().exec(arrayOf("su", "-c", cmd))
+                val code = p.waitFor()
+                if (code != 0) Log.w(TAG, "$cmd exited $code")
+                code == 0
+            }.onFailure { Log.w(TAG, "input to display $id failed", it) }.getOrDefault(false)
         }
 
         /** Lets go of Android 9's forwarder, when there is one. On [touchHandler]. */
@@ -2330,6 +2411,7 @@ internal fun EmbeddedAppCard(packageName: String, label: String, modifier: Modif
                                 v.parent?.requestDisallowInterceptTouchEvent(true)
                                 EmbeddedApp.tileTouched()
                                 // The rest of the touch comes straight from the window (EmbeddedApp.routeTouch).
+                                host.noteTouchView(v.width, v.height)
                                 EmbeddedApp.tileDown(host, event.x, event.y)
                                 host.touch(event)
                             }
