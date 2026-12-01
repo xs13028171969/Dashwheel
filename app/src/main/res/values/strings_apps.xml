@@ -95,6 +95,7 @@
     <string name="apps_window_error_gave_up">Couldn\'t keep it open as a window</string>
     <string name="apps_window_error_no_shell">No root (Magisk) and the ADB socket on port %1$d isn\'t listening</string>
     <string name="apps_window_error_still_fullscreen">Couldn\'t move %1$s into this tile; it stayed full screen. Enable freeform windows and “Force activities to be resizable” in Developer options, then reboot; or add it as an in-tile app.</string>
+    <string name="apps_window_error_embed_failed">Couldn\'t run %1$s in this tile. Root is needed to open it on a display of its own, and that helper did not start.</string>
 
     <!-- Docked app window tile: diagnostics (%1$s / %2$s are pixel rectangles or system output) -->
     <string name="apps_window_diag_position">Window %1$s → target %2$s</string>

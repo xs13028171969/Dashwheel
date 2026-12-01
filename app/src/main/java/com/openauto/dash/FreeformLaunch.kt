@@ -68,4 +68,9 @@ object FreeformLaunch {
             "cmd activity resize $taskId $bounds"
         )
     }
+
+    /** Starts [component] ("pkg/class") on virtual display [displayId], through the privileged shell. */
+    fun startOnDisplayCommand(component: String, displayId: Int): String =
+        "am start -n $component --display $displayId"
 }
+

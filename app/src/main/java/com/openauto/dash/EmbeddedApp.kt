@@ -378,7 +378,8 @@ internal object EmbeddedApp {
 
     /** Whether this Android lets touches and keys be sent to a tile's display at all. */
     private val canInject: Boolean
-        get() = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) setDisplayId != null && injectInputEvent != null
+        get() = SystemDisplays.ready || if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
+            setDisplayId != null && injectInputEvent != null
         else createInputForwarder != null && forwardEvent != null
 
     // --- The unit's keys ---------------------------------------------------
@@ -1970,9 +1971,20 @@ internal object EmbeddedApp {
             // Full size on the tile's display, not the floating window it may have had before.
             runCatching { HiddenApi.invoke(ActivityOptions::class.java, options, "setLaunchWindowingMode", WINDOWING_MODE_FULLSCREEN) }
                 .onFailure { Log.w(TAG, "no windowing mode for $packageName", it) }
-            _status.value = runCatching { context.startActivity(intent, options.toBundle()) }
+            val started = runCatching { context.startActivity(intent, options.toBundle()) }
                 .onFailure { Log.w(TAG, "$packageName refused on display ${vd.displayId}", it) }
-                .fold({ Status.SHOWN }, { Status.BLOCKED })
+                .isSuccess
+            // Without INTERNAL_SYSTEM_WINDOW a regular start often lands on the
+            // main screen, or is ignored: the privileged shell puts it on the tile.
+            val component = intent.component?.flattenToShortString()
+            val shelled = if (!started || !allowed(context)) {
+                component?.let { cmd ->
+                    runGuarded { DockShell.shell(context, FreeformLaunch.startOnDisplayCommand(cmd, vd.displayId)) }
+                        .onFailure { Log.w(TAG, "$packageName refused am start on display ${vd.displayId}", it) }
+                        .isSuccess
+                } == true
+            } else false
+            _status.value = if (started || shelled) Status.SHOWN else Status.BLOCKED
             if (_status.value == Status.SHOWN) {
                 startedAt = SystemClock.elapsedRealtime()
                 launchedOnTile()
@@ -2196,6 +2208,9 @@ internal object EmbeddedApp {
          * refused the event (Android 9's forwarder says nothing, taken as yes).
          */
         private fun inject(event: InputEvent, id: Int): Boolean {
+            // The helper runs as the system user and can inject without
+            // INJECT_EVENTS on Dashwheel (the usual case on a rooted tablet).
+            if (SystemDisplays.ready) return SystemDisplays.inject(id, event)
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                 val to = forwarder?.takeIf { it.first == id }?.second ?: run {
                     dropForwarder()

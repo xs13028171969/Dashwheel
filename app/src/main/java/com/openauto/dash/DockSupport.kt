@@ -23,6 +23,7 @@ object DockSupport {
     private const val PREFS = "dock_support"
     private const val KEY_DOCKED = "docked_before"
     private const val KEY_REFUSED = "refused"
+    private const val KEY_FREEFORM_FAILED = "freeform_failed"
 
     /** The developer switch "Enable freeform windows" (`Settings.Global.DEVELOPMENT_ENABLE_FREEFORM_WINDOWS_SUPPORT`, hidden from apps). */
     private const val ENABLE_FREEFORM_SUPPORT = "enable_freeform_support"
@@ -72,7 +73,7 @@ object DockSupport {
         if (dockedNoted) return
         dockedNoted = true
         if (dockedBefore(context)) return
-        prefs(context).edit().putBoolean(KEY_DOCKED, true).remove(KEY_REFUSED).apply()
+        prefs(context).edit().putBoolean(KEY_DOCKED, true).remove(KEY_REFUSED).remove(KEY_FREEFORM_FAILED).apply()
         Log.i(TAG, "a window docked: this unit floats apps")
     }
 
@@ -81,6 +82,19 @@ object DockSupport {
         prefs(context).edit().putBoolean(KEY_REFUSED, true).apply()
         Log.w(TAG, "the Maps dock never floated here; dock layouts no longer offered (system floats: ${systemFloats(context)})")
     }
+
+    /**
+     * A window tile could not float its app on this unit. Persisted so the
+     * next start can open the app inside the tile (through root) without
+     * going through the same failed freeform attempts first.
+     */
+    fun noteFreeformFailed(context: Context) {
+        if (freeformFailed(context)) return
+        prefs(context).edit().putBoolean(KEY_FREEFORM_FAILED, true).apply()
+        Log.w(TAG, "a window tile could not float an app here; later tiles will run the app inside")
+    }
+
+    fun freeformFailed(context: Context): Boolean = prefs(context).getBoolean(KEY_FREEFORM_FAILED, false)
 
     /** For the unit report: what decided whether the dock is offered. */
     fun describe(context: Context): String =

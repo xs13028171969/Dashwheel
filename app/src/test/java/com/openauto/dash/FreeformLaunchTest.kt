@@ -35,4 +35,12 @@ class FreeformLaunchTest {
             FreeformLaunch.resizeCommands(42, rect)
         )
     }
+
+    @Test
+    fun startOnDisplayUsesTheComponentAndTheDisplayId() {
+        assertEquals(
+            "am start -n com.autonavi.minimap/com.autonavi.minimap.Splash --display 7",
+            FreeformLaunch.startOnDisplayCommand("com.autonavi.minimap/com.autonavi.minimap.Splash", 7)
+        )
+    }
 }

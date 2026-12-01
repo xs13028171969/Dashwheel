@@ -16,6 +16,10 @@ import android.os.Looper
 import android.os.Parcel
 import android.system.Os
 import android.util.Log
+import android.hardware.input.InputManager
+import android.view.InputEvent
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.Surface
 import kotlin.system.exitProcess
 
@@ -55,6 +59,8 @@ object SystemDisplayHelper {
     const val SURFACE = 4
     const val RELEASE = 5
     const val PING = 6
+    /** An input event for a tile's display: the system user may inject it. */
+    const val INJECT = 7
 
     private const val SYSTEM_UID = 1000
 
@@ -93,7 +99,7 @@ object SystemDisplayHelper {
         Os.setuid(SYSTEM_UID)
         val context = systemContext()
         val dm = context.getSystemService(DisplayManager::class.java) ?: error("no DisplayManager")
-        val server = Server(dm)
+        val server = Server(dm, context.getSystemService(InputManager::class.java))
         if (selfTest) {
             selfTest(dm)
         } else {
@@ -184,7 +190,7 @@ object SystemDisplayHelper {
         System.out.flush()
     }
 
-    private class Server(private val dm: DisplayManager) : Binder() {
+    private class Server(private val dm: DisplayManager, private val input: InputManager?) : Binder() {
         private val displays = HashMap<Int, VirtualDisplay>()
         private val surfaces = HashMap<Int, Surface?>()
 
@@ -193,7 +199,7 @@ object SystemDisplayHelper {
 
         @SuppressLint("WrongConstant") // DESTROY_CONTENT_ON_REMOVAL is a real flag, only @hide.
         override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean {
-            if (code !in HELLO..PING) return super.onTransact(code, data, reply, flags)
+            if (code !in HELLO..INJECT) return super.onTransact(code, data, reply, flags)
             data.enforceInterface(DESCRIPTOR)
             try {
                 when (code) {
@@ -257,12 +263,32 @@ object SystemDisplayHelper {
                         reply?.writeNoException()
                         reply?.writeInt(Os.getuid())
                     }
+                    INJECT -> {
+                        val displayId = data.readInt()
+                        val key = data.readInt() != 0
+                        val event = if (key) KeyEvent.CREATOR.createFromParcel(data) else MotionEvent.CREATOR.createFromParcel(data)
+                        val taken = inject(event, displayId)
+                        reply?.writeNoException()
+                        reply?.writeInt(if (taken) 1 else 0)
+                    }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "transaction $code failed", e)
                 reply?.writeException(IllegalStateException(e.toString()))
             }
             return true
+        }
+
+        /** Sends [event] to display [id] the way the app would, as the system user. */
+        private fun inject(event: InputEvent, displayId: Int): Boolean {
+            val im = input ?: return false
+            runCatching {
+                InputEvent::class.java.getMethod("setDisplayId", Int::class.javaPrimitiveType).invoke(event, displayId)
+            }
+            val taken = InputManager::class.java
+                .getMethod("injectInputEvent", InputEvent::class.java, Int::class.javaPrimitiveType)
+                .invoke(im, event, 0)
+            return taken == true
         }
 
         private fun find(id: Int): VirtualDisplay =
