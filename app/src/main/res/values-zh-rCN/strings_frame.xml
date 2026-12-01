@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A tile's layer, on the tile panel's Layer tab while arranging (TileOptions.kt): over the other tiles, background, opacity, border, place and size by the cell -->
+    <string name="frame_tab_tile">图块</string>
+    <string name="frame_tab_layer">图层</string>
+    <string name="frame_overlap">叠在其他图块上</string>
+    <string name="frame_overlap_on">绘制在网格图块之上。可以拖到任何位置，甚至叠到另一个图块上。</string>
+    <string name="frame_overlap_off">与其他图块一起待在网格中，不会叠到别的图块上。</string>
+    <string name="frame_to_front">移到最前</string>
+    <string name="frame_to_back">移到最后</string>
+    <string name="frame_bare">无背景</string>
+    <string name="frame_bare_on">透明：只显示文字和表盘，下面的内容可以透出来。</string>
+    <string name="frame_bare_off">放在主题绘制的卡片或面板上。</string>
+    <string name="frame_opacity">不透明度</string>
+    <string name="frame_fainter">更淡</string>
+    <string name="frame_more_solid">更实</string>
+    <string name="frame_border">边框</string>
+    <string name="frame_border_off">关闭</string>
+    <string name="frame_thinner">更细</string>
+    <string name="frame_thicker">更粗</string>
+    <string name="frame_colour">边框颜色</string>
+    <string name="frame_colour_accent">强调色</string>
+    <string name="frame_colour_text">文字色</string>
+    <string name="frame_colour_white">白色</string>
+    <string name="frame_colour_black">黑色</string>
+    <string name="frame_colour_red">红色</string>
+    <string name="frame_colour_yellow">黄色</string>
+    <string name="frame_colour_green">绿色</string>
+    <string name="frame_colour_blue">蓝色</string>
+    <string name="frame_place">一次移动一格</string>
+    <string name="frame_up">上</string>
+    <string name="frame_down">下</string>
+    <string name="frame_left">左</string>
+    <string name="frame_right">右</string>
+    <string name="frame_size">网格尺寸</string>
+    <string name="frame_width">宽度</string>
+    <string name="frame_height">高度</string>
+    <string name="frame_narrower">更窄</string>
+    <string name="frame_wider">更宽</string>
+    <string name="frame_shorter">更矮</string>
+    <string name="frame_taller">更高</string>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Moments: Home follows the drive (Moments.kt, MomentsScreen.kt) -->
+    <string name="moments_title">情境</string>
+    <string name="moments_hint">主页会跟随行驶状态切换。无需点按。</string>
+    <string name="moments_apps_note">若有应用在主页的图块中运行，主页会保持原样。</string>
+    <string name="moments_settings_off">关闭：主页保持你整理好的样子</string>
+    <string name="moments_master">自动切换</string>
+    <string name="moments_now">当前</string>
+    <string name="moments_any_time">任何时候</string>
+    <string name="moments_starts">开始</string>
+    <string name="moments_ends">结束</string>
+    <string name="moments_stays">保持不动</string>
+    <string name="moments_stays_body">你触摸屏幕时不会切换</string>
+    <string name="moments_on">开</string>
+    <string name="moments_off">关</string>
+    <string name="moments_change">更改显示内容</string>
+    <string name="moments_change_hint">副本不会包含窗口中的应用和系统小组件。</string>
+    <string name="moments_custom">你自己的选择</string>
+    <string name="moments_as_it_came">默认内容</string>
+    <string name="moments_copy_of">%1$s 的副本</string>
+    <string name="moments_back_home">回到你的主页</string>
+    <string name="moment_engine_on">发动机已启动</string>
+    <string name="moment_engine_on_shows">燃油、天气和今天的安排</string>
+    <string name="moment_engine_on_starts">发动机启动时</string>
+    <string name="moment_engine_on_ends">车辆起步时</string>
+    <string name="moment_guiding">导航中</string>
+    <string name="moment_guiding_shows">把地图和下一个转弯放在前面</string>
+    <string name="moment_guiding_starts">Maps 或 Waze 开始导航时</string>
+    <string name="moment_guiding_ends">路线结束时</string>
+    <string name="moment_long">长途行驶</string>
+    <string name="moment_long_shows">续航、加油点和休息提醒</string>
+    <string name="moment_long_starts">开车满一小时后</string>
+    <string name="moment_long_ends">停车时</string>
+    <string name="moment_parked">已驻车</string>
+    <string name="moment_parked_shows">车辆健康和消息</string>
+    <string name="moment_parked_starts">行驶结束后停稳 2 分钟</string>
+    <string name="moment_parked_ends">车辆起步时</string>
+    <string name="moment_fault">出现问题</string>
+    <string name="moment_fault_shows">故障码和发动机读数</string>
+    <string name="moment_fault_starts">出现故障码时</string>
+    <string name="moment_fault_ends">5 分钟后，或按下主页键</string>
+</resources>

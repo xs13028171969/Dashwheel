@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OBD tiles: shared -->
+    <string name="vehicle_obd_not_connected">OBD 未连接</string>
+    <string name="vehicle_connect">连接</string>
+    <string name="vehicle_speed">车速</string>
+    <string name="vehicle_rpm">转速</string>
+    <string name="vehicle_coolant">冷却液</string>
+    <string name="vehicle_battery">蓄电池</string>
+    <string name="vehicle_fuel">燃油</string>
+    <string name="vehicle_close">关闭</string>
+    <string name="vehicle_cancel">取消</string>
+    <string name="vehicle_reset">重置</string>
+    <string name="vehicle_capture_a">采集 A</string>
+    <string name="vehicle_capture_b">采集 B</string>
+
+    <!-- Telemetry tile -->
+    <string name="vehicle_telemetry_title">发动机仪表</string>
+    <string name="vehicle_live">实时</string>
+    <string name="vehicle_speed_caps">车速</string>
+    <string name="vehicle_rpm_caps">转速</string>
+    <string name="vehicle_load">负荷</string>
+
+    <!-- Fault codes tile -->
+    <string name="vehicle_fault_codes_title">车辆问题</string>
+    <string name="vehicle_scan">扫描</string>
+    <string name="vehicle_clear">清除故障码</string>
+
+    <!-- OBD data tile -->
+    <string name="vehicle_obd_data_title">车辆数据</string>
+    <string name="vehicle_intake_air">进气</string>
+    <string name="vehicle_throttle">油门</string>
+    <string name="vehicle_engine_load">发动机负荷</string>
+    <string name="vehicle_fuel_level">燃油余量</string>
+
+    <!-- Fuel & range tile -->
+    <string name="vehicle_fuel_range_title">燃油与续航</string>
+    <string name="vehicle_via_canbox">来自车载盒子</string>
+    <string name="vehicle_via_obd">来自 OBD</string>
+    <string name="vehicle_fuel_no_obd">此车的 OBD 不报告燃油。可改为从车载盒子学习：需要 ROOT。</string>
+    <string name="vehicle_fuel_none">还没有燃油余量。请连接 OBD 适配器：并非所有车辆都会报告此项。</string>
+    <string name="vehicle_find_fuel_signal">查找燃油信号</string>
+    <string name="vehicle_try_obd_fuel_pid">尝试 OBD 燃油 PID</string>
+    <string name="vehicle_km_to_empty">剩余公里</string>
+    <string name="vehicle_range_approx">约续航</string>
+    <string name="vehicle_in_tank">箱内余量</string>
+    <string name="vehicle_avg_use">平均油耗</string>
+    <string name="vehicle_learn_fuel">从车载盒子学习燃油</string>
+    <string name="vehicle_recalibrate_fuel">重新校准燃油</string>
+    <string name="vehicle_find_range_signal">从车载盒子读取续航</string>
+    <string name="vehicle_learn_range">来自车载盒子的续航</string>
+    <string name="vehicle_change_range">更改续航信号</string>
+    <string name="vehicle_range_from_car">行程电脑</string>
+
+    <!-- Fuel signal finder dialog -->
+    <string name="vehicle_finder_help">把仪表盘油表显示的油量填好，点采集 A，然后关掉此页并正常用车。几天后油表下降一点时再打开，填入新数值并点采集 B。采集 A 会在重启后保留。只会列出随油量变化的字节。</string>
+    <string name="vehicle_dash_reads">仪表显示</string>
+    <string name="vehicle_waiting_canbox">正在等待车载盒子数据：需要 ROOT</string>
+    <string name="vehicle_finder_step_a">填入仪表盘显示的燃油余量，然后点采集 A。</string>
+    <string name="vehicle_finder_step_b">已在 %1$d %% 采集 A 并保存。你可以关掉此页正常行驶，等油表再降几个百分点后回来，填入新数值，然后采集 B。</string>
+    <string name="vehicle_finder_same">A 和 B 处于同一油量。请在不同油量时采集 B。</string>
+    <string name="vehicle_finder_none">没有字节跟上这次变化。请在油量下降更多后再采集 B。</string>
+    <string name="vehicle_finder_candidates">随油量变化的字节</string>
+    <string name="vehicle_finder_frame">帧 %1$s · 字节 %2$d</string>
+    <string name="vehicle_finder_raw">%1$d → %2$d · 满箱约 %3$d</string>
+    <string name="vehicle_forget_current">忘记当前信号</string>
+
+    <!-- Range signal finder dialog -->
+    <string name="vehicle_range_finder_help">打开车机的行程电脑，输入它显示的续航（剩余公里），然后点搜索。请选择实时数值与行程电脑保持一致的信号。</string>
+    <string name="vehicle_range_car_shows">行程电脑显示</string>
+    <string name="vehicle_range_search">搜索</string>
+    <string name="vehicle_range_none">没有信号保存该数值。请核对数字，让行程电脑开着几秒后再搜索。</string>
+    <string name="vehicle_range_candidates">保存该数值的信号：请选择能跟上行程电脑的那个</string>
+    <string name="vehicle_range_frame">帧 %1$s · 字节 %2$d–%3$d</string>
+
+    <!-- OBD adapter picker -->
+    <string name="vehicle_select_adapter">选择 OBD 适配器</string>
+    <string name="vehicle_no_paired">没有已配对的蓝牙设备，也没有 USB 适配器。请在蓝牙设置中配对 OBD 适配器，或插入 USB 适配器。</string>
+    <string name="vehicle_bt_settings">蓝牙设置</string>
+
+    <!-- OBD adapter status messages -->
+    <string name="vehicle_unknown_device">未知设备</string>
+    <string name="vehicle_no_response">适配器没有响应</string>
+    <string name="vehicle_no_dtc_answer">发动机电脑没有应答故障码请求。请稍后再试。</string>
+    <string name="vehicle_lamp_no_codes">发动机故障灯亮着，但没有传来故障码。请在发动机运转时再试。</string>
+    <string name="vehicle_pending">待确认</string>
+    <string name="vehicle_lamp_on">发动机故障灯亮</string>
+    <string name="vehicle_lamp_off">发动机故障灯灭</string>
+    <string name="vehicle_engine_off_hint">发动机关闭：打开点火开关时，发动机故障灯会作为自检点亮，发动机运转后熄灭。发动机运转后扫描会自行再做一次。</string>
+    <string name="vehicle_obd_scope">标准 OBD 只能看到发动机和排放故障；ABS、安全气囊和车身警告需要雪铁龙的诊断工具。</string>
+    <string name="vehicle_clear_rejected">适配器回复“%1$s”。请打开点火开关（发动机关闭）后再试。</string>
+
+    <!-- Doors tile -->
+    <string name="vehicle_doors_title">车门</string>
+    <string name="vehicle_waiting_mcu">正在等待车载盒子数据</string>
+    <string name="vehicle_waiting_mcu_root">正在等待车载盒子数据：需要 ROOT</string>
+    <string name="vehicle_door_front_left">左前</string>
+    <string name="vehicle_door_front_right">右前</string>
+    <string name="vehicle_door_rear_left">左后</string>
+    <string name="vehicle_door_rear_right">右后</string>
+    <string name="vehicle_door_tailgate">尾门</string>
+    <string name="vehicle_door_bonnet">引擎盖</string>
+    <string name="vehicle_door_any_open">有车门开着</string>
+    <string name="vehicle_doors_all_closed">全部关闭</string>
+    <string name="vehicle_door_open_caps">打开</string>
+    <string name="vehicle_door_closed">关闭</string>
+
+    <!-- CAN monitor (debug tile) -->
+    <string name="vehicle_can_monitor_title">CAN 监视：查找信号</string>
+    <string name="vehicle_can_monitor_help">车门关闭 → 采集 A。然后打开车门 → 采集 B。只会显示有明确差异的离散信号。</string>
+    <string name="vehicle_can_a_closed">A 已关闭</string>
+    <string name="vehicle_can_b_open">B 已打开</string>
+    <string name="vehicle_can_prompt">先采集 A（关闭），再采集 B（打开）以对比。</string>
+    <string name="vehicle_can_no_diff">没有干净的离散差异。请在发动机关闭时进行，以免传感器漂移，并在采集 B 时保持车门打开。</string>
+    <string name="vehicle_can_row_closed">关闭：%1$s</string>
+    <string name="vehicle_can_row_open">打开：%1$s</string>
+
+    <!-- Fault code (DTC) descriptions: title + what to check -->
+    <string name="vehicle_dtc_p0300_title">随机/多缸失火</string>
+    <string name="vehicle_dtc_p0300_fix">检查火花塞和点火线圈（THP：线圈是已知薄弱点）、喷油器，以及真空泄漏。火花塞和线圈建议成套更换。</string>
+    <string name="vehicle_dtc_p0301_title">第 1 缸失火</string>
+    <string name="vehicle_dtc_p0301_fix">把第 1 缸的线圈或火花塞换到另一缸；若失火跟着走，就更换该线圈或火花塞。同时检查第 1 缸喷油器。</string>
+    <string name="vehicle_dtc_p0302_title">第 2 缸失火</string>
+    <string name="vehicle_dtc_p0302_fix">对调线圈或火花塞以定位；检查第 2 缸喷油器和气缸压力。</string>
+    <string name="vehicle_dtc_p0303_title">第 3 缸失火</string>
+    <string name="vehicle_dtc_p0303_fix">对调线圈或火花塞以定位；检查第 3 缸喷油器和气缸压力。</string>
+    <string name="vehicle_dtc_p0304_title">第 4 缸失火</string>
+    <string name="vehicle_dtc_p0304_fix">对调线圈或火花塞以定位；检查第 4 缸喷油器和气缸压力。</string>
+    <string name="vehicle_dtc_p0016_title">曲轴/凸轮轴相位不同步（第 1 列传感器 A）</string>
+    <string name="vehicle_dtc_p0016_fix">1.6 THP 常见正时链条拉长。请检查链条、张紧器和凸轮/曲轴传感器。通常需要更换正时链条套件。</string>
+    <string name="vehicle_dtc_p0017_title">曲轴/凸轮轴相位不同步（第 1 列传感器 B）</string>
+    <string name="vehicle_dtc_p0017_fix">可能是正时链条或张紧器拉长（1.6 THP）。请检查链条和链轮。</string>
+    <string name="vehicle_dtc_p0011_title">进气凸轮轴正时过度提前（第 1 列）</string>
+    <string name="vehicle_dtc_p0011_fix">可变气门正时/凸轮相位器或机油控制阀问题。请检查机油油位和品质、VVT 电磁阀，以及正时链条磨损。</string>
+    <string name="vehicle_dtc_p0341_title">凸轮轴位置传感器范围异常</string>
+    <string name="vehicle_dtc_p0341_fix">检查凸轮轴传感器及其线路；确认正时（链条）正确。</string>
+    <string name="vehicle_dtc_p0340_title">凸轮轴位置传感器电路</string>
+    <string name="vehicle_dtc_p0340_fix">检测或更换凸轮轴传感器；检查插头和线路。</string>
+    <string name="vehicle_dtc_p0299_title">涡轮增压不足</string>
+    <string name="vehicle_dtc_p0299_fix">在 THP/HDi 上较常见。请检查增压泄漏（管路/中冷器）、废气旁通阀/涡轮执行器，以及旁通阀。</string>
+    <string name="vehicle_dtc_p0234_title">涡轮增压过高</string>
+    <string name="vehicle_dtc_p0234_fix">检查废气旁通阀执行器是否卡住、增压电磁阀，以及可变截面涡轮是否卡滞（HDi）。</string>
+    <string name="vehicle_dtc_p0087_title">油轨压力过低</string>
+    <string name="vehicle_dtc_p0087_fix">HDi：检查燃油滤清器、低压供油、高压泵和油轨压力调节器；查找进气或泄漏。</string>
+    <string name="vehicle_dtc_p0089_title">燃油压力调节器性能异常</string>
+    <string name="vehicle_dtc_p0089_fix">检查油轨压力调节器或计量阀以及油泵；检查燃油滤清器。</string>
+    <string name="vehicle_dtc_p0093_title">检测到较大燃油泄漏</string>
+    <string name="vehicle_dtc_p0093_fix">HDi：检查喷油器回油、高压油管和油泵密封处是否有柴油泄漏。</string>
+    <string name="vehicle_dtc_p0420_title">催化转化器效率低于阈值（第 1 列）</string>
+    <string name="vehicle_dtc_p0420_fix">常见原因是催化转化器老化，或后氧传感器反应迟钝。请先排除排气泄漏和失火。</string>
+    <string name="vehicle_dtc_p0401_title">EGR 流量不足</string>
+    <string name="vehicle_dtc_p0401_fix">清洗或更换 EGR 阀；检查 EGR 冷却器和通道是否积碳（HDi 上较常见）。</string>
+    <string name="vehicle_dtc_p0402_title">EGR 流量过大</string>
+    <string name="vehicle_dtc_p0402_fix">检查 EGR 阀是否卡在打开位置及其控制；清理积碳。</string>
+    <string name="vehicle_dtc_p2463_title">颗粒捕集器碳载量过高</string>
+    <string name="vehicle_dtc_p2463_fix">HDi 柴油：进行一次较长高速行驶以再生；检查 DPF 压差传感器和添加剂（Eolys）余量。可能需要强制再生。</string>
+    <string name="vehicle_dtc_p242f_title">颗粒捕集器堵塞（灰分积聚）</string>
+    <string name="vehicle_dtc_p242f_fix">DPF 接近寿命终点或已堵塞；可能需要强制再生，或清洗/更换 DPF。</string>
+    <string name="vehicle_dtc_p0113_title">进气温度传感器读数偏高</string>
+    <string name="vehicle_dtc_p0113_fix">检查进气温度传感器及其线路和插头；清洗或更换传感器（通常在空气流量计或进气管道中）。</string>
+    <string name="vehicle_dtc_p0128_title">冷却液未达到节温器调节温度</string>
+    <string name="vehicle_dtc_p0128_fix">通常是节温器卡在打开位置。请更换节温器；并确认冷却液液位和传感器正常。</string>
+    <string name="vehicle_dtc_p0135_title">氧传感器加热器（第 1 列传感器 1）</string>
+    <string name="vehicle_dtc_p0135_fix">检查前氧传感器加热电路和保险丝；若加热器开路则更换传感器。</string>
+    <string name="vehicle_dtc_p0130_title">氧传感器电路（第 1 列传感器 1）</string>
+    <string name="vehicle_dtc_p0130_fix">检查前氧传感器及其线路；若反应迟钝或损坏则更换。</string>
+    <string name="vehicle_dtc_p0171_title">混合气过稀（第 1 列）</string>
+    <string name="vehicle_dtc_p0171_fix">检查进气或真空泄漏（较常见）、脏污的空气流量计，以及燃油泵或喷油器偏弱。</string>
+    <string name="vehicle_dtc_p0172_title">混合气过浓（第 1 列）</string>
+    <string name="vehicle_dtc_p0172_fix">检查喷油器泄漏、燃油压力过高、脏污的空气流量计或氧传感器故障。</string>
+    <string name="vehicle_dtc_p0505_title">怠速空气控制系统</string>
+    <string name="vehicle_dtc_p0505_fix">清洗节气门体；检查进气泄漏和节气门电机工作是否正常。</string>
+    <string name="vehicle_dtc_p2100_title">节气门执行器电机电路</string>
+    <string name="vehicle_dtc_p2100_fix">检查节气门体电机及线路；可能需要更换节气门体。</string>
+
+    <!-- Fault codes not in the table: described from the code's structure -->
+    <string name="vehicle_dtc_unknown_code">未知故障码</string>
+    <string name="vehicle_dtc_fallback_title">%1$s %2$s 故障：%3$s</string>
+    <string name="vehicle_dtc_fallback_fix">没有存储的说明。请扫描相关故障码，检查受影响电路的传感器和线路，并搜索“%1$s Citroën C4 Picasso”以查找针对该车型的建议。</string>
+    <string name="vehicle_dtc_system_powertrain">动力系统</string>
+    <string name="vehicle_dtc_system_chassis">底盘</string>
+    <string name="vehicle_dtc_system_body">车身</string>
+    <string name="vehicle_dtc_system_network">网络</string>
+    <string name="vehicle_dtc_system_unknown">未知</string>
+    <string name="vehicle_dtc_scope_generic">通用</string>
+    <string name="vehicle_dtc_scope_manufacturer">厂家特定</string>
+    <string name="vehicle_dtc_area_fuel_air">燃油与进气计量</string>
+    <string name="vehicle_dtc_area_ignition">点火 / 失火</string>
+    <string name="vehicle_dtc_area_emissions">排放 / 辅助</string>
+    <string name="vehicle_dtc_area_idle">车速 / 怠速控制</string>
+    <string name="vehicle_dtc_area_computer">电脑 / 输出</string>
+    <string name="vehicle_dtc_area_transmission">变速箱</string>
+    <string name="vehicle_dtc_area_system">系统</string>
+
+    <!-- Why the adapter is not connected -->
+    <string name="vehicle_obd_connecting_to">正在连接到 %1$s…</string>
+    <string name="vehicle_obd_pairing_pin">正在配对：请在对话框中输入适配器的 PIN 码</string>
+    <string name="vehicle_obd_switching_bt_on">正在打开车机蓝牙…</string>
+    <string name="vehicle_obd_adapter">适配器：%1$s</string>
+    <string name="vehicle_choose_adapter">选择适配器</string>
+    <string name="vehicle_err_bt_off">车机蓝牙已关闭</string>
+    <string name="vehicle_err_not_paired">%1$s 尚未与车机配对：请点 OBD 重新配对</string>
+    <string name="vehicle_err_pairing_failed">与 %1$s 的配对未完成：请点 OBD 并输入其 PIN 码</string>
+    <string name="vehicle_err_bt_still_off">车机蓝牙已关闭且无法打开：请重启车机，然后点 OBD</string>
+    <string name="vehicle_err_bt_stuck">车机上的 Android 蓝牙卡住了：请重启车机，然后点 OBD</string>
+    <string name="vehicle_err_refused">%1$s 拒绝了连接：可能被手机或其他应用占用、未通电，或超出范围</string>
+    <string name="vehicle_err_silent">%1$s 已连接但从未应答：请打开点火开关，然后点 OBD</string>
+    <string name="vehicle_usb_cable">USB 线</string>
+    <string name="vehicle_obd_usb_allow">请在对话框中允许 Dashwheel 使用该适配器</string>
+    <string name="vehicle_err_usb_none">未插入 USB 适配器</string>
+    <string name="vehicle_err_usb_tap">请点 OBD，以允许 Dashwheel 使用 %1$s</string>
+    <string name="vehicle_err_usb_denied">未允许 Dashwheel 使用 %1$s</string>
+    <string name="vehicle_err_usb_open">无法打开 %1$s：请拔出后再插上</string>
+    <string name="vehicle_err_usb_silent">%1$s 从未像 OBD 适配器那样应答</string>
+    <string name="vehicle_err_phone_not_linked">OBD 通过手机进行：请先连接手机</string>
+    <string name="vehicle_err_phone_no_adapter">OBD 通过手机进行：请在 Companion 中选择适配器</string>
+    <string name="vehicle_obd_asking_phone">正在向手机询问适配器</string>
+    <string name="vehicle_err_phone_relay">手机无法连接到 %1$s：请确认它已插入并与手机配对</string>
+    <string name="vehicle_err_in_call">通话期间 OBD 会暂停，通话结束后恢复</string>
+    <string name="vehicle_err_phone_aa">%1$s 上的 Android Auto 正在占用 OBD 适配器</string>
+    <string name="vehicle_phone_aa_fix">如何解决</string>
+    <string name="vehicle_phone_aa_title">Android Auto 正在占用 OBD</string>
+    <string name="vehicle_phone_aa_body">手机和 OBD 适配器共用车机的蓝牙。手机上的 Android Auto 会在没有线缆时不断尝试启动，并把它占用。</string>
+    <string name="vehicle_phone_aa_step1">在手机上打开设置，然后到应用，再打开 Android Auto。</string>
+    <string name="vehicle_phone_aa_step2">点权限，然后点附近的设备，并选择不允许。</string>
+    <string name="vehicle_phone_aa_step3">把车辆熄火后再启动。</string>
+    <string name="vehicle_phone_aa_note">通话、音乐以及通过 USB 线使用的 Android Auto 仍然可用。</string>
+    <string name="vehicle_phone_aa_say">%1$s 上的 Android Auto 正在占用 OBD。解决步骤已显示在屏幕上。</string>
+    <string name="vehicle_err_permission">未授予蓝牙权限</string>
+    <string name="vehicle_obd_connect_from_bar">请用底栏中的 OBD 按钮连接</string>
+    <string name="vehicle_recent_alerts">最近提醒</string>
+    <string name="vehicle_speed_fix">车速校正</string>
+    <string name="vehicle_speed_fix_detail">加到所显示的车速上，来自车辆或高于 15 公里/小时时的 GPS，以与车速表一致</string>
+    <string name="vehicle_speed_fix_less">减小校正值</string>
+    <string name="vehicle_speed_fix_more">增大校正值</string>
+    <string name="vehicle_speed_fix_now">当前车速：%1$d 公里/小时。请调整到与车速表一致。</string>
+    <string name="vehicle_speed_fix_not_connected">请连接 OBD 适配器，即可实时看到校正后的车速。</string>
+    <string name="vehicle_clear_confirm_title">要清除故障码吗？</string>
+    <string name="vehicle_clear_confirm_body">它们会从车辆中永久清除。修理厂需要这些故障码来查找问题。</string>
+    <string name="vehicle_err_unit_bt_aa">手机的无线 Android Auto 占用了车机蓝牙，因此 %1$s 无法连接：请在手机上关闭无线 Android Auto</string>
+    <string name="vehicle_err_unit_bt_restarted">车机蓝牙曾卡住，现已重启：%1$s 将在一分钟内重新连接</string>
+    <string name="vehicle_fuel_no_obd_bus">此车的 OBD 不报告燃油。可改为从车载盒子学习。</string>
+</resources>

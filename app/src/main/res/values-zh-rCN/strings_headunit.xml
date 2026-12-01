@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings, System, Head unit: the firmware family and what it offers (HeadUnitCard.kt). -->
+<resources>
+    <string name="unit_card_title">车机</string>
+    <string name="unit_detected">%1$s，已检测到</string>
+    <string name="unit_chosen">%1$s，由你指定</string>
+    <string name="unit_choose_title">我的车机是</string>
+    <string name="unit_auto">自动</string>
+    <string name="unit_restart">重新启动 Dashwheel</string>
+    <string name="unit_restart_hint">该选择会在 Dashwheel 再次启动后生效。</string>
+    <string name="unit_caps_section">此固件提供的功能</string>
+    <string name="unit_state_live">工作中</string>
+    <string name="unit_state_ready">已就绪</string>
+    <string name="unit_needs_settings">需要设置权限或 shell</string>
+    <string name="unit_needs_shell">需要 ROOT、Shizuku 或车机的 ADB</string>
+    <string name="unit_needs_root">需要 ROOT</string>
+    <string name="unit_survival_section">休眠后保持运行</string>
+    <string name="unit_apply">应用</string>
+    <string name="unit_applied">已完成</string>
+    <string name="unit_open_whitelist">打开白名单应用</string>
+    <string name="unit_fyt_keys_title">接管方向盘按键</string>
+    <string name="unit_fyt_keys_detail">固件会把语音、通话和音乐键交给 Dashwheel，其间固件自己的应用将失去这些按键。音量和静音仍由固件控制。</string>
+    <string name="unit_needs_firmware">需要 %1$s 固件</string>
+    <string name="unit_family_qf">QF（Hizpo、ROCO K706）</string>
+    <string name="unit_family_fyt">FYT（Joying、Atoto、Mekede）</string>
+    <string name="unit_family_mtc">Microntek（Dasaita、Xtrons、Eonon）</string>
+    <string name="unit_family_topway">Topway TS</string>
+    <string name="unit_family_reglink">Reglink（联发科）</string>
+    <string name="unit_family_allwinner">全志</string>
+    <string name="unit_family_hcn">HCN（Junsun）</string>
+    <string name="unit_family_nwd">Nowadays</string>
+    <string name="unit_family_generic">普通 Android</string>
+    <string name="unit_cap_ignition">点火开关</string>
+    <string name="unit_cap_bus">车辆数据总线</string>
+    <string name="unit_cap_doors">车门</string>
+    <string name="unit_cap_steering">转向角</string>
+    <string name="unit_cap_climate">空调</string>
+    <string name="unit_cap_body">行程电脑</string>
+    <string name="unit_cap_speed">车速和转速</string>
+    <string name="unit_cap_volts">蓄电池电压</string>
+    <string name="unit_cap_temp">车外温度</string>
+    <string name="unit_cap_phone">车机上的通话</string>
+    <string name="unit_cap_media">车机播放器</string>
+    <string name="unit_cap_volume">车机音量</string>
+    <string name="unit_cap_launcher">固件的桌面选择</string>
+    <string name="unit_cap_popups">已替换固件弹窗</string>
+    <string name="unit_cap_camera">倒车影像</string>
+    <string name="unit_cap_tyres">轮胎</string>
+</resources>

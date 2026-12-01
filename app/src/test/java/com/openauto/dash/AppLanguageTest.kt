@@ -16,6 +16,7 @@ class AppLanguageTest {
     fun aDeviceInALanguageWithTextIsLeftAlone() {
         assertNull(AppLanguage.textLanguage(chosenTag = null, systemLanguage = "fr"))
         assertNull(AppLanguage.textLanguage(chosenTag = null, systemLanguage = "en"))
+        assertNull(AppLanguage.textLanguage(chosenTag = null, systemLanguage = "zh"))
     }
 
     @Test

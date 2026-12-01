@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the car says by itself: Settings -> Alerts -> What the car says (HandsFreeSettings.kt, SpokenEvents.kt) -->
+    <string name="voice_section">车辆会说什么</string>
+    <string name="voice_warnings">语音提醒和提示</string>
+    <string name="voice_warnings_detail">发动机、蓄电池、颗粒捕集器、休息、燃油、车机过热</string>
+    <string name="voice_messages">消息</string>
+    <string name="voice_messages_detail">显示并读出消息是谁发来的。</string>
+    <string name="voice_faults">新的故障码</string>
+    <string name="voice_faults_detail">扫描发现时会按名称说一次</string>
+    <string name="voice_limit_detail">持续超速时会提醒，每个限速说一次</string>
+    <string name="voice_weather">天气预警</string>
+    <string name="voice_weather_detail">你所在地和目的地的橙色和红色预警</string>
+    <string name="voice_lpg">LPG 余量偏低</string>
+    <string name="voice_lpg_detail">副油箱余量偏低时会提醒</string>
+    <string name="voice_menu_quiet">静音</string>
+    <string name="voice_menu_back">恢复语音</string>
+    <string name="voice_where">车辆主动播报的内容可在设置、提醒中开关。</string>
+
+    <!-- Spoken -->
+    <string name="voice_say_message">来自 %1$s 的消息</string>
+    <string name="voice_no_message">没有消息。</string>
+    <string name="voice_status_range">燃油大约还能行驶 %1$d 公里。</string>
+    <string name="voice_status_no_faults">没有故障码。</string>
+    <string name="voice_status_nothing">没有需要报告的问题。</string>
+    <string name="voice_quiet_on">静音至下次启动。紧急提醒仍会播出。</string>
+    <string name="voice_quiet_off">语音已恢复。</string>
+    <string name="voice_no_position">还不知道位置。</string>
+    <string name="voice_no_fuel_prices">附近没有油价信息。</string>
+    <plurals name="voice_fuel_station">
+        <item quantity="other">附近最便宜的加油站是 %1$s，距此 %2$d 公里。</item>
+    </plurals>
+    <string name="voice_guidance_stopped">导航已停止。</string>
+    <string name="voice_guidance_none">没有可以停止的导航。</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Car news for the phone companion (CarNews.kt): reminders shown as notifications. -->
+<resources>
+    <string name="news_battery_title">静置时蓄电池偏弱</string>
+    <string name="news_battery_text">发动机关闭时蓄电池读数为 %1$s 伏。如果启动变慢，请检测蓄电池。</string>
+    <string name="news_upkeep_soon">%1$s 即将到期</string>
+    <string name="news_upkeep_due">%1$s 已到期</string>
+    <string name="news_fault_title">发动机故障码：%1$s</string>
+    <string name="news_fault_text">请在车辆上打开 AI 技师，查看它们的含义。</string>
+    <string name="news_filter_title">颗粒捕集器需要一次较长行驶</string>
+    <string name="news_filter_text">已连续 %1$d 次短途行驶。请尽快安排一次 20 分钟的快速路行驶。</string>
+</resources>

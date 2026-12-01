@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common buttons and labels -->
+    <string name="dash_cancel">取消</string>
+    <string name="dash_done">完成</string>
+    <string name="dash_close">关闭</string>
+    <string name="dash_add">添加</string>
+    <string name="dash_selected">已选中</string>
+    <string name="dash_dismiss">关闭</string>
+    <string name="dash_safe_mode">安全模式。连续两次启动失败后，已关闭地图、3D 车辆和 Android 小组件。</string>
+    <string name="dash_got_it">知道了</string>
+
+    <!-- Top bar -->
+    <string name="dash_all_apps">全部应用</string>
+    <string name="dash_screen_layout">Google Maps 位置：%1$s</string>
+    <string name="dash_more">更多</string>
+    <string name="dash_obd_connected">OBD 已连接</string>
+    <string name="dash_obd_connecting">正在连接 OBD</string>
+    <string name="dash_obd_error">OBD 出错，点一下重新连接</string>
+    <string name="dash_obd_off">OBD 未开启，点一下连接</string>
+    <string name="dash_alert_battery">蓄电池 %1$.1fV</string>
+    <string name="dash_alert_coolant">冷却液 %1$d°C</string>
+
+    <!-- Top bar menu -->
+    <string name="dash_menu_edit_dashboards">编辑仪表盘</string>
+    <string name="dash_menu_done_editing">完成编辑</string>
+    <string name="dash_menu_theme">主题</string>
+
+    <!-- Edit bar (arranging a dashboard) -->
+    <string name="dash_arranging_dashboard">正在整理 %1$s</string>
+    <string name="dash_arranging_hint">点图块可看选项，长按可移动，拖动边角可调整大小。</string>
+    <string name="dash_undo">撤销</string>
+    <string name="dash_reset_page">移除仪表盘…</string>
+
+    <!-- Update banner -->
+    <string name="dash_update_downloading">正在下载更新… %1$d %%</string>
+    <string name="dash_update_installing">正在启动安装程序…</string>
+    <string name="dash_menu_check_updates">检查更新</string>
+    <string name="dash_update_checking">正在检查更新…</string>
+    <string name="dash_update_up_to_date">Dashwheel 已是最新版，v%1$s</string>
+    <string name="dash_update">更新</string>
+
+    <!-- Tiles while arranging -->
+    <string name="dash_resize_tile">调整 %1$s 的大小</string>
+    <string name="dash_app_window">%1$s 窗口</string>
+    <string name="dash_app_inside">内嵌 %1$s</string>
+    <string name="dash_describe_split_pair">分屏组合</string>
+    <string name="dash_describe_launch_bar">快捷栏</string>
+    <string name="dash_describe_widget">小组件</string>
+    <string name="dash_app_widget">应用小组件</string>
+    <string name="dash_shown_while_arranging">整理时显示</string>
+    <string name="dash_map_needs_gpu">地图需要真正的 GPU</string>
+    <string name="dash_not_on_emulator">模拟器上不可用</string>
+
+    <!-- Layout notices -->
+    <string name="dash_notice_title">布局需要空间</string>
+    <string name="dash_notice_no_space">此仪表盘没有空间放下该图块。请移除、缩小，或换到另一个仪表盘。</string>
+    <string name="dash_notice_no_room_to_move">没有空间把其他图块挪开。请先腾出一些位置。</string>
+    <string name="dash_notice_resize_overlap">这个尺寸会与另一个图块重叠。请先腾出空间再调整。</string>
+    <string name="dash_notice_no_grid_spot">网格中没有空位放置此图块。请腾出空间，或让它叠在其他图块上方。</string>
+    <string name="dash_full_title">此仪表盘已满</string>
+    <string name="dash_full_body">请移除一个图块，或把某个图块缩小，才能再添加。</string>
+
+    <!-- Add to dashboard -->
+
+    <!-- Split screen -->
+    <string name="dash_swap_split">左右交换分屏应用</string>
+    <string name="dash_split_with">与以下应用分屏…</string>
+    <string name="dash_enable_split_title">启用分屏</string>
+    <string name="dash_enable_split_body">Dashwheel 使用系统最近任务中的同一种分屏。请在设置、无障碍中打开一次 Dashwheel。</string>
+    <string name="dash_open_settings">打开设置</string>
+
+    <!-- System app install (root) -->
+    <string name="dash_system_app_title">系统应用</string>
+    <string name="dash_system_app_body">将 Dashwheel 安装为系统应用，这样添加 Android 小组件时不必每次确认。需要 ROOT，或车机在端口 %1$d 上的内部 ADB，然后重启。</string>
+    <string name="dash_root_checking">正在检查 ROOT…</string>
+    <string name="dash_root_available">已有 ROOT。若已安装 Magisk，将作为 Magisk 模块安装。</string>
+    <string name="dash_root_missing">没有 ROOT。将尝试端口 %1$d 上的内部 ADB。</string>
+    <string name="dash_install_system_app">安装为系统应用</string>
+    <string name="dash_reboot_now">立即重启</string>
+    <string name="dash_system_installed">已安装。请重启以完成。</string>
+    <string name="dash_system_failed">失败：%1$s</string>
+
+    <!-- System app-widget picker -->
+    <string name="dash_widget_unavailable">小组件缺失。其应用已被卸载或更改。</string>
+    <string name="dash_choose_widget">选择小组件</string>
+    <string name="dash_no_widgets_found">未找到小组件。</string>
+
+    <!-- Theme picker -->
+    <string name="dash_theme_picker_title">仪表盘主题</string>
+    <string name="dash_appearance_auto">自动</string>
+    <string name="dash_appearance_dark">深色</string>
+    <string name="dash_appearance_light">浅色</string>
+    <string name="dash_appearance_auto_hint">所有主题都跟随车辆的昼夜模式</string>
+    <string name="dash_appearance_dark_hint">所有主题都使用深色版本</string>
+    <string name="dash_appearance_light_hint">所有主题都使用浅色版本</string>
+    <string name="dash_auto_by_car">车辆</string>
+    <string name="dash_auto_by_sun">日出日落</string>
+    <string name="dash_auto_by_times">指定时间</string>
+    <string name="dash_auto_sun_today">今天在车辆所在地，浅色模式从 %1$s 到 %2$s</string>
+    <string name="dash_auto_sun_no_place">在车辆获得 GPS 位置前，浅色模式从 %1$s 到 %2$s</string>
+    <string name="dash_auto_sun_polar">此地全天极昼或极夜</string>
+    <string name="dash_auto_light_from">浅色开始于</string>
+    <string name="dash_auto_light_from_detail">浅色版本开始的时间</string>
+    <string name="dash_auto_dark_from">深色开始于</string>
+    <string name="dash_auto_dark_from_detail">深色版本开始的时间</string>
+    <string name="dash_auto_earlier">更早</string>
+    <string name="dash_auto_later">更晚</string>
+
+    <!-- Effects switch (theme picker): how much halo and glass a theme draws -->
+    <string name="dash_effects_title">可读性</string>
+    <string name="dash_effects_none">纯色，适合阳光下</string>
+    <string name="dash_effects_reduced">柔和</string>
+    <string name="dash_effects_full">完整光效</string>
+    <string name="dash_effects_none_hint">不透明卡片、朴素数字、无光晕：在烈日下也易读</string>
+    <string name="dash_effects_reduced_hint">光晕更柔和，保留玻璃效果</string>
+    <string name="dash_effects_full_hint">每个主题都保留全部光晕和玻璃效果</string>
+    <string name="dash_motion_driving">行驶中的动态效果</string>
+    <string name="dash_motion_driving_detail">车辆行驶时仍保持动画，而不是静止显示</string>
+    <string name="dash_bar_title">底栏</string>
+    <string name="dash_bar_auto_hide">自动隐藏底栏</string>
+    <string name="dash_bar_auto_hide_detail">不用时滑出，给仪表盘更多空间</string>
+    <string name="dash_bar_nav_keys">返回和最近任务</string>
+    <string name="dash_bar_nav_keys_detail">在底栏两端再加两个按钮，适合没有这些按键的屏幕</string>
+    <string name="dash_bar_hide_after">%1$d 秒后隐藏</string>
+    <string name="dash_bar_hide_now">立即隐藏</string>
+    <string name="dash_bar_swipe_up_detail">隐藏后，从底部边缘向上滑即可重新显示</string>
+    <string name="dash_bar_swipe_up_hint">上滑显示底栏</string>
+    <string name="dash_bar_show">显示底栏</string>
+
+    <!-- Moving: edits wait until the car has stopped -->
+    <string name="dash_drive_lock_notice">请停车后再更改</string>
+    <string name="dash_theme_night">夜间</string>
+    <string name="dash_theme_day">白天</string>
+
+    <!-- Theme names and descriptions (the enum names are what gets saved) -->
+    <string name="dash_theme_standard">标准</string>
+    <string name="dash_theme_standard_desc">简洁卡片，仪表带柔和光晕</string>
+    <string name="dash_theme_original">原版</string>
+    <string name="dash_theme_original_desc">最初的启动器外观：扁平卡片，双指针仪表</string>
+    <string name="dash_theme_aurora">极光玻璃</string>
+    <string name="dash_theme_aurora_desc">玻璃面板、发光仪表、渐变控件</string>
+    <string name="dash_theme_neon">霓虹</string>
+    <string name="dash_theme_neon_desc">蓝紫配色的未来座舱</string>
+    <string name="dash_theme_clean">简洁</string>
+    <string name="dash_theme_clean_desc">极简、高对比，易于阅读</string>
+    <string name="dash_theme_premium_glass">高级玻璃</string>
+    <string name="dash_theme_premium_glass_desc">夜间为烟茶色玻璃，白天为磨砂玻璃</string>
+    <string name="dash_theme_sporty">运动</string>
+    <string name="dash_theme_sporty_desc">红色性能座舱</string>
+    <string name="dash_theme_floating">悬浮</string>
+    <string name="dash_theme_floating_desc">没有图块背景：小组件和图标直接放在衬景上</string>
+    <string name="dash_theme_open">开放</string>
+    <string name="dash_theme_open_desc">每个小组件都重新绘制，没有背景和边框，直接落在衬景上</string>
+    <string name="dash_theme_heads_up">抬头显示</string>
+    <string name="dash_theme_heads_up_desc">地图铺满屏幕，所有小组件都直接叠在上面、没有面板，像挡风玻璃上的显示。音乐变成一张唱片。</string>
+    <string name="dash_theme_orbit">轨道</string>
+    <string name="dash_theme_orbit_desc">一切都是圆形：旋转的唱片、环形仪表、气泡</string>
+    <string name="dash_theme_cockpit">驾驶舱</string>
+    <string name="dash_theme_cockpit_desc">镀铬圆环模拟指针和拨动开关，铺在缝线皮革上</string>
+    <string name="dash_theme_horizon">地平线</string>
+    <string name="dash_theme_horizon_desc">没有小组件，只有天空和前方的道路</string>
+    <string name="dash_theme_tape_deck">卡带机</string>
+    <string name="dash_theme_tape_deck_desc">八十年代合成波车机：卡带、霓虹网格、LED 数字</string>
+    <string name="dash_theme_mistral">Mistral</string>
+    <string name="dash_theme_mistral_desc">C4 Picasso 的中央仪表：烟熏石墨底上的冷白数字，琥珀色提醒</string>
+    <string name="dash_theme_zenith">Zénith</string>
+    <string name="dash_theme_zenith_desc">会客厅式座舱：珍珠灰、白色面板，一点深蓝色点缀</string>
+    <string name="dash_theme_luxury">奢华经典</string>
+    <string name="dash_theme_luxury_desc">午夜海军蓝玻璃、香槟金细线、纤细数字</string>
+    <string name="dash_theme_eco_leaf">绿叶</string>
+    <string name="dash_theme_eco_leaf_desc">磨砂鼠尾草绿、薄荷色读数，平静而轻盈</string>
+    <string name="dash_theme_cyber">赛博运动</string>
+    <string name="dash_theme_cyber_desc">碳纤维黑，从绯红过渡到品红，底栏里是赛车仪表</string>
+    <string name="dash_theme_nordic">北欧极简</string>
+    <string name="dash_theme_nordic_desc">石墨色与冰蓝色、细线描边，没有喧哗的元素</string>
+    <string name="dash_theme_canvas">画布</string>
+    <string name="dash_theme_canvas_desc">地图铺满屏幕，行程显示在一行里。默认显示侧栏，可在显示设置中更改。</string>
+
+    <!-- Screen layouts (the enum names are what gets saved) -->
+    <string name="dash_layout_grid">仅仪表盘</string>
+    <string name="dash_layout_grid_desc">可滑动的仪表盘铺满屏幕</string>
+    <string name="dash_layout_maps_left">左侧 Google Maps</string>
+    <string name="dash_layout_maps_left_desc">Google Maps 停靠在左半边，仪表盘在右侧滑动</string>
+    <string name="dash_layout_maps_right">右侧 Google Maps</string>
+    <string name="dash_layout_maps_right_desc">Google Maps 停靠在右半边，仪表盘在左侧滑动</string>
+    <string name="dash_layout_maps_top">上方 Google Maps</string>
+    <string name="dash_layout_maps_bottom">下方 Google Maps</string>
+    <string name="dash_layout_button">布局</string>
+    <string name="dash_layout_another_app">在仪表盘旁边放置另一个应用…</string>
+    <string name="dash_layout_dock_dropped">本机只能全屏打开 Google Maps，无法以窗口显示。已回到仅仪表盘。</string>
+    <string name="dash_update_dot_hint">菜单里有一条更新在等待</string>
+    <string name="dash_update_dot_menu">菜单按钮上的圆点就是这条更新</string>
+
+    <!-- The pages' places in the cross, and an empty page -->
+    <string name="dash_page_home">主页</string>
+    <string name="dash_page_left">主页左侧</string>
+    <string name="dash_page_right">主页右侧</string>
+    <string name="dash_page_above">主页上方</string>
+    <string name="dash_page_above2">主页上方两屏</string>
+    <string name="dash_page_below">主页下方</string>
+    <string name="dash_page_below2">主页下方两屏</string>
+    <string name="dash_empty_title">这里还是空的</string>
+    <string name="dash_empty_body">可以用模板填满，也可以一块一块地添加图块。</string>
+    <!-- Updates without a strip (⋮ dot, Settings row, ready prompt); edit-mode confirms; tile options; theme gallery -->
+    <string name="dash_update_to">更新到 %1$s</string>
+    <string name="dash_update_available_detail">有比 v%1$s 更新的版本。安装后会重启 Dashwheel。</string>
+    <string name="dash_update_ready_detail">已下载，可以安装</string>
+    <string name="dash_update_ready_title">更新已就绪</string>
+    <string name="dash_update_ready_body">%1$s 已下载。安装大约需要半分钟，并会重启 Dashwheel。</string>
+    <string name="dash_update_now">立即更新</string>
+    <string name="dash_update_not_this_version">不要此版本</string>
+    <string name="dash_update_allow_installs">请允许 Dashwheel 安装更新，然后再次点更新</string>
+    <string name="dash_dashboard_options">仪表盘选项</string>
+    <string name="dash_remove_dashboard_title">要移除 %1$s 吗？</string>
+    <string name="dash_remove_dashboard_body">可以清空它，也可以连同图块一起从滑动页面中拿掉。撤销即可恢复。</string>
+    <string name="dash_tile_remove">移除</string>
+    <string name="dash_tile_restart_app">重新启动应用</string>
+    <!-- The bar's Apps button, labelled -->
+    <string name="dash_apps">应用</string>
+    <!-- Tiles on the dashboard that live on root or the unit's ADB, where Dashwheel has neither -->
+    <string name="dash_rootless_title">需要 ROOT 权限</string>
+    <plurals name="dash_rootless_body">
+        <item quantity="other">%1$s 需要 ROOT 权限，而本车机上的 Dashwheel 没有该权限。它将会从你的仪表盘中移除。</item>
+    </plurals>
+    <!-- The bar's position chip (PagePosition.kt) -->
+    <string name="dash_position_chip">仪表盘：%1$s</string>
+    <string name="dash_position_title">前往仪表盘</string>
+    <!-- Every dashboard at once, with + and - (DashboardsOverview.kt) -->
+    <string name="dash_dashboards">仪表盘</string>
+    <string name="dash_dashboards_hint">点一下即可打开</string>
+    <string name="dash_dashboard_add">在此处添加仪表盘</string>
+    <string name="dash_dashboard_removed">已移除 %1$s</string>
+    <string name="dash_remove_empty">清空</string>
+    <string name="dash_remove_take_out">从滑动页面中拿掉</string>
+    <string name="dash_way_home_up">上滑回到主页</string>
+    <string name="dash_way_home_down">下滑回到主页</string>
+    <string name="dash_add_tile">添加图块</string>
+    <string name="dash_theme_futuristic">未来</string>
+    <string name="dash_theme_futuristic_desc">你的车以全息影像呈现在移动的光格上，读数直接标在车上。</string>
+    <string name="dash_theme_simple">简约</string>
+    <string name="dash_theme_simple_desc">大号易读数字，车辆像展厅里一样被照亮，再配几个大按钮。</string>
+    <string name="dash_theme_modern">现代</string>
+    <string name="dash_theme_modern_desc">磨砂玻璃卡片叠在三维城市上，路线会发光。</string>
+    <string name="dash_theme_motorsport">赛车运动</string>
+    <string name="dash_theme_motorsport_desc">赛车显示：换挡指示灯、分段计时，边框会变成旗色。</string>
+    <string name="dash_theme_anime">动漫</string>
+    <string name="dash_theme_anime_desc">日落天空中的漫画分格，你的车变成会说话的贴纸。</string>
+    <string name="dash_theme_racing">竞速</string>
+    <string name="dash_theme_racing_desc">霓虹中的夜间驾驶：条纹太阳，以及赛车游戏式的仪表和小地图。</string>
+    <string name="dash_theme_panorama">全景</string>
+    <string name="dash_theme_panorama_desc">一条弯曲的玻璃灯带，车辆立在发光基座上，还有方向盘停靠位。</string>
+    <string name="dash_theme_liquid">液态</string>
+    <string name="dash_theme_liquid_desc">玻璃在明亮壁纸上折射光线，车辆在中间转动。</string>
+    <string name="dash_theme_expressive">表现力</string>
+    <string name="dash_theme_expressive_desc">大胆的形状和正在播放的音乐颜色；每个小组件都有自己的外形。</string>
+    <string name="dash_theme_kinetic">动感文字</string>
+    <string name="dash_theme_kinetic_desc">文字优先：下一个转弯用大号动态字体显示，其余内容在下方滚动。</string>
+    <string name="dash_theme_glyph">点阵</string>
+    <string name="dash_theme_glyph_desc">灯板上的点阵数字，逼真的按键，以及沿边缘的灯带。</string>
+    <string name="dash_theme_windshield">风挡</string>
+    <string name="dash_theme_windshield_desc">顶部一条信息带，集中你扫一眼就能看到的内容，下方是绘制的夜路。</string>
+    <string name="dash_theme_terrain">地形</string>
+    <string name="dash_theme_terrain_desc">车辆位于等高线风景上，问题直接钉在对应部件上。</string>
+    <string name="dash_theme_ambient">氛围</string>
+    <string name="dash_theme_ambient_desc">一片光场，文字很少：下一个转弯的一侧会升起暖光。</string>
+    <string name="dash_theme_brutal">粗犷</string>
+    <string name="dash_theme_brutal_desc">醒目的平涂色彩、粗描边和巨大字体，适合在烈日下阅读。</string>
+    <string name="dash_theme_clay">黏土</string>
+    <string name="dash_theme_clay_desc">仿佛可以捏一捏的柔和粉色形状，大号圆形按键和蓬松的立体转向箭头。</string>
+    <string name="dash_theme_chrome">镀铬</string>
+    <string name="dash_theme_chrome_desc">液态镀铬字体、全息芯片，以及随音乐摆动的金属水滴。</string>
+    <string name="dash_theme_spatial">空间</string>
+    <string name="dash_theme_spatial_desc">玻璃窗口以不同景深悬浮在夜间三维城市之上。</string>
+    <string name="dash_theme_paper">纸感</string>
+    <string name="dash_theme_paper_desc">灰底墨迹，像电子纸：点状地图、朴素事实，没有会动的东西。</string>
+    <string name="look_layout_applied">主页已按 %1$s 的方式排列</string>
+    <string name="dash_bar_size">底栏大小</string>
+    <string name="dash_bar_size_normal">标准</string>
+    <string name="dash_bar_size_large">偏大</string>
+    <string name="dash_bar_size_larger">更大</string>
+</resources>

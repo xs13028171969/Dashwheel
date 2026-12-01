@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The LPG tank (LpgTank.kt, LpgTankTile.kt) -->
+    <string name="lpg_kind">LPG 气罐</string>
+    <string name="lpg_kind_blurb">根据已行驶距离估算 LPG 气罐剩余量</string>
+    <string name="lpg_title">LPG</string>
+    <string name="lpg_off">设置 LPG 气罐后即可跟踪余量。</string>
+    <string name="lpg_set_up">开始设置</string>
+    <string name="lpg_first">把气罐加到最满，然后点已加满。</string>
+    <string name="lpg_full">已加满</string>
+    <string name="lpg_left">剩余 %1$s 升</string>
+    <string name="lpg_range">还能行驶 %1$d %2$s</string>
+    <string name="lpg_on_lpg">正在使用 LPG</string>
+    <string name="lpg_on_petrol">正在使用汽油</string>
+    <string name="lpg_pumped">加了多少升？</string>
+    <string name="lpg_save">保存</string>
+    <string name="lpg_skip">跳过</string>
+    <string name="lpg_use">%1$s，估算值</string>
+    <string name="lpg_use_learned">%1$s，按加油量测得</string>
+    <string name="lpg_use_label">消耗</string>
+    <string name="lpg_explanation">车辆油表只知道汽油箱。LPG 余量是根据用 LPG 行驶的公里数推算的，所以每次加满后请点已加满。</string>
+    <string name="lpg_enable">跟踪 LPG 气罐</string>
+    <string name="lpg_enable_detail">在 LPG 图块上显示余量，并在偏低时提醒</string>
+    <string name="lpg_tank_size">气罐容量，升</string>
+    <string name="lpg_use_setting">消耗，升/100 公里</string>
+    <string name="lpg_price">每升价格</string>
+    <string name="lpg_tank_hint">加满一次所需的量：LPG 气罐通常只能加到 80%%。</string>
+    <string name="lpg_use_hint">留空则从车辆油耗开始估算；每次加油都会校正。</string>
+    <string name="lpg_price_hint">留空则采用最近加油站的价格。</string>
+    <string name="lpg_mode_label">车辆何时使用 LPG</string>
+    <string name="lpg_mode_auto">热机后</string>
+    <string name="lpg_mode_always">始终</string>
+    <string name="lpg_mode_manual">由我切换时</string>
+    <string name="lpg_mode_auto_detail">大多数系统先用汽油启动。冷却液达到切换温度后才开始计算 LPG；若没有 OBD 适配器，则在本次行驶满一公里后开始计算。</string>
+    <string name="lpg_mode_manual_detail">可在图块上或用方向盘按键在 LPG 和汽油之间切换。</string>
+    <string name="lpg_switch_temp">切换温度，%1$s</string>
+    <string name="lpg_level">余量</string>
+    <string name="lpg_never_filled">还没有加满过</string>
+    <string name="lpg_last_fill">上次加满是在 %1$s</string>
+    <string name="lpg_full_now">气罐现在已满</string>
+    <string name="lpg_settings_detail">副气罐，余量根据行驶距离推算</string>
+    <plurals name="lpg_voice_low">
+        <item quantity="other">LPG 余量偏低：大约还能行驶 %1$d 公里。</item>
+    </plurals>
+    <string name="lpg_voice_full">LPG 气罐已加满。</string>
+    <string name="lpg_voice_off">尚未设置 LPG 气罐。</string>
+    <string name="lpg_voice_on_lpg">正在使用 LPG。</string>
+    <string name="lpg_voice_on_petrol">正在使用汽油。</string>
+    <string name="lpg_wheel_full">LPG 气罐已加满</string>
+    <string name="lpg_wheel_switch">LPG 或汽油</string>
+    <string name="lpg_warming">汽油，正在暖机</string>
+    <string name="lpg_lpg_off">LPG 已关闭</string>
+    <string name="lpg_now">当前</string>
+    <string name="lpg_off_hint">是你自己关掉了 LPG？请点图块上的 LPG 标记，或使用方向盘按键。再次点开或加满后会重新开始计算 LPG。</string>
+    <string name="lpg_method_label">如何计算已用的 LPG</string>
+    <string name="lpg_method_average">平均值</string>
+    <string name="lpg_method_engine">发动机读数 × 系数</string>
+    <string name="lpg_method_engine_detail">即便在使用 LPG 时，发动机电脑也会算出所需的汽油量。通过 OBD 读取再乘以系数，即可跟上市区和高速的不同工况；没有适配器时则使用平均值。</string>
+    <string name="lpg_factor">系数，每升汽油对应的 LPG 升数</string>
+    <string name="lpg_factor_learned">按加油量测得：%1$s</string>
+    <string name="lpg_flow_now">当前发动机读数：%1$s 升/小时</string>
+    <string name="lpg_flow_none">还没有发动机读数。连接适配器并让发动机运转后就会显示。</string>
+    <string name="lpg_voice_auto">发动机热机后将重新使用 LPG。</string>
+    <string name="lpg_voice_lpg_off">LPG 已关闭。正在计算汽油。</string>
+</resources>

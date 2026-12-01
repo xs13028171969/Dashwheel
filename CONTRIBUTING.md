@@ -18,7 +18,7 @@ After a crash, Dashwheel offers to send the error the next time it starts, once 
 ## Before you open a pull request
 
 - `./gradlew :app:lintGithubDebug :app:testGithubDebugUnitTest` passes. CI runs lint and the unit tests of both editions on every pull request, then a debug build. Forks get no signing secrets, and need none.
-- Every string the driver sees is in all nine languages (en, fr, de, es, it, pt, nl, pl, ru): `python tools/check_translations.py` checks it. Strings live in per-area files (`strings_<area>.xml`) with the area's prefix.
+- Every string the driver sees is in all listed languages (en, fr, de, es, it, pt, nl, pl, ru, hu, lt, tr, zh-CN): `python tools/check_translations.py` checks it. Strings live in per-area files (`strings_<area>.xml`) with the area's prefix.
 - Keep the wording short and plain: a driver reads it at a glance. No ✓, —, or text in brackets.
 - Never commit keys, tokens or a keystore: the repository is public.
 

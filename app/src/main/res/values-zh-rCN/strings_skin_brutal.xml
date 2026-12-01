@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brutal skin -->
+    <string name="brutal_talk">说话</string>
+    <string name="brutal_talk_cd">与助手对话</string>
+    <string name="brutal_next_turn">下一个转弯</string>
+    <string name="brutal_speed">车速 %1$s</string>
+    <string name="brutal_limit">限速</string>
+    <string name="brutal_weather">天气</string>
+    <string name="brutal_rain">下雨</string>
+    <string name="brutal_rain_from">从 %1$s 开始</string>
+    <string name="brutal_rain_until">直到 %1$s</string>
+    <string name="brutal_feels">体感 %1$s</string>
+    <string name="brutal_now_playing">正在播放</string>
+    <string name="brutal_range">续航</string>
+    <string name="brutal_coolant">冷却液</string>
+    <string name="brutal_fuel">燃油</string>
+    <string name="brutal_outside">车外</string>
+    <string name="brutal_battery">蓄电池</string>
+    <string name="brutal_all_good">一切正常</string>
+    <string name="brutal_check_car">请检查车辆</string>
+</resources>

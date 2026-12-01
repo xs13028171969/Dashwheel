@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Add-widget catalogue: section headings -->
+    <string name="apps_category_driving">驾驶</string>
+    <string name="apps_category_navigation">导航</string>
+    <string name="apps_category_vehicle">车辆</string>
+    <string name="apps_category_info">信息与通讯</string>
+    <string name="apps_category_apps">媒体</string>
+
+    <!-- Add-widget catalogue: built-in tiles (name, then one-line description) -->
+    <string name="apps_kind_navmap">地图</string>
+    <string name="apps_kind_navmap_blurb">免费三维地图，可搜索和规划路线</string>
+    <string name="apps_kind_navigation">转向提示</string>
+    <string name="apps_kind_navigation_blurb">来自 Google Maps 或 Waze 的下一个转弯</string>
+    <string name="apps_kind_pip_anchor">地图窗口</string>
+    <string name="apps_kind_pip_anchor_blurb">把悬浮的地图窗口停靠在这里</string>
+    <string name="apps_kind_media">音乐播放器</string>
+    <string name="apps_kind_media_blurb">正在播放，带控制键</string>
+    <string name="apps_kind_telemetry">发动机仪表</string>
+    <string name="apps_kind_telemetry_blurb">车速表、转速、冷却液、负荷、蓄电池</string>
+    <string name="apps_kind_obd_dtc">车辆问题</string>
+    <string name="apps_kind_obd_dtc_blurb">车辆自身的警告和发动机故障码，并加以解释</string>
+    <string name="apps_kind_obd_all">全部车辆数据</string>
+    <string name="apps_kind_obd_all_blurb">所有实时 OBD 数值</string>
+    <string name="apps_kind_range">燃油与续航</string>
+    <string name="apps_kind_range_blurb">油箱油量和可行驶公里数</string>
+    <string name="apps_kind_doors">车门</string>
+    <string name="apps_kind_doors_blurb">来自车辆的车门和后备箱状态</string>
+    <string name="apps_kind_can_mon">CAN 监视</string>
+    <string name="apps_kind_can_mon_blurb">原始 CAN 帧，用于查找信号</string>
+    <string name="apps_kind_speed_hud">车速</string>
+    <string name="apps_kind_speed_hud_blurb">来自 OBD 或 GPS 的大号数字车速</string>
+    <string name="apps_kind_compass">指南针</string>
+    <string name="apps_kind_compass_blurb">航向、海拔和 GPS 车速</string>
+    <string name="apps_kind_trip">行程电脑</string>
+    <string name="apps_kind_trip_blurb">本次行驶和自上次加油以来的油耗与费用</string>
+    <string name="apps_kind_gforce">G 力</string>
+    <string name="apps_kind_gforce_blurb">过弯和制动的加速度</string>
+    <string name="apps_kind_parking">停车位置</string>
+    <string name="apps_kind_parking_blurb">保存停车位置，步行返回时可用</string>
+    <string name="apps_kind_clock">时钟</string>
+    <string name="apps_kind_clock_blurb">大号时间和日期</string>
+    <string name="apps_kind_weather">天气</string>
+    <string name="apps_kind_weather_blurb">车辆所在地的天气，无需账号</string>
+    <string name="apps_kind_calendar">日程</string>
+    <string name="apps_kind_calendar_blurb">接下来的日历事项</string>
+    <string name="apps_kind_quick_dial">快捷拨号</string>
+    <string name="apps_kind_quick_dial_blurb">收藏的联系人，点一下即可拨打</string>
+    <string name="apps_kind_notifications">通知</string>
+    <string name="apps_kind_notifications_blurb">来自应用的消息和提醒</string>
+    <string name="apps_kind_audio">音频</string>
+    <string name="apps_kind_audio_blurb">音量、静音、声音和蓝牙设置</string>
+
+    <!-- Add-widget catalogue: dialog -->
+    <string name="apps_pick_launch_bar">应用快捷栏</string>
+    <string name="apps_pick_launch_bar_blurb">把常用应用排成一排</string>
+    <string name="apps_pick_system_widget">系统小组件…</string>
+    <string name="apps_pick_system_widget_blurb">任何已安装应用的小组件</string>
+    <string name="apps_cancel">取消</string>
+    <string name="apps_save">保存</string>
+
+    <!-- Launch bar tile and its editor -->
+    <string name="apps_launch_bar_empty">快捷栏：点铅笔图标来添加应用</string>
+    <string name="apps_launch_bar_edit">编辑快捷栏</string>
+    <string name="apps_launch_bar_editor_title">快捷栏应用</string>
+    <string name="apps_launch_bar_editor_empty">还没有应用。把你最常打开的加上吧。</string>
+    <string name="apps_move_left">左移</string>
+    <string name="apps_move_right">右移</string>
+    <string name="apps_remove">移除</string>
+    <string name="apps_add_app">添加应用</string>
+    <plurals name="apps_launch_bar_full">
+        <item quantity="other">快捷栏已满（%1$d 个应用）</item>
+    </plurals>
+    <string name="apps_launch_bar_add_title">添加到快捷栏</string>
+
+    <!-- App picker and all-apps drawer -->
+    <string name="apps_choose_app">选择应用</string>
+    <string name="apps_all_apps">全部应用</string>
+    <string name="apps_close_drawer">关闭应用抽屉</string>
+    <string name="apps_no_apps_found">未找到应用</string>
+
+    <!-- Docked app window tile (%1$s is the app name; the tile title is ALL CAPS) -->
+    <string name="apps_window_title">%1$s 窗口</string>
+    <string name="apps_window_maps_docked_beside">地图已停靠在仪表盘旁边。</string>
+    <string name="apps_window_docked">已停靠：%1$s（%2$s）</string>
+    <string name="apps_window_tap_to_raise">窗口被挡住了？点这里把它重新提到前面。</string>
+    <string name="apps_window_gave_up">系统将 %1$s 留在了原处</string>
+    <string name="apps_window_moving">正在把 %1$s 移到这里…</string>
+    <string name="apps_window_opening">正在这里打开 %1$s…</string>
+    <string name="apps_window_maps_hint">Google Maps 会停靠在这里。
+点下方打开，或开始导航后按主页键。</string>
+    <string name="apps_window_app_hint">%1$s 在这里运行，窗口大小与此图块相同。</string>
+    <string name="apps_window_open">在这里打开 %1$s</string>
+    <string name="apps_window_open_full">在这里打开完整的 %1$s</string>
+    <string name="apps_window_error_gave_up">无法让它以窗口形式保持打开</string>
+    <string name="apps_window_error_no_shell">没有 ROOT（Magisk），而且端口 %1$d 上的 ADB 套接字也未在监听</string>
+
+    <!-- Docked app window tile: diagnostics (%1$s / %2$s are pixel rectangles or system output) -->
+    <string name="apps_window_diag_position">窗口 %1$s → 目标 %2$s</string>
+    <string name="apps_window_diag_last">上次：%1$s</string>
+    <string name="apps_window_diag_seen">窗口：%1$s</string>
+
+    <!-- Floating split-screen swap button (accessibility label) -->
+    <string name="apps_swap_split_panes">交换分屏中的应用</string>
+    <!-- The add sheet (AddSheet.kt): widgets, apps and windows in one place -->
+    <string name="apps_add_title">添加到 %1$s</string>
+    <string name="apps_tab_widgets">小组件</string>
+    <string name="apps_tab_apps">应用</string>
+    <string name="apps_search">搜索</string>
+    <string name="apps_category_all">全部</string>
+    <string name="apps_embed_app_starting">正在打开 %1$s</string>
+    <string name="apps_embed_app_missing">未安装 %1$s</string>
+    <string name="apps_embed_app_blocked">在本机上，%1$s 无法在图块内运行。请改为以窗口方式添加。</string>
+    <string name="apps_embed_under_dashboard">已在仪表盘下方</string>
+    <string name="apps_pair_pick_first">点选左侧的应用。</string>
+    <string name="apps_pair_pick_second">左侧是 %1$s。现在点选右侧的应用。</string>
+    <string name="apps_pair_change">更换</string>
+    <string name="apps_kind_maps_inside">内嵌 Google Maps</string>
+    <string name="apps_kind_maps_inside_blurb">真正的 Google Maps 应用，在此图块中运行</string>
+    <string name="apps_kind_dash_bar">仪表盘栏</string>
+    <string name="apps_kind_dash_bar_blurb">你的各个仪表盘和应用，在此仪表盘上一键打开</string>
+    <string name="apps_most_used">最常用</string>
+    <string name="apps_kind_screen_light">Pi 屏幕亮度</string>
+    <string name="apps_kind_screen_light_blurb">副屏背光，分白天和夜间</string>
+    <string name="apps_kind_radios">Wi-Fi 和蓝牙</string>
+    <string name="apps_kind_radios_blurb">打开或关闭车机的 Wi-Fi 和蓝牙</string>
+    <string name="apps_radio_wifi">Wi-Fi</string>
+    <string name="apps_radio_bluetooth">蓝牙</string>
+    <string name="apps_radio_on">开</string>
+    <string name="apps_radio_off">关</string>
+    <string name="apps_radio_switching">正在切换</string>
+
+    <!-- Add sheet: what a widget is missing right now, and the kinds already placed -->
+    <string name="apps_needs_obd">需要 OBD 适配器</string>
+    <string name="apps_needs_phone">需要手机</string>
+    <string name="apps_needs_internet">需要网络</string>
+    <string name="apps_needs_root">需要 ROOT</string>
+    <string name="apps_needs_carbox">需要车载盒子</string>
+    <string name="apps_on_dashboard">在仪表盘上</string>
+    <string name="apps_as_icon">图标</string>
+    <string name="apps_as_icon_detail">打开该应用</string>
+    <string name="apps_in_tile">在图块中</string>
+    <string name="apps_in_tile_inside">在此仪表盘的图块内运行</string>
+    <string name="apps_in_tile_window">以与图块同样大小的窗口保持打开</string>
+    <string name="apps_side_by_side">并排</string>
+    <string name="apps_side_by_side_detail">分屏同时打开两个应用</string>
+    <string name="apps_icon_size">图标大小</string>
+</resources>

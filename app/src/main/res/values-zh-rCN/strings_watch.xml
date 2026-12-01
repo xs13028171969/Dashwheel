@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The sensor watch (SensorWatch.kt): the car's usual readings, learned drive after drive. -->
+    <string name="watch_title">读数监视</string>
+    <string name="watch_explanation">Dashwheel 会学习你这辆车平常的读数，并在最近几次行驶偏离平常值、故障码尚未出现时开口提醒。</string>
+    <string name="watch_settings_detail">当某项读数偏离车辆的平常值时发出提醒</string>
+    <string name="watch_settings_learning">正在学习你这辆车的平常读数</string>
+    <string name="watch_readings">读数</string>
+    <string name="watch_drifted">%1$s 已偏离平常值</string>
+    <string name="watch_learning">学习中：已完成 %1$d / %2$d 次行驶</string>
+    <string name="watch_usual_only">平常为 %1$s</string>
+    <string name="watch_usual_recent">平常为 %1$s，最近为 %2$s</string>
+    <string name="watch_state_drift">已偏离</string>
+    <string name="watch_state_learning">学习中</string>
+    <string name="watch_state_normal">正常</string>
+    <string name="watch_forget">重新开始</string>
+    <string name="watch_forget_hint">更换了部件？请重新开始，以便学习新的平常值。</string>
+
+    <string name="watch_resting_volts">静置电压</string>
+    <string name="watch_charging_volts">充电电压</string>
+    <string name="watch_warmup">暖机时间</string>
+    <string name="watch_settled_coolant">热车后的冷却液温度</string>
+    <string name="watch_idle_rpm">怠速</string>
+    <string name="watch_filter_km">颗粒捕集器再生</string>
+
+    <!-- Spoken: %1$s the last drives' value, %2$s the usual one, numbers only: the unit is a word here. -->
+    <string name="watch_say_resting_low">最近几次行驶中，蓄电池静置电压低于平常：%1$s 伏，平常为 %2$s。建议检测一下。</string>
+    <string name="watch_say_charging_low">充电电压已降到 %1$s 伏，平常为 %2$s。建议检查发电机及其皮带。</string>
+    <string name="watch_say_charging_high">充电电压已升到 %1$s 伏，平常为 %2$s。建议检查发电机的调节器。</string>
+    <string name="watch_say_warmup_slow">发动机暖机变慢了：需要 %1$s 分钟，平常为 %2$s。节温器可能卡在打开位置。</string>
+    <string name="watch_say_coolant_low">热车后发动机温度低于平常：%1$s 度，平常为 %2$s。节温器可能卡在打开位置。</string>
+    <string name="watch_say_coolant_high">发动机温度高于平常：%1$s 度，平常为 %2$s。建议检查冷却液液位和风扇。</string>
+    <string name="watch_say_idle_high">怠速已升到每分钟 %1$s 转，平常为 %2$s。</string>
+    <string name="watch_say_idle_low">怠速已降到每分钟 %1$s 转，平常为 %2$s。</string>
+    <!-- %3$s: watch_unit_km or watch_unit_miles. -->
+    <string name="watch_say_filter_often">颗粒捕集器再生比以前更频繁：最近每 %1$s %3$s 一次，平常为每 %2$s。</string>
+    <string name="watch_unit_km">公里</string>
+    <string name="watch_unit_miles">英里</string>
+
+    <!-- Phone notice. -->
+    <string name="news_drift_title">%1$s 已偏离平常值</string>
+    <string name="news_drift_text">最近为 %1$s，平常为 %2$s。目前还没有故障码。</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Motorsport skin (MotorsportSkin.kt, MotorsportSkinTiles.kt). -->
+<resources>
+    <string name="skin_motorsport_cd_shift_lights">换挡指示灯，由发动机转速点亮</string>
+    <string name="skin_motorsport_flag_green">绿旗</string>
+    <string name="skin_motorsport_flag_yellow">黄旗</string>
+    <string name="skin_motorsport_flag_red">红旗</string>
+    <string name="skin_motorsport_connect_obd">连接 OBD</string>
+    <string name="skin_motorsport_choose_adapter">选择 OBD 适配器</string>
+    <string name="skin_motorsport_gear_caps">挡位</string>
+    <string name="skin_motorsport_speed_caps">车速</string>
+    <string name="skin_motorsport_rpm_caps">转速</string>
+    <string name="skin_motorsport_tap_connect_caps">点一下连接 OBD</string>
+    <string name="skin_motorsport_connecting_caps">正在连接</string>
+    <string name="skin_motorsport_obd_error_caps">OBD 出错 · 点一下重试</string>
+    <string name="skin_motorsport_live_caps">实时</string>
+    <string name="skin_motorsport_vs_usual_caps">对比平时</string>
+    <string name="skin_motorsport_tyre_fl">FL</string>
+    <string name="skin_motorsport_tyre_fr">FR</string>
+    <string name="skin_motorsport_tyre_rl">RL</string>
+    <string name="skin_motorsport_tyre_rr">RR</string>
+    <string name="skin_motorsport_water_caps">水温</string>
+    <string name="skin_motorsport_batt_caps">电池</string>
+    <string name="skin_motorsport_air_caps">气温</string>
+    <string name="skin_motorsport_load_caps">负荷</string>
+    <string name="skin_motorsport_track_caps">赛道</string>
+    <string name="skin_motorsport_finish_caps">到达 %1$s</string>
+    <string name="skin_motorsport_sector">S%1$d</string>
+    <string name="skin_motorsport_turn_left">L</string>
+    <string name="skin_motorsport_turn_right">R</string>
+    <string name="skin_motorsport_open_navigation">打开导航</string>
+    <string name="skin_motorsport_tap_allow_caps">点一下以允许访问</string>
+    <string name="skin_motorsport_tap_maps_caps">点一下打开地图</string>
+    <string name="skin_motorsport_team_radio_caps">车队电台</string>
+    <string name="skin_motorsport_on_air_caps">正在播出</string>
+    <string name="skin_motorsport_allow_media">允许媒体访问</string>
+    <string name="skin_motorsport_start_music_caps">打开一个音乐应用</string>
+    <string name="skin_motorsport_unknown_artist">未知艺人</string>
+    <string name="skin_motorsport_previous">上一首</string>
+    <string name="skin_motorsport_play">播放</string>
+    <string name="skin_motorsport_pause">暂停</string>
+    <string name="skin_motorsport_next">下一首</string>
+    <string name="skin_motorsport_local_time_caps">当地时间</string>
+    <string name="skin_motorsport_open_clock">打开时钟</string>
+    <string name="skin_motorsport_conditions_caps">天气状况</string>
+    <string name="skin_motorsport_loading_caps">正在加载</string>
+    <string name="skin_motorsport_feels_caps">体感 %1$d°</string>
+    <string name="skin_motorsport_wind_caps">风 %1$d %2$s</string>
+    <string name="skin_motorsport_tyre_slicks">光头胎</string>
+    <string name="skin_motorsport_tyre_inters">中间胎</string>
+    <string name="skin_motorsport_tyre_wets">雨胎</string>
+    <string name="skin_motorsport_pit_board_caps">维修区看板</string>
+    <string name="skin_motorsport_box_box_caps">进站进站 · 油量偏低</string>
+    <string name="skin_motorsport_open_app">打开 %1$s</string>
+    <string name="skin_motorsport_edit_launch_bar">编辑快捷栏</string>
+    <string name="skin_motorsport_launch_bar_empty_caps">还没有应用 · 点铅笔图标来添加</string>
+</resources>

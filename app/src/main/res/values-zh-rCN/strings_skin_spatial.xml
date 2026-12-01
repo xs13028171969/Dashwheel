@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spatial skin -->
+    <string name="spatial_talk_cd">与助手对话</string>
+    <string name="spatial_rain_from">降雨开始于 %1$s</string>
+    <string name="spatial_rain_until">降雨直到 %1$s</string>
+    <string name="spatial_arrival">到达 %1$s</string>
+    <string name="spatial_tab_turn">转弯</string>
+    <string name="spatial_tab_arrival">到达</string>
+    <string name="spatial_tab_fuel">燃油</string>
+    <string name="spatial_range">续航</string>
+    <string name="spatial_fuel_enough">燃油足够到达</string>
+    <string name="spatial_fuel_short">到达前请加油</string>
+    <string name="spatial_speed_limit_cd">限速 %1$d</string>
+    <string name="spatial_rpm">转/分</string>
+    <string name="spatial_coolant">冷却液</string>
+    <string name="spatial_battery">蓄电池</string>
+    <string name="spatial_load">负荷</string>
+    <string name="spatial_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+</resources>

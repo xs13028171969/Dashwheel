@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="monitor_kind">车机监视</string>
+    <string name="monitor_kind_blurb">CPU、内存、温度和占用最高的应用</string>
+    <string name="monitor_cpu">CPU</string>
+    <string name="monitor_ram">内存</string>
+    <string name="monitor_chip">芯片</string>
+    <string name="monitor_storage">存储</string>
+    <string name="monitor_up">已运行 %1$s</string>
+    <string name="monitor_apps_running">正在运行的应用</string>
+    <plurals name="monitor_apps_count">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+    <string name="monitor_busiest">最忙：%1$s</string>
+    <string name="monitor_no_shell">查看 CPU 和正在运行的应用需要 ROOT</string>
+    <string name="monitor_reading">正在读取车机…</string>
+    <string name="monitor_stop">停止</string>
+    <string name="monitor_stop_hint">停止应用可释放其内存。导航和音乐也会一并停止。</string>
+    <string name="monitor_system">系统</string>
+    <string name="monitor_hot_alert">车机温度偏高，已达 %1$d 度。</string>
+    <string name="gear_kind">挡位</string>
+    <string name="gear_kind_blurb">当前挡位，以及倒挡</string>
+    <string name="gear_reverse">倒挡</string>
+    <string name="gear_free">空挡滑行</string>
+    <string name="gear_stopped">已停止</string>
+    <string name="gear_nth">%1$d 挡</string>
+    <string name="gear_needs_data">需要 OBD 适配器或车载盒子</string>
+    <string name="design_gear_gate">挡位槽</string>
+    <string name="design_gear_gate_desc">挡位排成一行，当前挡位会亮起</string>
+    <string name="monitor_title">车机监视</string>
+    <string name="gear_title">挡位</string>
+    <plurals name="monitor_cores">
+        <item quantity="other">%1$d 个核心</item>
+    </plurals>
+    <string name="monitor_board_title">副屏</string>
+    <string name="monitor_board_clock">主频</string>
+    <string name="monitor_board_under_powered">供电不足：它会降速</string>
+    <string name="monitor_board_hot">过热：它会降速</string>
+    <string name="monitor_board_throttled">被固件限制</string>
+</resources>

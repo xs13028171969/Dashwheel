@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- First-run setup (SetupScreen.kt): the car, what the launcher may use, the look -->
+    <string name="setup_title">设置 Dashwheel</string>
+    <string name="setup_step">第 %1$d 步，共 3 步</string>
+    <string name="setup_skip">跳过</string>
+    <string name="setup_back">返回</string>
+    <string name="setup_next">继续</string>
+    <string name="setup_done">完成</string>
+    <string name="setup_car_title">你的车</string>
+    <string name="setup_car_body">填写品牌、车型和年份即可。完整规格在设置、车辆中再补。</string>
+    <string name="setup_car_make">品牌</string>
+    <string name="setup_car_model">车型</string>
+    <string name="setup_car_year">年份</string>
+    <string name="setup_car_fuel">燃料</string>
+    <string name="setup_car_gearbox">变速箱</string>
+    <string name="setup_later">以后再说</string>
+    <string name="setup_driver_side">驾驶座</string>
+    <string name="setup_driver_left">左侧</string>
+    <string name="setup_driver_right">右侧</string>
+    <string name="setup_access_title">Dashwheel 可以使用哪些功能</string>
+    <string name="setup_access_body">每一项都是可选的。在随后打开的屏幕上允许，然后再回来。</string>
+    <string name="setup_access_notifications">通知</string>
+    <string name="setup_access_notifications_detail">本机应用中的音乐和下一个转弯</string>
+    <string name="setup_access_location">位置</string>
+    <string name="setup_access_location_detail">地图、天气、行程和停车位置</string>
+    <string name="setup_access_contacts">联系人</string>
+    <string name="setup_access_contacts_detail">快捷拨号中的收藏联系人</string>
+    <string name="setup_access_calendar">日历</string>
+    <string name="setup_access_calendar_detail">日程中的今日预约</string>
+    <string name="setup_access_obd">OBD 适配器</string>
+    <string name="setup_access_obd_detail">通过蓝牙获取发动机读数、燃油和故障码</string>
+    <string name="setup_access_phone">手机</string>
+    <string name="setup_access_phone_detail">来自手机的消息、来电和日程</string>
+    <string name="setup_access_a11y">分屏和按键</string>
+    <string name="setup_access_a11y_detail">并排打开两个应用、方向盘按键，以及从手机输入文字</string>
+    <string name="setup_allow">允许</string>
+    <string name="setup_choose">选择</string>
+    <string name="setup_allowed">已允许</string>
+    <string name="setup_pair">配对</string>
+    <string name="setup_paired">已配对</string>
+    <string name="setup_obd_none">我没有适配器</string>
+    <string name="setup_obd_no_adapter">没有适配器</string>
+    <string name="setup_no_reminder">不再提醒我</string>
+    <string name="setup_look_title">外观如何</string>
+    <string name="setup_look_body">先从三个开始。全部主题都在设置、外观中。</string>
+    <string name="setup_pill">完成设置</string>
+    <string name="setup_car_tiles_title">要添加车辆图块吗？</string>
+    <string name="setup_car_tiles_body">把发动机仪表、故障码、蓄电池和暖机放到仪表盘上。</string>
+    <string name="setup_again">重新设置</string>
+    <string name="setup_again_detail">车辆、Dashwheel 可使用的功能和外观，逐步再走一遍</string>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Release notes of an available update (ReleaseNotes.kt), from the update strip -->
+    <string name="update_notes_title">%1$s 的更新内容</string>
+    <string name="update_notes_empty">此版本没有更新说明。</string>
+    <!-- The Ko-fi ask beside every release's notes, GitHub edition (ReleaseNotes.kt) -->
+    <string name="update_support_title">这是我业余时间做的</string>
+    <string name="update_support_body">Dashwheel 免费，是我用许多个夜晚做出来的。如果它让你的出行更顺心，请我喝杯咖啡，就能支撑到下一个版本。谢谢！</string>
+    <!-- Settings > About > Previous version: the way back to an earlier build (issue #76) -->
+    <string name="update_previous">上一版本</string>
+    <string name="update_previous_detail">回到此更新渠道中较早的版本</string>
+    <string name="update_previous_none">没有可以回去的更早版本</string>
+    <string name="update_previous_saved">%1$s 已保存在 Download/Dashwheel</string>
+    <string name="update_previous_failed">较早的版本无法安装</string>
+    <string name="update_previous_title">回到 %1$s</string>
+    <string name="update_previous_shell_body">Dashwheel 会用 %1$s 覆盖当前版本并重启。你的设置会保留。</string>
+    <string name="update_previous_go">返回该版本</string>
+    <string name="update_previous_manual_body">Android 不能把较旧版本覆盖安装到较新版本上。请先卸载 Dashwheel，这会丢失设置和配对，然后在车机文件管理器中打开 Download/Dashwheel/%1$s。</string>
+    <string name="update_previous_uninstall">卸载</string>
+</resources>

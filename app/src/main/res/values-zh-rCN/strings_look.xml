@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Look: the look in use, its Home, the looks by family (LookPage.kt) -->
+    <string name="look_family_new">新品</string>
+    <string name="look_family_scenes">场景</string>
+    <string name="look_family_dials">表盘</string>
+    <string name="look_family_calm">沉静</string>
+    <string name="look_family_colours">仅色彩</string>
+    <string name="look_arrange_home">按此外观整理主页</string>
+    <string name="look_arrange_home_detail">若此外观自带主页，会把它的小组件放到主页上，并可撤销</string>
+    <string name="look_home_own">自带主页布局</string>
+    <string name="look_home_own_off">此外观自带主页。按此外观整理主页已关闭。</string>
+    <string name="look_home_keeps">主页保持现状</string>
+    <!-- Settings, Look: the font of every text (LookPage.kt, DashFont) -->
+    <string name="look_font_title">字体</string>
+    <string name="look_font_own">外观自带</string>
+    <string name="look_font_sans">无衬线</string>
+    <string name="look_font_condensed">窄体</string>
+    <string name="look_font_serif">衬线</string>
+    <string name="look_font_mono">等宽</string>
+    <string name="look_font_casual">手写感</string>
+    <string name="look_font_light">细体</string>
+    <string name="start_anim_title">启动动画</string>
+    <string name="start_anim_detail">在仪表盘及其应用启动时播放。选择一个即可预览。</string>
+    <string name="start_anim_still">静止画面</string>
+    <string name="start_anim_welcome">迎宾灯光</string>
+    <string name="start_anim_assemble">组装</string>
+    <string name="start_anim_ignition">点火</string>
+    <string name="start_anim_road">夜路</string>
+    <string name="start_anim_blueprint">蓝图</string>
+    <string name="start_anim_aurora">极光</string>
+    <string name="start_greet_morning">早上好</string>
+    <string name="start_greet_afternoon">下午好</string>
+    <string name="start_greet_evening">晚上好</string>
+</resources>

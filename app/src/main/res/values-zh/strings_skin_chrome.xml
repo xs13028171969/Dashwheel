@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Chrome skin -->
+    <string name="chrome_talk_cd">与助手对话</string>
+    <string name="chrome_navigation">导航</string>
+    <string name="chrome_left_in">左转还有</string>
+    <string name="chrome_right_in">右转还有</string>
+    <string name="chrome_next_in">下一转弯还有</string>
+    <string name="chrome_arrival">到达</string>
+    <string name="chrome_to_go">剩余路程</string>
+    <string name="chrome_limit">限速 %1$d</string>
+    <string name="chrome_range">续航</string>
+    <string name="chrome_fuel">燃油</string>
+    <string name="chrome_revs">转速</string>
+    <string name="chrome_coolant">冷却液</string>
+    <string name="chrome_battery">蓄电池</string>
+    <string name="chrome_load">负荷</string>
+    <string name="chrome_engine">发动机</string>
+    <string name="chrome_weather">天气</string>
+    <string name="chrome_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+</resources>

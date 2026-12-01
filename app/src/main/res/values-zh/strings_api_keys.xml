@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Your API keys (ApiKeys.kt), Settings → System; and the Overpass server on the map servers page -->
+    <string name="api_keys_title">你的 API 密钥</string>
+    <string name="api_keys_search_detail">供 Dashwheel 代为请求的服务密钥，首先是 Gemini</string>
+    <string name="api_keys_none">尚未设置密钥</string>
+    <string name="api_keys_explanation">部分功能会请求需要你自己密钥的服务。请把密钥粘贴到这里：它只保存在本机，并且只会发送给该服务。</string>
+    <string name="api_keys_paste">粘贴密钥</string>
+    <string name="api_keys_show">显示密钥</string>
+    <string name="api_keys_hide">隐藏密钥</string>
+    <string name="api_keys_set">已设置</string>
+    <string name="api_keys_not_set">未设置</string>
+    <string name="api_keys_get">获取密钥</string>
+    <string name="api_keys_gemini_uses">AI 技师、语音回答和助手</string>
+    <string name="api_keys_tankerkoenig">Tankerkönig 密钥</string>
+    <string name="api_keys_tankerkoenig_uses">德国油价</string>
+    <string name="fuel_needs_tankerkoenig">查看德国油价需要 Tankerkönig 密钥：设置、专家、你的 API 密钥</string>
+    <string name="map_servers_overpass">Overpass 服务器</string>
+    <string name="map_servers_overpass_detail">用于限速、测速拍照和加油站名称。留空则使用公共服务器。</string>
+    <plurals name="api_keys_set_count">
+        <item quantity="other">已设置 %d 个密钥</item>
+    </plurals>
+</resources>

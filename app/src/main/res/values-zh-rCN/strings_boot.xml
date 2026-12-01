@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="boot_menu">开机标志</string>
+    <string name="boot_title">开机标志</string>
+    <string name="boot_search">搜索 %1$d 个汽车品牌</string>
+    <string name="boot_no_match">没有匹配的品牌。</string>
+    <string name="boot_downloading">正在下载标志…</string>
+    <string name="boot_bg_black">黑色</string>
+    <string name="boot_bg_white">白色</string>
+    <string name="boot_show_name">显示品牌名称</string>
+    <string name="boot_show_name_detail">写在标志下方</string>
+    <string name="boot_install">立即安装</string>
+    <string name="boot_play">立即播放</string>
+    <string name="boot_restore">恢复原版</string>
+    <string name="boot_close">关闭</string>
+    <string name="boot_building">正在生成动画…</string>
+    <string name="boot_installing">正在安装…</string>
+    <string name="boot_restoring">正在恢复…</string>
+    <string name="boot_playing">正在屏幕上播放…</string>
+    <string name="boot_installed">已安装到 %1$s。下次启动时就会看到。</string>
+    <string name="boot_install_failed">无法安装：%1$s</string>
+    <string name="boot_restored">原厂开机动画已恢复。</string>
+    <string name="boot_nothing_to_restore">没有可恢复的内容：开机动画从未改过。</string>
+    <string name="boot_restore_failed">无法恢复：%1$s</string>
+    <string name="boot_restore_confirm_title">恢复原版吗？</string>
+    <string name="boot_restore_confirm_body">将恢复车机自带的开机动画和静态标志。</string>
+    <string name="boot_play_failed">无法播放：%1$s</string>
+    <string name="boot_current">当前开机标志：%1$s</string>
+    <string name="boot_hint">用该品牌标志更改车机启动时的画面：Android 动画，以及在开启时的静态标志。使用车机内部的 ROOT ADB，不会改动 /system。原文件会先备份（同时备份到内部存储的 Dashwheel/boot_backup），点恢复即可还原。标志来自开放的 car-logos-dataset。</string>
+    <string name="boot_usb">保存到 U 盘</string>
+    <string name="boot_saving_usb">正在写入 U 盘…</string>
+    <string name="boot_saved_usb">已保存到 %1$s。拔出 U 盘再插回去，车机就会导入动画。静态标志请到：设置 → 工厂设置（8888）→ Logo set → 选择 %2$s → Update logo。</string>
+    <string name="boot_no_usb">未找到 U 盘。请插入后再试。</string>
+    <string name="boot_still">同时更改静态标志</string>
+    <string name="boot_still_detail">Android 启动前的第一张图。默认关闭：写入标志分区前会先备份，写入后再校验。</string>
+    <string name="boot_still_confirm_title">要更改静态标志吗？</string>
+    <string name="boot_still_confirm_body">静态标志将写入车机的标志分区，写入前会先备份。</string>
+    <string name="boot_still_done">静态标志也已更新。</string>
+    <string name="boot_still_failed">静态标志未更改：%1$s</string>
+    <string name="boot_still_unsupported">本机没有静态标志工具</string>
+    <string name="boot_not_qf">立即安装仅适用于它所针对的 QF001 / K706 固件。请改用保存到 U 盘。</string>
+    <string name="boot_no_adb">车机内部 ADB 没有响应（端口 %1$d），而且 Dashwheel 没有 ROOT。请打开 USB 调试（设置 → 关于 → 连续点 7 次版本号，然后到开发者选项 → USB 调试），或授予 ROOT 后再试。</string>
+</resources>

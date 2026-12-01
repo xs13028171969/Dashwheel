@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="split_a11y_description">让 Dashwheel 用系统最近任务里的同一种分屏，在仪表盘旁边打开应用。屏幕内容里它只用当前选中的输入框，用来输入你从手机发来的文字。它也会接收硬件按键，这样应用在图块里运行时，主页和返回仍然可用；你指定的方向盘按键用来翻副屏页面，其余按键原样传递。借助手机触控板，它还会在手机指针所指的位置点击和滚动。</string>
+
+    <!-- Language picker; each language is listed under its own name. -->
+    <string name="language_menu">语言</string>
+    <string name="language_title">语言</string>
+    <string name="language_system">跟随系统（%1$s）</string>
+    <string name="language_close">关闭</string>
+</resources>

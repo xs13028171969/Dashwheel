@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A dashboard from the driver's words, in the share sheet (DashDesigner.kt). -->
+    <string name="design_title">描述一个仪表盘</string>
+    <string name="design_hint">高速：限速、燃油、音乐</string>
+    <string name="design_say">说出来</string>
+    <string name="design_make">生成</string>
+    <string name="design_listening">正在听…你停下来后会自动发送。</string>
+    <string name="design_thinking">正在排布…</string>
+    <string name="design_nothing_heard">没有听到。请再试一次。</string>
+    <string name="design_no_tiles">没有返回合适的图块。请换个说法试试。</string>
+</resources>

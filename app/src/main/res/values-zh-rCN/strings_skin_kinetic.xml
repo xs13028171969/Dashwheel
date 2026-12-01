@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Kinetic skin -->
+    <string name="kinetic_menu">菜单</string>
+    <string name="kinetic_talk">说话</string>
+    <string name="kinetic_talk_cd">与助手对话</string>
+    <string name="kinetic_arrival">到达 %1$s</string>
+    <string name="kinetic_ticker_coolant">冷却液 %1$s</string>
+    <string name="kinetic_ticker_range">续航 %1$s</string>
+    <string name="kinetic_sunset">日落 %1$s</string>
+    <string name="kinetic_sunrise">日出 %1$s</string>
+    <string name="kinetic_metres">米</string>
+    <string name="kinetic_kilometres">公里</string>
+    <string name="kinetic_miles">英里</string>
+    <string name="kinetic_feet">英尺</string>
+    <string name="kinetic_yards">码</string>
+    <string name="kinetic_next">下一个</string>
+    <string name="kinetic_usual_drive">现在出发，走你的常用路线</string>
+    <string name="kinetic_home_at">到家 %1$s</string>
+    <string name="kinetic_where_to">去哪里？</string>
+    <string name="kinetic_limit">限速 %1$d</string>
+    <string name="kinetic_rpm">转/分</string>
+    <string name="kinetic_gear">挡位 %1$s</string>
+    <string name="kinetic_coolant">冷却液</string>
+    <string name="kinetic_battery">蓄电池</string>
+    <string name="kinetic_load">负荷</string>
+    <string name="kinetic_now_playing">正在播放</string>
+    <string name="kinetic_paused">已暂停</string>
+    <string name="kinetic_range">续航</string>
+    <string name="kinetic_fuel_left">燃油 %1$d %%</string>
+    <string name="kinetic_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+    <string name="kinetic_car_cd">你的车及其续航</string>
+</resources>

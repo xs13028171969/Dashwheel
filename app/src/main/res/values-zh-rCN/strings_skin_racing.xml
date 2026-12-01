@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Racing skin: words on the HUD (caps, as the game shows them) -->
+    <string name="skin_racing_finish">终点</string>
+    <string name="skin_racing_stage">赛段</string>
+    <string name="skin_racing_fuel">燃油</string>
+    <string name="skin_racing_rpm">转速</string>
+    <string name="skin_racing_temp">温度</string>
+    <string name="skin_racing_batt">电池</string>
+    <string name="skin_racing_load">负荷</string>
+    <!-- Racing skin: OBD link state on the stage card -->
+    <string name="skin_racing_live">实时</string>
+    <string name="skin_racing_linking">正在连接</string>
+    <string name="skin_racing_no_obd_tap">没有 OBD · 点一下</string>
+    <string name="skin_racing_obd_error_tap">OBD 出错 · 点一下</string>
+    <string name="skin_racing_connect_obd">连接 OBD 适配器</string>
+    <string name="skin_racing_choose_adapter">选择其他 OBD 适配器</string>
+    <!-- Racing skin: turn banner and navigation -->
+    <string name="skin_racing_left">左转</string>
+    <string name="skin_racing_right">右转</string>
+    <string name="skin_racing_tap_open_maps">点一下打开地图</string>
+    <string name="skin_racing_tap_to_allow">点一下以允许</string>
+    <string name="skin_racing_open_navigation">打开导航</string>
+    <string name="skin_racing_allow_access">允许通知访问</string>
+    <!-- Racing skin: music ticker and buttons -->
+    <string name="skin_racing_start_music">打开一个音乐应用</string>
+    <string name="skin_racing_unknown_artist">未知艺人</string>
+    <string name="skin_racing_cd_previous">上一首</string>
+    <string name="skin_racing_cd_next">下一首</string>
+    <string name="skin_racing_cd_play">播放</string>
+    <string name="skin_racing_cd_pause">暂停</string>
+    <!-- Racing skin: clock and weather -->
+    <string name="skin_racing_open_clock">打开闹钟</string>
+    <string name="skin_racing_loading">正在加载</string>
+    <string name="skin_racing_feels">体感 %1$d°</string>
+    <string name="skin_racing_wind_kmh">风速 %1$d 公里/小时</string>
+    <string name="skin_racing_wind_mph">风速 %1$d 英里/小时</string>
+    <!-- Racing skin: apps and launch bars -->
+    <string name="skin_racing_open_app">打开 %1$s</string>
+    <string name="skin_racing_edit_launch_bar">编辑快捷栏</string>
+    <string name="skin_racing_launch_bar_empty">还没有应用 · 点铅笔图标</string>
+    <string name="skin_racing_gear">挡位 %1$s</string>
+</resources>

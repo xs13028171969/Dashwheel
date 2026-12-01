@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Driving, Speed cameras on the unit: the cameras kept for when no map data server answers (SpeedCameraStore.kt). -->
+    <string name="cams_kept_title">本机上的测速摄像头</string>
+    <string name="cams_kept_row_detail">在地图数据服务器不可用时使用</string>
+    <string name="cams_kept_explanation">你行驶途中经过的测速摄像头会保存在本机；若在这里请求整个国家的数据，也会保存下来。当地图数据服务器无响应时，图块和语音提醒会改用这些数据。国家数据每周会重新读取一次。</string>
+    <string name="cams_kept_country">国家代码</string>
+    <string name="cams_kept_download">下载</string>
+    <string name="cams_kept_downloading">正在下载</string>
+    <string name="cams_kept_failed">没有地图数据服务器响应。请稍后再试。</string>
+    <string name="cams_kept_section">已保存在本机</string>
+    <string name="cams_kept_no_country">还没有国家数据</string>
+    <string name="cams_kept_remove">移除</string>
+    <string name="cams_kept_driven">来自你的行程：%1$s</string>
+    <plurals name="cams_kept_count">
+        <item quantity="other">%d 个摄像头</item>
+    </plurals>
+</resources>

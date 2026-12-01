@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A USB CAN adapter of the driver's own on slcan firmware (UsbCan.kt, UsbCanSheet.kt). -->
+    <string name="can_usb_title">USB CAN 适配器</string>
+    <string name="can_usb_detail">连接到车辆 CAN 总线的 CANable 或其他 slcan 适配器</string>
+    <string name="can_usb_explanation">刷了 slcan 固件的 USB CAN 适配器，例如 CANable，接线到车辆的 CAN-H、CAN-L 和搭铁。Dashwheel 只监听，不会向车辆总线发送数据。请在下方选择适配器，然后在我的读数中添加来自 CAN 总线的读数。</string>
+    <string name="can_usb_bitrate">总线速率</string>
+    <string name="can_usb_bitrate_hint">2008 年以后的大多数车辆为 500k。如果没有任何数据，可尝试 125k 或 250k。</string>
+    <string name="can_usb_not_slcan_hint">它没有响应 slcan 命令。CANable 需要 slcan 固件：若使用 candleLight 固件，它就不是串口设备。</string>
+    <string name="can_usb_no_listen_hint">它的固件无法在只监听、不发送的情况下工作，因此 Dashwheel 不会打开它。请更新其 slcan 固件。</string>
+    <string name="can_usb_quiet_hint">没有收到数据：请打开点火开关，检查接线，或尝试其他总线速率。</string>
+    <string name="can_usb_frames">已收到帧：%1$d</string>
+    <string name="can_usb_frames_hint">每一行是一个 ID 及其最近的数据字节。踩下踏板或打开车门：发生变化的那一行就是对应信号。</string>
+    <string name="can_usb_clear">清除</string>
+    <string name="can_usb_state_unplugged">适配器未插入</string>
+    <string name="can_usb_state_busy">适配器正在被其他地方使用</string>
+    <string name="can_usb_state_not_slcan">不是 slcan 适配器</string>
+    <string name="can_usb_state_no_listen">无法只监听</string>
+    <string name="can_usb_state_listening">已打开，总线暂时没有数据</string>
+    <string name="can_usb_state_receiving">正在接收 CAN 总线数据</string>
+</resources>
