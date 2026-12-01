@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The road recorder (RoadRecorder.kt, RoadWatchCard.kt): clips of the road kept on the phone. -->
+    <string name="road_experimental">实验性</string>
+    <string name="rec_title">记录路况</string>
+    <string name="rec_detail">路况监视运行时，此手机上会保留最近两分钟的路况。碰撞、急刹车、警告、危险警告灯或点一下，都会保存一段一分钟的片段，并把时间、地点和车速写入画面。</string>
+    <string name="rec_legal">在大多数国家是允许的，少数国家有限制（奥地利、葡萄牙）。片段只留在此手机上，不会发送到任何地方，也不录制声音。</string>
+    <string name="rec_clips_title">片段</string>
+    <string name="rec_no_clips">还没有片段。发生情况时，或你点保留片段时，会保存一段。</string>
+    <string name="rec_keep">保留片段</string>
+    <string name="rec_state_recording">正在录制</string>
+    <string name="rec_state_keeping">正在保存片段</string>
+    <string name="rec_state_hot">过热：录制已暂停</string>
+    <string name="rec_state_full">手机存储已满：录制已暂停</string>
+    <string name="rec_state_unsupported">此手机无法在监视路况的同时录制</string>
+    <string name="rec_trigger_impact">撞击</string>
+    <string name="rec_trigger_brake">急刹车</string>
+    <string name="rec_trigger_collision">碰撞警告</string>
+    <string name="rec_trigger_hazard">危险警告灯</string>
+    <string name="rec_trigger_button">手动保留</string>
+    <string name="rec_share">分享</string>
+    <string name="rec_notes">备注</string>
+    <string name="rec_delete">删除</string>
+    <string name="rec_length">%1$d 秒，%2$d MB</string>
+    <string name="rec_state_low">电量偏低：录制已暂停</string>
+    <string name="road_plug_in">请给手机充电：%1$d%%</string>
+    <string name="rec_fetch_title">让我的电脑获取片段</string>
+    <string name="rec_fetch_detail">仅通过 Tailscale，供你自己的电脑使用。把这个包含密钥的地址交给它。</string>
+    <string name="rec_fetch_no_tailscale">请在此手机上打开 Tailscale 以获取地址。</string>
+</resources>

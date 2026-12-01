@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Anime skin: comic words on the stickers -->
+    <string name="skin_anime_turn_in">%1$s 后！</string>
+    <string name="skin_anime_fuel">燃油</string>
+    <string name="skin_anime_fuel_low">油量偏低！</string>
+    <string name="skin_anime_to_go">剩余路程</string>
+    <string name="skin_anime_engine_cold">发动机正在醒过来</string>
+    <string name="skin_anime_engine_happy">发动机状态很好</string>
+    <string name="skin_anime_engine_hot">发动机过热！</string>
+    <string name="skin_anime_battery">蓄电池</string>
+    <string name="skin_anime_rpm">转/分</string>
+    <string name="skin_anime_load">负荷</string>
+    <string name="skin_anime_talk">跟我说话！</string>
+    <string name="skin_anime_talk_end">再见！</string>
+</resources>

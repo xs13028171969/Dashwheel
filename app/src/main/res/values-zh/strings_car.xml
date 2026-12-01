@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Car profile and car-care tiles (CarProfile.kt, CarCare.kt, CarCareTiles.kt, CarSettingsDialog.kt) -->
+
+    <!-- Widget picker -->
+    <string name="car_kind_filter">颗粒捕集器</string>
+    <string name="car_kind_filter_blurb">短途行驶与滤清器再生</string>
+    <string name="car_kind_warmup">发动机暖机</string>
+    <string name="car_kind_warmup_blurb">冷却液温度，冷车时请轻柔驾驶</string>
+    <string name="car_kind_battery">蓄电池</string>
+    <string name="car_kind_battery_blurb">电压与充电情况</string>
+    <string name="car_kind_my_car">我的车辆</string>
+    <string name="car_kind_my_car_blurb">机油、轮胎、保养及其他规格</string>
+    <string name="car_kind_eco">节能驾驶</string>
+    <string name="car_kind_eco_blurb">驾驶评分、油耗和费用</string>
+    <string name="car_kind_break">休息提醒</string>
+    <string name="car_kind_break_blurb">行驶时间，满 2 小时语音提醒</string>
+    <string name="car_kind_fuel_dest">到达目的地所需燃油</string>
+    <string name="car_kind_fuel_dest_blurb">续航是否够走完这条路线？</string>
+
+    <!-- Shared -->
+    <string name="car_waiting_obd">正在等待 OBD 适配器…</string>
+    <string name="car_unknown">未知</string>
+    <string name="car_running_for">发动机已运转 %1$s</string>
+    <string name="car_gears">%1$d 个挡位</string>
+    <string name="car_months">%1$d 个月</string>
+
+    <!-- Particle filter -->
+    <string name="car_filter_title">颗粒捕集器</string>
+    <string name="car_filter_none">此车没有颗粒捕集器。请在设置 → 车辆 → 我的车辆 中更改。</string>
+    <string name="car_filter_unknown">请在设置 → 车辆 → 我的车辆 中设置你的车。</string>
+    <plurals name="car_filter_short_unit">
+        <item quantity="other">连续短途行驶</item>
+    </plurals>
+    <string name="car_filter_ok">滤清器再生正常</string>
+    <string name="car_filter_needs_drive">请安排一次 20 分钟、车速高于 60 公里/小时的行驶</string>
+    <string name="car_filter_needs_drive_now">滤清器很快需要一次较长行驶</string>
+    <string name="car_filter_this_drive">本次行驶：发动机热机后已快速行驶 %1$d / %2$d 分钟</string>
+    <string name="car_filter_last_long">上次长途行驶：%1$s</string>
+    <string name="car_filter_last_long_never">还没有记录过长途行驶</string>
+    <string name="car_filter_additive">使用燃油添加剂：每次保养时请检查余量</string>
+    <string name="car_filter_regen">正在再生清洁</string>
+    <string name="car_filter_additive_low">添加剂剩余 %1$d %%。下次保养时请补充</string>
+
+    <!-- Warm-up -->
+    <string name="car_warmup_title">暖机</string>
+    <string name="car_warmup_cold">冷车：请保持在 %1$d 转/分以下</string>
+    <string name="car_warmup_warming">正在暖机</string>
+    <string name="car_warmup_warm">已热车：可以全功率行驶</string>
+
+    <!-- Battery -->
+    <string name="car_battery_title">蓄电池</string>
+    <string name="car_battery_charging">充电正常</string>
+    <string name="car_battery_charging_low">充电略低</string>
+    <string name="car_battery_not_charging">没有充电：请检查发电机</string>
+    <string name="car_battery_full">已充满</string>
+    <string name="car_battery_good">电量良好</string>
+    <string name="car_battery_low">电量偏低：行驶后即可补充</string>
+    <string name="car_battery_weak">蓄电池偏弱</string>
+    <string name="car_battery_hint_running">发动机运转时：13.2–14.8 V 为正常</string>
+    <string name="car_battery_hint_off">发动机关闭时：12.4 V 及以上为健康</string>
+    <string name="car_battery_capacity">%1$d Ah 蓄电池</string>
+
+    <!-- Eco driving -->
+    <string name="car_eco_title">节能驾驶</string>
+    <string name="car_eco_title_last">上次行驶</string>
+    <string name="car_eco_empty">将从你的下一次行驶开始统计</string>
+    <string name="car_eco_too_early">现在判断还太早</string>
+    <string name="car_eco_smooth">驾驶平顺</string>
+    <string name="car_eco_fair">一般：略显急促</string>
+    <string name="car_eco_harsh">偏猛：请放轻一些</string>
+    <string name="car_eco_band">转速位于 %1$d–%2$d 转/分</string>
+    <string name="car_eco_hard">急加速 / 急刹车</string>
+    <string name="car_eco_hard_value">%1$d / %2$d</string>
+    <string name="car_eco_clutch">在坡上用油门把车稳住</string>
+    <string name="car_eco_fuel">%1$s 公里的油耗</string>
+    <string name="car_eco_fuel_value">约 %1$s 升 · %2$s %3$s</string>
+
+    <!-- Fuel to destination -->
+    <string name="car_fuel_dest_title">到达所需燃油</string>
+    <string name="car_fuel_dest_no_range">还不知道续航：请先设置燃油与续航图块</string>
+    <string name="car_fuel_dest_no_nav">还有剩余续航。在 Maps 或 Waze 中开始导航即可对比。</string>
+    <string name="car_fuel_dest_spare_unit">公里富余</string>
+    <string name="car_fuel_dest_enough">燃油充足</string>
+    <string name="car_fuel_dest_tight">偏紧：余量不多</string>
+    <string name="car_fuel_dest_short">请在途中加油</string>
+    <string name="car_fuel_dest_detail">续航 %1$d 公里 · 还需行驶 %2$d 公里</string>
+
+    <!-- Break reminder -->
+    <string name="car_break_title">行驶时间</string>
+    <string name="car_break_ok">每 2 小时休息一次</string>
+    <string name="car_break_due">该休息了</string>
+    <string name="car_break_hint">停车 15 分钟即可重新计时</string>
+
+    <!-- My car tile -->
+    <string name="car_my_car_title">我的车辆</string>
+    <string name="car_my_car_fetch_hint">点一下，用 AI 获取完整规格</string>
+    <string name="car_my_car_name_hint">点一下以输入你的车辆</string>
+    <string name="car_source_preset">预设</string>
+    <string name="car_source_ai">来自 AI</string>
+    <string name="car_source_user">已编辑</string>
+    <string name="car_spec_engine">发动机</string>
+    <string name="car_spec_gearbox">变速箱</string>
+    <string name="car_spec_oil">机油</string>
+    <string name="car_spec_tyres">轮胎</string>
+    <string name="car_spec_service">保养</string>
+    <string name="car_gearbox_manual">手动</string>
+    <string name="car_gearbox_robotised">电控手动</string>
+    <string name="car_gearbox_automatic">自动</string>
+    <string name="car_gearbox_dual_clutch">双离合</string>
+    <string name="car_gearbox_cvt">CVT</string>
+    <string name="car_fuel_diesel">柴油</string>
+    <string name="car_fuel_petrol">汽油</string>
+    <string name="car_fuel_hybrid">混合动力</string>
+    <string name="car_fuel_lpg">LPG</string>
+    <string name="car_fuel_electric">纯电</string>
+
+    <!-- My car settings -->
+    <string name="car_menu">我的车辆</string>
+    <string name="car_my_car_title_dialog">我的车辆</string>
+    <string name="car_settings_explanation">请准确填写车型，然后让 AI 填入规格。保存前请核对。</string>
+    <string name="car_name">车辆</string>
+    <string name="car_name_hint">品牌、车型、发动机和年份</string>
+    <string name="car_fetch">用 AI 获取规格</string>
+    <string name="car_fetch_ok">规格已填入：请核对后保存</string>
+    <string name="car_fetch_failed">无法获取规格：%1$s</string>
+    <string name="car_fetch_no_key">请先在设置 → 车辆 → AI 技师 中添加 Gemini 密钥</string>
+    <string name="car_fetch_needs_key">请在设置、诊断、AI 技师中添加 Gemini 密钥，才能自动填写规格</string>
+    <string name="car_section_engine">发动机</string>
+    <string name="car_section_gearbox">变速箱</string>
+    <string name="car_section_upkeep">保养</string>
+    <string name="car_section_fuel_price">油价</string>
+    <string name="car_section_notes">已知薄弱点</string>
+    <string name="car_spec_power">功率（马力）</string>
+    <string name="car_spec_torque">扭矩（牛米）</string>
+    <string name="car_spec_torque_rpm">扭矩起始转速（转/分）</string>
+    <string name="car_spec_redline">红线转速（转/分）</string>
+    <string name="car_spec_operating_temp">工作温度（°C）</string>
+    <string name="car_spec_battery">蓄电池（Ah）</string>
+    <string name="car_spec_filter">颗粒捕集器</string>
+    <string name="car_spec_filter_detail">柴油颗粒滤清器（FAP / DPF）</string>
+    <string name="car_spec_additive">滤清器添加剂</string>
+    <string name="car_spec_additive_detail">该滤清器使用燃油添加剂（例如 Eolys）</string>
+    <string name="car_spec_gearbox_name">变速箱名称</string>
+    <string name="car_spec_gears">挡位数</string>
+    <string name="car_spec_tank">油箱（升）</string>
+    <string name="car_spec_consumption">常用油耗（升/100 公里）</string>
+    <string name="car_spec_oil_capacity">机油（升）</string>
+    <string name="car_spec_oil_spec">机油等级</string>
+    <string name="car_service_interval">每 %1$s 公里或 %2$d 个月保养一次</string>
+    <string name="car_service_interval_km">每 %1$s 公里保养一次</string>
+    <string name="car_service_interval_months">每 %1$d 个月保养一次</string>
+    <string name="car_service_interval_unknown">未设置保养周期</string>
+    <string name="car_service_from_servicing">请在保养中更改</string>
+    <string name="car_spec_timing">正时皮带 / 链条</string>
+    <string name="car_spec_tyre_size">轮胎规格</string>
+    <string name="car_spec_tyre_front">前轮（bar）</string>
+    <string name="car_spec_tyre_rear">后轮（bar）</string>
+    <string name="car_spec_fuel_price">每升价格</string>
+    <string name="car_spec_currency">货币</string>
+    <string name="car_reset_preset">重置为预设：C4 Picasso 1.6 HDi BMP6</string>
+    <string name="car_save">保存</string>
+
+    <!-- AI mechanic settings -->
+    <string name="car_ai_car">车辆</string>
+    <string name="car_ai_car_detail">%1$s。请在设置 → 车辆 → 我的车辆 中更改。</string>
+
+    <!-- Spoken by CarCare, in the mechanic's language -->
+    <string name="car_say_cold_revs">发动机仍然较冷。请再将转速保持在 %1$d 以下几分钟。</string>
+    <string name="car_say_clutch_hold">请用刹车把车稳住，不要用油门。这样会磨损这台变速箱的离合器。</string>
+    <string name="car_say_lights_on">车灯还开着。</string>
+    <string name="car_say_filter">你最近的 %1$d 次行驶都偏短。有条件时，请以超过 60 公里/小时的车速行驶 15 到 20 分钟，让颗粒捕集器自行清洁。</string>
+    <string name="car_say_filter_regen">颗粒捕集器正在自行清洁。如果可以，请再匀速行驶大约 10 分钟。</string>
+    <string name="car_say_filter_regen_standing">颗粒捕集器仍在清洁。如果可以，请再行驶几分钟再熄火。</string>
+    <string name="car_say_filter_soot">颗粒捕集器已装满 %1$d%%。请尽快安排一次 20 分钟的快速路行驶。</string>
+    <string name="car_say_filter_soot_short">你最近的 %1$d 次行驶都偏短，而且颗粒捕集器已装满 %2$d%%。请尽快安排一次 20 分钟的快速路行驶。</string>
+    <string name="car_say_filter_additive">颗粒捕集器添加剂余量偏低，为 %1$d%%。请在下次保养时补充。</string>
+    <string name="car_say_break">你已经行驶了 %1$s。该休息一下了。</string>
+    <string name="car_say_fuel_short">你的续航是 %1$d 公里，无法到达还剩 %2$d 公里的目的地。请安排中途加油。</string>
+    <string name="car_hours_minutes">%1$s %2$s</string>
+    <plurals name="car_hours">
+        <item quantity="other">%1$d 小时</item>
+    </plurals>
+    <plurals name="car_minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+
+    <!-- Which side the driver sits on (templates) -->
+    <string name="car_spec_driver_side">方向盘在右侧</string>
+    <string name="car_spec_driver_side_detail">右舵车：模板会把主要图块放在右侧</string>
+    <string name="car_battery_trip_range">本次行程：%1$s 到 %2$s 伏</string>
+    <string name="car_kind_status">车辆状态</string>
+    <string name="car_kind_status_blurb">续航、油耗、行程、里程和灯光，按车辆自己的统计显示</string>
+    <string name="car_status_title">车辆状态</string>
+    <string name="car_status_waiting">正在等待车辆数据</string>
+    <string name="car_status_lights">灯光</string>
+    <string name="car_status_lights_off">关闭</string>
+    <string name="car_status_hazard">危险警告灯</string>
+    <string name="car_status_main_beam">远光灯</string>
+    <string name="car_status_dipped">近光灯</string>
+    <string name="car_status_sidelights">示廓灯</string>
+    <string name="car_status_front_fog">前雾灯</string>
+    <string name="car_status_rear_fog">后雾灯</string>
+    <string name="car_status_odometer">里程</string>
+    <string name="car_status_trip">行程</string>
+    <string name="car_status_consumption">油耗</string>
+    <string name="car_status_range">续航</string>
+    <string name="car_status_parking_brake">驻车制动</string>
+    <string name="car_status_on">开</string>
+    <string name="car_status_off">关</string>
+    <string name="car_status_km">公里</string>
+    <string name="car_status_trip_n">行程 %1$d</string>
+    <string name="car_status_message">车辆提示</string>
+    <string name="car_warn_code">提示 %1$s</string>
+    <string name="car_say_car_warning">车辆提示：%1$s</string>
+    <string name="car_warn_engine_temp">发动机过热，请停车</string>
+    <string name="car_warn_oil_pressure">机油压力故障，请停车</string>
+    <string name="car_warn_brakes">制动故障</string>
+    <string name="car_warn_engine_stop">发动机故障，请停车</string>
+    <string name="car_warn_coolant">冷却液液位偏低</string>
+    <string name="car_warn_oil_level">机油油位偏低</string>
+    <string name="car_warn_dpf">颗粒捕集器有堵塞风险</string>
+    <string name="car_warn_steering">转向助力故障</string>
+    <string name="car_warn_abs">ABS 故障</string>
+    <string name="car_warn_esp">ESP 故障</string>
+    <string name="car_warn_gearbox">变速箱故障，请送修</string>
+    <string name="car_warn_additive">颗粒捕集器添加剂不足</string>
+    <string name="car_warn_battery">蓄电池充电故障</string>
+    <string name="car_warn_airbag">安全气囊或安全带故障</string>
+    <string name="car_warn_water_diesel">柴油滤清器中有水</string>
+    <string name="car_warn_engine_repair">发动机故障，请送修</string>
+    <string name="car_warn_pollution">排放系统故障</string>
+    <string name="car_warn_open">有车门、后备箱、引擎盖或加油口盖未关</string>
+    <string name="car_warn_tyres">胎压偏低</string>
+    <string name="car_warn_washer">玻璃清洗液不足</string>
+    <string name="car_warn_fuel">燃油不足</string>
+    <string name="car_warn_ice">有结冰风险</string>
+    <string name="car_kind_tyres">轮胎</string>
+    <string name="car_kind_tyres_blurb">各轮胎的压力和温度，来自胎压传感器</string>
+    <string name="car_tyres_title">轮胎</string>
+    <string name="car_tyres_waiting">正在等待胎压传感器</string>
+    <string name="car_tyres_spare">备胎</string>
+    <string name="car_tyres_leak">漏气</string>
+    <string name="car_tyres_low">胎压偏低</string>
+    <string name="car_tyres_high">胎压偏高</string>
+    <string name="car_tyres_hot">过热</string>
+    <string name="car_tyres_no_signal">无信号</string>
+    <string name="car_tyres_sensor_battery">传感器电量偏低</string>
+    <string name="car_tyres_alert">轮胎警告</string>
+    <string name="car_tyres_ok">所有轮胎正常</string>
+    <string name="car_belt_fasten">请系好安全带</string>
+
+    <!-- Registration certificate (CarProfile.withRegistration, CarSettingsDialog). -->
+    <string name="car_section_registration">车辆登记</string>
+    <string name="car_spec_plate">车牌</string>
+    <string name="car_spec_first_registration">首次登记</string>
+    <string name="car_spec_vin">VIN</string>
+    <string name="car_crit_air">Crit\'Air %1$d</string>
+    <string name="car_crit_air_unclassed">没有 Crit\'Air 环保标志：车龄过老，无法分级</string>
+    <string name="car_inspection_due">下次年检须在 %1$s 之前完成</string>
+    <string name="car_inspection_unknown">下次年检：尚不清楚</string>
+    <string name="car_registration_from_phone">请在手机应用的车辆分页中扫描登记文件，以填写这些信息。</string>
+    <string name="car_registration_saved_plate">已保存 %1$s 的登记信息</string>
+    <string name="car_registration_saved">登记信息已保存</string>
+    <string name="car_warn_puncture">爆胎或扎胎，请停车</string>
+    <string name="car_warn_suspension">悬挂故障</string>
+    <string name="car_warn_brake_pads">刹车片磨损</string>
+    <string name="car_warn_parking_brake">驻车制动故障</string>
+    <string name="car_warn_cruise">巡航控制故障</string>
+    <string name="car_warn_immobiliser">防盗锁止故障</string>
+    <string name="car_warn_steering_lock">转向锁故障</string>
+    <string name="car_warn_hybrid">混合动力系统故障</string>
+    <string name="car_warn_headlight_levelling">大灯调平故障</string>
+    <string name="car_warn_driving_aid">驾驶辅助故障</string>
+    <string name="car_warn_pollution_start">排放故障：发动机可能无法再次启动</string>
+    <string name="car_warn_bulb_dipped">近光灯泡损坏</string>
+    <string name="car_warn_bulb_main">远光灯泡损坏</string>
+    <string name="car_warn_bulb_brake">刹车灯泡损坏</string>
+    <string name="car_warn_bulb_brake_middle">高位刹车灯损坏</string>
+    <string name="car_warn_bulb_brake_right_rear">右后刹车灯泡损坏</string>
+    <string name="car_warn_bulb_brake_left_rear">左后刹车灯泡损坏</string>
+    <string name="car_warn_bulb_fog">雾灯灯泡损坏</string>
+    <string name="car_warn_bulb_indicator">转向灯泡损坏</string>
+    <string name="car_warn_bulb_reversing">倒车灯灯泡损坏</string>
+    <string name="car_warn_bulb_sidelight">示廓灯灯泡损坏</string>
+    <string name="car_warn_tpms">未监测胎压</string>
+    <string name="tpms_box_reset">轮胎信号中断：胎压监测盒子被重新插上了</string>
+    <string name="car_warn_key_battery">钥匙电池电量偏低</string>
+    <string name="car_warn_more">还有 %1$d 项</string>
+    <string name="car_map_back">后方</string>
+    <string name="car_map_front">前方</string>
+    <string name="car_map_top">上方</string>
+    <string name="car3d_problem">问题 %1$d</string>
+    <string name="car3d_whole_car">整车</string>
+    <string name="car3d_drag_hint">拖动以转动车辆</string>
+    <string name="car3d_details">详情</string>
+    <string name="car3d_kind">3D 车辆状态</string>
+    <string name="car3d_kind_blurb">以 3D 显示你的车，并标出问题上的位置</string>
+    <string name="car3d_tile_no_model">请在 %1$s 中添加带 3D 模型的车辆包，即可在这里看到你的车。</string>
+    <string name="mycar_view_back">车尾</string>
+    <string name="mycar_view_front">车头</string>
+    <string name="mycar_ends_hint">裁切后的车尾和车头照片：车辆问题图块会在上面标出损坏的灯</string>
+    <string name="mycar_add_back">车尾</string>
+    <string name="mycar_add_front">车头</string>
+    <string name="car_verdict_stop">请在安全时尽快停车</string>
+    <string name="car_verdict_drive">可以继续行驶</string>
+    <string name="car_verdict_fine">没有需要报告的问题</string>
+    <string name="car_verdict_unread">尚未读取</string>
+    <string name="car_verdict_stop_hint">有问题需要停车处理</string>
+    <string name="car_verdict_soon_hint">请尽快送修</string>
+    <string name="car_verdict_fine_hint">没有故障码，车辆也没有警告</string>
+    <string name="car_verdict_unread_hint">请连接 OBD 适配器以读取发动机</string>
+    <string name="car_problem_from_car">车辆</string>
+    <string name="car_problem_from_code">发动机故障码</string>
+    <string name="car_problem_with_ai">+ AI</string>
+</resources>

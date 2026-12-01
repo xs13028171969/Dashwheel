@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dashboard templates: ready-made widget sets for all 7 dashboards -->
+    <string name="templates_button">模板</string>
+    <string name="templates_daily">日常</string>
+    <string name="templates_daily_blurb">地图和音乐放在前面，车辆和日程滑一下就能看到</string>
+    <string name="templates_road_trip">长途出行</string>
+    <string name="templates_road_trip_blurb">大地图、续航、天气和停靠点，适合长途行驶</string>
+    <string name="templates_car_health">车辆健康</string>
+    <string name="templates_car_health_blurb">把车辆数据和故障码放在主页</string>
+    <string name="templates_no_car_data">还没有车辆数据来源，因此未加入车辆数据小组件。</string>
+    <string name="templates_fill_this">填充此仪表盘</string>
+    <string name="templates_fill_this_hint">模板中用于 %1$s 的页面将单独放在这里。</string>
+    <string name="templates_fill">填充</string>
+    <string name="templates_all_dashboards">全部仪表盘…</string>
+    <string name="templates_none_empty">滑动页面中没有空的仪表盘</string>
+    <string name="templates_pick_title">选择一个起点</string>
+    <string name="templates_pick_hint">滑动即可在你自己的屏幕上预览每一个</string>
+    <string name="templates_reach_home">主页</string>
+    <string name="templates_reach_row">主页及其两侧</string>
+    <string name="templates_reach_all">全部七个</string>
+    <string name="templates_reach_all_note">主页，以及它周围的仪表盘</string>
+    <string name="templates_use">使用 %1$s</string>
+    <string name="templates_undo_note">撤销会在屏幕上保留一段时间</string>
+    <string name="templates_applied">%1$s 已应用到你的仪表盘</string>
+    <string name="templates_calm">沉静</string>
+    <string name="templates_calm_blurb">只有地图和车速，没有其他内容</string>
+    <string name="templates_previous">上一个模板</string>
+    <string name="templates_next">下一个模板</string>
+    <string name="share_button">分享</string>
+    <string name="share_title">分享 %1$s</string>
+    <string name="share_this">把此仪表盘传给别人</string>
+    <string name="share_with_look">连同外观一起</string>
+    <string name="share_with_look_detail">包括主题、昼夜模式和底栏</string>
+    <string name="share_scan">用手机扫描，或把代码以文字传出</string>
+    <string name="share_save_file">保存为文件</string>
+    <string name="share_widgets_left_out">Android 小组件只留在本机：不会包含在内。</string>
+    <string name="share_use">使用分享来的仪表盘</string>
+    <string name="share_paste_hint">DW1: 代码</string>
+    <string name="share_open_file">打开文件</string>
+    <string name="share_use_hint">输入或粘贴代码，打开文件，或用 Dashwheel Companion 应用扫描二维码。</string>
+    <string name="share_missing_apps">本机没有这些应用：%1$d 个。它们的图块会保留，直到你更改。</string>
+    <string name="share_take_look">也使用它的外观</string>
+    <string name="share_replace">放到这里</string>
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Display: units and clock (Units.kt) -->
+    <string name="units_title">单位</string>
+    <string name="units_speed">车速和距离</string>
+    <string name="units_temp">温度</string>
+    <string name="units_economy">油耗</string>
+    <string name="units_clock">时钟</string>
+    <string name="units_auto">自动</string>
+    <string name="units_auto_hint">自动跟随车机的设置：%1$s</string>
+
+    <!-- Miles and mph versions of the lines that say km and km/h -->
+    <string name="units_eco_fuel_mi">%1$s 英里的油耗</string>
+    <string name="units_fuel_dest_spare_unit_mi">英里富余</string>
+    <string name="units_fuel_dest_detail_mi">续航 %1$d 英里 · 还需行驶 %2$d 英里</string>
+    <string name="units_fuel_none_mi">在 %1$d 英里内没有出售该燃油的加油站。油价目前仅覆盖法国。</string>
+    <plurals name="units_fuel_stations_mi">
+        <item quantity="other">%2$d 英里内有 %1$d 座加油站</item>
+    </plurals>
+    <string name="units_weather_details_mph">体感 %1$d° · 风速 %2$d 英里/小时</string>
+    <string name="units_weather_details_range_mph">体感 %1$d° · 风速 %2$d 英里/小时 · %3$d° / %4$d°</string>
+    <string name="units_speed_fix_now_mph">当前车速：%1$d 英里/小时。请调整到与车速表一致。</string>
+    <string name="units_mi_to_empty">剩余英里</string>
+    <string name="units_upkeep_next_mi">%1$s 还有 %2$s 英里</string>
+    <string name="units_upkeep_overdue_mi">%1$s 已超过 %2$s 英里</string>
+    <string name="units_upkeep_row_mi">%1$s 英里</string>
+    <string name="units_upkeep_odometer_mi">里程（英里）</string>
+    <string name="units_upkeep_odometer_as_of_mi">录入于 %1$s，此后又行驶了 %2$d 英里</string>
+    <string name="units_upkeep_every_mi">周期（英里）</string>
+    <string name="units_upkeep_last_mi">上次完成时的英里数</string>
+    <string name="units_cockpit_feels_wind_mph">体感 %1$d° · 风 %2$d 英里/小时</string>
+    <string name="units_orbit_wind_mph">风 %1$d 英里/小时</string>
+    <string name="units_orbit_feels_wind_mph">体感 %1$d° · %2$d 英里/小时</string>
+    <string name="units_horizon_wind_mph">风 %1$d 英里/小时</string>
+    <string name="units_tape_feels_wind_caps_mph">体感 %1$d° · 风 %2$d 英里/小时</string>
+    <string name="units_canvas_fuel_left_mi">剩余燃油可行驶 %1$d 英里</string>
+    <string name="units_alert_coolant_f">冷却液 %1$d°F</string>
+    <string name="units_car_filter_needs_drive_mph">请安排一次 20 分钟、车速高于 40 英里/小时的行驶</string>
+
+    <!-- Said aloud: full words -->
+    <string name="units_briefing_fuel_low_mi">油量偏低：大约还能行驶 %1$d 英里，请计划加油。</string>
+    <string name="units_voice_status_range_mi">燃油大约还能行驶 %1$d 英里。</string>
+    <plurals name="units_voice_fuel_station_mi">
+        <item quantity="other">附近最便宜的加油站是 %1$s，距此 %2$d 英里。</item>
+    </plurals>
+    <plurals name="units_lpg_voice_low_mi">
+        <item quantity="other">LPG 余量偏低：大约还能行驶 %1$d 英里。</item>
+    </plurals>
+    <string name="units_car_say_fuel_short_mi">你的续航是 %1$d 英里，无法到达还剩 %2$d 英里的目的地。请安排中途加油。</string>
+    <string name="units_car_say_filter_mph">你最近的 %1$d 次行驶都偏短。有条件时，请以超过 40 英里/小时的车速行驶 15 到 20 分钟，让颗粒捕集器自行清洁。</string>
+    <plurals name="units_upkeep_say_overdue_mi">
+        <item quantity="other">%1$s 已超过 %2$d 英里。</item>
+    </plurals>
+    <plurals name="units_upkeep_say_soon_mi">
+        <item quantity="other">%1$s 将在 %2$d 英里后到期。</item>
+    </plurals>
+</resources>

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Horizon skin: top bar -->
+    <string name="horizon_cd_all_apps">全部应用</string>
+    <string name="horizon_cd_screen_layout">Google Maps 位置：%1$s</string>
+    <string name="horizon_cd_more">更多</string>
+
+    <!-- Horizon skin: telemetry and speed -->
+    <string name="horizon_connect_obd">连接 OBD</string>
+    <string name="horizon_obd_connecting">正在连接 OBD…</string>
+    <string name="horizon_obd_error_retry">OBD 出错 · 点一下重试</string>
+    <string name="horizon_obd_tap_connect">点一下连接 OBD</string>
+    <string name="horizon_rpm_value">%1$s 转/分</string>
+    <string name="horizon_coolant_value">冷却液 %1$d°</string>
+    <string name="horizon_load_value">负荷 %1$d %%</string>
+
+    <!-- Horizon skin: music -->
+    <string name="horizon_cd_previous_track">上一首</string>
+    <string name="horizon_cd_pause">暂停</string>
+    <string name="horizon_cd_play">播放</string>
+    <string name="horizon_cd_next_track">下一首</string>
+    <string name="horizon_allow_media_access">允许媒体访问</string>
+    <string name="horizon_music_caps">音乐</string>
+    <string name="horizon_now_playing_caps">正在播放</string>
+    <string name="horizon_paused_caps">已暂停</string>
+    <string name="horizon_tap_allow_notification_access">点一下以允许通知访问</string>
+    <string name="horizon_play_something">在任意音乐应用中播放内容</string>
+    <string name="horizon_unknown_artist">未知艺人</string>
+
+    <!-- Horizon skin: directions -->
+    <string name="horizon_start_navigation">在 Google Maps 或 Waze 中开始导航</string>
+    <string name="horizon_open_navigation">打开导航</string>
+
+    <!-- Horizon skin: clock (a weather condition, lower case, set in the part of the day: "clear evening") -->
+    <string name="horizon_mood_morning">%1$s 的早晨</string>
+    <string name="horizon_mood_afternoon">%1$s 的午后</string>
+    <string name="horizon_mood_evening">%1$s 的傍晚</string>
+    <string name="horizon_mood_night">%1$s 的夜晚</string>
+    <string name="horizon_open_clock">打开时钟</string>
+
+    <!-- Horizon skin: weather and range -->
+    <string name="horizon_loading">正在加载…</string>
+    <string name="horizon_weather_at_car">车辆所在地天气</string>
+    <string name="horizon_feels">体感 %1$d°</string>
+    <string name="horizon_wind">风 %1$d 公里/小时</string>
+    <string name="horizon_range_fuel">续航 · 燃油 %1$d %%</string>
+
+    <!-- Horizon skin: apps and launch bar -->
+    <string name="horizon_open_app">打开 %1$s</string>
+    <string name="horizon_launch_bar_empty">还没有应用 · 点铅笔图标来添加</string>
+    <string name="horizon_cd_edit_launch_bar">编辑快捷栏</string>
+
+    <!-- Tape Deck skin: top bar -->
+    <string name="tape_apps_caps">应用</string>
+    <string name="tape_cd_all_apps">全部应用</string>
+    <string name="tape_layout_caps">布局</string>
+    <string name="tape_cd_screen_layout">Google Maps 位置：%1$s</string>
+    <string name="tape_cd_more">更多</string>
+
+    <!-- Tape Deck skin: telemetry and speed -->
+    <string name="tape_temp_caps">温度</string>
+    <string name="tape_batt_caps">电池</string>
+    <string name="tape_load_caps">负荷</string>
+    <string name="tape_cd_choose_adapter">选择 OBD 适配器</string>
+    <string name="tape_rpm_caps">转速</string>
+    <string name="tape_telemetry_caps">遥测</string>
+    <string name="tape_live_caps">实时</string>
+    <string name="tape_linking_caps">正在连接</string>
+    <string name="tape_obd_error_tap">OBD 出错 · 点一下</string>
+    <string name="tape_no_obd_tap">没有 OBD · 点一下</string>
+    <string name="tape_speed_caps">车速</string>
+
+    <!-- Tape Deck skin: cassette deck -->
+    <string name="tape_tap_to_enable_caps">点一下以启用</string>
+    <string name="tape_unknown_artist_caps">未知艺人</string>
+    <string name="tape_start_music_app_caps">打开一个音乐应用</string>
+    <string name="tape_cd_grant_media_access">授予媒体访问权限</string>
+    <string name="tape_grant_access_caps">授予访问权限</string>
+    <string name="tape_cd_previous_track">上一首</string>
+    <string name="tape_cd_pause">暂停</string>
+    <string name="tape_cd_play">播放</string>
+    <string name="tape_cd_next_track">下一首</string>
+    <string name="tape_cd_open_music_app">打开音乐应用</string>
+    <string name="tape_play_caps">播放</string>
+    <string name="tape_pause_caps">暂停</string>
+    <string name="tape_stop_caps">停止</string>
+    <string name="tape_hifi_stereo_caps">HI-FI 立体声</string>
+
+    <!-- Tape Deck skin: directions CRT -->
+    <string name="tape_tap_grant_notification_access_caps">点一下以授予通知访问权限</string>
+    <string name="tape_tap_open_maps_caps">点一下打开地图</string>
+    <string name="tape_eta_caps">预计到达 %1$s</string>
+
+    <!-- Tape Deck skin: weather neon sign -->
+    <string name="tape_loading_caps">正在加载</string>
+    <string name="tape_feels_wind_caps">体感 %1$d° · 风 %2$d 公里/小时</string>
+    <string name="tape_low_high_caps">低 %1$d° · 高 %2$d°</string>
+
+    <!-- Tape Deck skin: fuel and range -->
+    <string name="tape_fuel_range_caps">燃油与续航</string>
+    <string name="tape_fuel_caps">燃油</string>
+    <string name="tape_range_caps">续航</string>
+
+    <!-- Tape Deck skin: radio presets -->
+    <string name="tape_presets_empty_caps">没有预设 · 点铅笔图标来添加应用</string>
+    <string name="tape_cd_edit_launch_bar">编辑快捷栏</string>
+
+    <!-- In-app updater -->
+    <string name="sys_update_check_failed">无法检查更新</string>
+    <string name="sys_update_download_failed">下载失败</string>
+    <string name="sys_update_downloading">正在下载更新</string>
+
+    <!-- System-app install (shown after "Failed: " in the install dialog) -->
+    <string name="sys_install_su_failed">su 安装失败</string>
+    <string name="sys_install_failed">安装失败</string>
+    <string name="sys_install_failed_not_root">%1$s（adbd 不是 ROOT：uid=%2$s）</string>
+</resources>

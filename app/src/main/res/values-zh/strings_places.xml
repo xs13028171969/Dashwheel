@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The driver's places (Places.kt): Settings -> Driving, the map tile, the steering wheel buttons -->
+    <string name="places_title">我的地点</string>
+    <string name="places_detail_empty">家和公司，点一下或按一个键就能到</string>
+    <string name="places_explanation">设置一次后，就会显示在地图图块上。</string>
+    <string name="places_home">家</string>
+    <string name="places_work">公司</string>
+    <string name="places_not_set">未设置</string>
+    <string name="places_address_hint">地址或地点</string>
+    <string name="places_find">查找</string>
+    <string name="places_here">车辆现在在这里</string>
+    <string name="places_forget">忘记</string>
+    <string name="places_recent">最近目的地</string>
+    <string name="places_forget_recent">清空列表</string>
+    <string name="places_offline">没有网络连接</string>
+    <string name="places_no_nav_app">本机没有导航应用</string>
+    <!-- Spoken when a steering wheel button asks for a place that isn't set -->
+    <string name="places_no_home">尚未设置家。请在设置、驾驶、我的地点中设置。</string>
+    <string name="places_no_work">尚未设置公司。请在设置、驾驶、我的地点中设置。</string>
+</resources>

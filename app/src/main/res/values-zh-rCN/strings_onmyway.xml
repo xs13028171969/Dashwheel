@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "On my way": the arrival time texted by the phone (OnMyWay.kt). -->
+<resources>
+    <string name="onmyway_button">我在路上</string>
+    <string name="onmyway_title">发送预计到达时间短信</string>
+    <string name="onmyway_no_contacts">手机上没有带号码的收藏联系人。请在手机通讯录中为联系人加星标。</string>
+    <string name="onmyway_text_to">我正在前往 %1$s，预计大约 %2$s 到达。</string>
+    <string name="onmyway_text_eta">我在路上，预计大约 %1$s 到达。</string>
+    <string name="onmyway_text_plain">我在路上。</string>
+    <string name="onmyway_sent">已发送给 %1$s</string>
+    <string name="onmyway_sending">正在发送给 %1$s</string>
+    <string name="onmyway_failed">手机无法向 %1$s 发送短信</string>
+    <string name="onmyway_no_answer">手机没有响应</string>
+    <string name="phone_battery_percent">%1$d %%</string>
+    <string name="message_alert_read">朗读出来</string>
+    <string name="message_alert_reply">回复</string>
+    <string name="message_alert_try">试一下</string>
+    <string name="message_alert_sample">我会晚一点，7 点见。</string>
+</resources>

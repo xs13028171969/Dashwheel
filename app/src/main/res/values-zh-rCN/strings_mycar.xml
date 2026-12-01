@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Experimental: the driver's own car in place of the drawn one (MyCarLook.kt, MyCarLookSheet.kt) -->
+    <string name="mycar_title">车辆图片</string>
+    <string name="mycar_settings_detail">实验性：在车辆图块中显示你自己的车</string>
+    <string name="mycar_experimental">实验性：用你自己的车替换绘制的车辆。可使用由 3D 模型制成的车辆包，或一张车辆侧面照片。</string>
+    <string name="mycar_empty">还没有图片。请选择一个文件，或从手机应用发送一张。</string>
+    <string name="mycar_working">正在准备</string>
+    <string name="mycar_ready">你的车辆图片已就绪</string>
+    <string name="mycar_failed">无法读取这张图片。请尝试 JPG 或 PNG。</string>
+    <string name="mycar_model_on_phone">可在手机上把 3D 模型变成你的车：打开 Dashwheel Companion，车辆分页，从 3D 模型创建。</string>
+    <string name="mycar_no_picker">本机没有文件选择器。请把文件放到这里：%1$s</string>
+    <string name="mycar_pick">选择文件</string>
+    <string name="mycar_remove">移除</string>
+    <string name="mycar_remove_title">要移除你的车辆图片吗？</string>
+    <string name="mycar_remove_body">图块会恢复为绘制的车辆。</string>
+    <string name="mycar_cancel">取消</string>
+    <string name="mycar_views">视图：%1$s</string>
+    <string name="mycar_view_side">侧面</string>
+    <string name="mycar_view_top">俯视</string>
+    <string name="mycar_view_hero">四分之三侧面</string>
+    <string name="mycar_view_open">车门打开</string>
+    <string name="mycar_show_title">显示</string>
+    <string name="mycar_show_drawn">绘制的车辆</string>
+    <string name="mycar_show_mine">我的车</string>
+    <string name="mycar_style_title">风格</string>
+    <string name="mycar_style_photo">照片</string>
+    <string name="mycar_style_photo_hint">保持图片原样</string>
+    <string name="mycar_style_tinted">着色</string>
+    <string name="mycar_style_tinted_hint">使用此外观的颜色，保留原有明暗</string>
+    <string name="mycar_style_outline">轮廓</string>
+    <string name="mycar_style_outline_hint">只保留线条，使用此外观的颜色</string>
+    <string name="mycar_where">会显示在轮胎图和车辆轮廓外观中，以及我的车辆图块上。</string>
+    <string name="mycar_phone_hint">从手机发送：在 Dashwheel Companion 应用中打开车辆图片，然后选择文件。</string>
+    <string name="mycar_photos">3 张照片</string>
+    <string name="mycar_photos_hint">也可以一次选择车辆照片：侧面、车头和车尾，若有还可加上俯视图和车门打开的俯视图。文件命名为 side、front、back、top 和 open，就不会弄混。</string>
+    <string name="mycar_photos_no_car">这些照片中没有找到车辆。请使用背景干净、拍到整车的照片。</string>
+    <string name="mycar_doors_title">打开的车门</string>
+    <string name="mycar_doors_top">俯视</string>
+    <string name="mycar_doors_3d">3D</string>
+    <string name="mycar_doors_top_hint">从上方查看你的车，并在上面打开车门</string>
+    <string name="mycar_doors_3d_hint">你的 3D 车辆会转到打开的部位，并把它打开</string>
+</resources>

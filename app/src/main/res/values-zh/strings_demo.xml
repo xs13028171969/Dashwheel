@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Demo mode: a made-up drive that shows every tile working (DemoMode.kt) -->
+    <string name="demo_menu_start">演示模式</string>
+    <string name="demo_menu_stop">停止演示</string>
+    <!-- Settings → Advanced: what the demo does -->
+    <string name="demo_settings_detail">用虚构的行驶数据填满每个图块。不会保存任何内容。</string>
+    <string name="demo_badge">演示 · 虚构数据</string>
+    <string name="demo_stop">停止</string>
+    <!-- Fake turn-by-turn instructions; %1$s = street name -->
+    <string name="demo_nav_right">右转进入 %1$s</string>
+    <string name="demo_nav_left">左转进入 %1$s</string>
+    <string name="demo_nav_straight">继续沿 %1$s 行驶</string>
+    <!-- Fake notifications -->
+    <string name="demo_notif_message">我在路上，10 分钟后见</string>
+    <string name="demo_notif_event_title">牙医预约</string>
+    <string name="demo_notif_event_text">明天 9:30</string>
+
+    <!-- The mechanic's canned advice on the demo's fault code (P0401, EGR flow too low) -->
+    <string name="demo_p0401_summary">EGR 阀没有让足够的废气回流，多半是积碳。可以继续开，但请尽快清洗。</string>
+    <string name="demo_p0401_meaning">EGR 流量过低</string>
+    <string name="demo_p0401_explanation">发动机会把部分废气送回进气，以降低排放。电脑要求的流量多于实际得到的，在这台发动机上通常意味着阀门被积碳堵塞。</string>
+    <string name="demo_p0401_cause_1">EGR 阀被积碳堵塞</string>
+    <string name="demo_p0401_cause_2">EGR 阀卡住，或其电机故障</string>
+    <string name="demo_p0401_cause_3">EGR 冷却器或管道堵塞</string>
+    <string name="demo_p0401_check_first">拆下 EGR 阀，查看是否有积碳</string>
+    <string name="demo_p0401_repair">清洗阀门；如果卡住则更换</string>
+    <string name="demo_p0401_cost">清洗大约 80 到 150 欧元，新阀门大约 250 到 400 欧元</string>
+    <string name="demo_p0401_driving">可以。修好前可能会有怠速略不稳、油耗略高的情况。</string>
+</resources>

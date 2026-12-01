@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AI mechanic settings: the start-up briefing switch -->
+    <string name="briefing_setting">启动播报</string>
+    <string name="briefing_setting_detail">车辆启动时播报：油量偏低、路面结冰、发动机故障和下一个日程</string>
+
+    <!-- Spoken when the car starts, in the launcher's language -->
+    <string name="briefing_ice">小心路面结冰。</string>
+    <string name="briefing_fuel_low">油量偏低：大约还能行驶 %1$d 公里，请计划加油。</string>
+    <plurals name="briefing_faults">
+        <item quantity="other">已存储 %1$d 个发动机故障：%2$s。停车后再查看故障码图块。</item>
+    </plurals>
+    <plurals name="briefing_faults_untitled">
+        <item quantity="other">已存储 %1$d 个发动机故障。停车后再查看故障码图块。</item>
+    </plurals>
+    <string name="briefing_event">接下来：%1$s，时间 %2$s。</string>
+    <!-- A sentence the AI mechanic already wrote in the right language -->
+</resources>

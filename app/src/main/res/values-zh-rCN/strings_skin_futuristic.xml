@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Futuristic skin (FuturisticSkin*.kt) -->
+    <string name="skin_futuristic_cd_all_apps">全部应用</string>
+    <string name="skin_futuristic_cd_screen_layout">Google Maps 位置：%1$s</string>
+    <string name="skin_futuristic_cd_more">更多</string>
+    <string name="skin_futuristic_link_live">连接正常</string>
+    <string name="skin_futuristic_link_off">连接关闭</string>
+    <string name="skin_futuristic_link_linking">正在连接</string>
+    <string name="skin_futuristic_link_error">连接出错</string>
+    <string name="skin_futuristic_connect_obd">连接 OBD</string>
+    <string name="skin_futuristic_tap_connect_obd">点一下连接 OBD</string>
+    <string name="skin_futuristic_choose_adapter">选择 OBD 适配器</string>
+    <string name="skin_futuristic_telemetry">遥测</string>
+    <string name="skin_futuristic_live">实时</string>
+    <string name="skin_futuristic_engine">发动机</string>
+    <string name="skin_futuristic_tyres">轮胎</string>
+    <string name="skin_futuristic_doors">车门</string>
+    <string name="skin_futuristic_doors_closed">已关闭</string>
+    <string name="skin_futuristic_door_open">已打开</string>
+    <string name="skin_futuristic_rpm">转速</string>
+    <string name="skin_futuristic_gear">挡位</string>
+    <string name="skin_futuristic_load">负荷</string>
+    <string name="skin_futuristic_next_manoeuvre">下一个转向</string>
+    <string name="skin_futuristic_start_navigation">点一下开始导航</string>
+    <string name="skin_futuristic_open_navigation">打开导航</string>
+    <string name="skin_futuristic_tap_allow_access">点一下以允许通知访问</string>
+    <string name="skin_futuristic_eta">预计 %1$s 到达</string>
+    <string name="skin_futuristic_now_playing">正在播放</string>
+    <string name="skin_futuristic_paused">已暂停</string>
+    <string name="skin_futuristic_music">音乐</string>
+    <string name="skin_futuristic_play_something">在任意音乐应用中播放内容</string>
+    <string name="skin_futuristic_unknown_artist">未知艺人</string>
+    <string name="skin_futuristic_cd_previous">上一首</string>
+    <string name="skin_futuristic_cd_play">播放</string>
+    <string name="skin_futuristic_cd_pause">暂停</string>
+    <string name="skin_futuristic_cd_next">下一首</string>
+    <string name="skin_futuristic_allow_media">允许媒体访问</string>
+    <string name="skin_futuristic_open_clock">打开时钟</string>
+    <string name="skin_futuristic_loading">正在加载</string>
+    <string name="skin_futuristic_weather_at_car">车辆所在地天气</string>
+    <string name="skin_futuristic_feels">体感 %1$d°</string>
+    <string name="skin_futuristic_wind">风 %1$d %2$s</string>
+    <string name="skin_futuristic_to_empty">还能行驶</string>
+    <string name="skin_futuristic_recalibrate_fuel">重新校准燃油</string>
+    <string name="skin_futuristic_open_app">打开 %1$s</string>
+    <string name="skin_futuristic_launch_bar_empty">还没有应用，点铅笔图标来添加</string>
+    <string name="skin_futuristic_cd_edit_launch_bar">编辑快捷栏</string>
+</resources>

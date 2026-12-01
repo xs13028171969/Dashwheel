@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ambient skin -->
+    <string name="ambient_turn_left">%1$s 后左转</string>
+    <string name="ambient_turn_right">%1$s 后右转</string>
+    <string name="ambient_turn_in">%1$s 后</string>
+    <string name="ambient_talk">说话</string>
+    <string name="ambient_talk_cd">与助手对话</string>
+    <string name="ambient_listening">正在听</string>
+    <string name="ambient_speed_limit_cd">限速 %1$d</string>
+    <string name="ambient_rpm">转/分</string>
+    <string name="ambient_coolant">冷却液 %1$s</string>
+    <string name="ambient_battery">蓄电池 %1$s</string>
+    <string name="ambient_load">负荷 %1$s</string>
+    <string name="ambient_fuel">燃油 %1$d %%</string>
+    <string name="ambient_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+</resources>

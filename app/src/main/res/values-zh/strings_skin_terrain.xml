@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Terrain skin -->
+    <string name="terrain_talk_cd">与助手对话</string>
+    <string name="terrain_car_cd">你的车</string>
+    <string name="terrain_range">续航</string>
+    <string name="terrain_next_turn">下一个转弯</string>
+    <string name="terrain_weather_next">天气 · 未来 %1$d 小时</string>
+    <string name="terrain_rain_from">降雨开始于 %1$s</string>
+    <string name="terrain_rain_until">降雨直到 %1$s</string>
+    <string name="terrain_rain_for">持续 %1$d 小时</string>
+    <string name="terrain_dry">未来 %1$d 小时无雨</string>
+    <string name="terrain_rain_hours_cd">未来 6 小时中有 %1$d 小时下雨</string>
+    <string name="terrain_music">音乐</string>
+    <string name="terrain_playing">正在播放</string>
+    <string name="terrain_paused">已暂停</string>
+    <string name="terrain_engine">发动机</string>
+    <string name="terrain_speed">车速</string>
+    <string name="terrain_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+    <string name="terrain_compass">北,东北,东,东南,南,西南,西,西北</string>
+    <string name="terrain_altitude">海拔</string>
+    <string name="terrain_heading">航向</string>
+    <plurals name="terrain_more_problems">
+        <item quantity="other">还有 %d 个问题</item>
+    </plurals>
+</resources>

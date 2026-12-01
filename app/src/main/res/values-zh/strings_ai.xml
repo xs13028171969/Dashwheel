@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings dialog (also the menu item) -->
+    <string name="ai_title">AI 技师</string>
+    <string name="ai_explanation">新出现的故障码会由 Gemini 解释并朗读。发送给 Google 的内容包括：故障码、发动机读数、车型，以及你开口提问时的语音。</string>
+    <string name="ai_key">Gemini API 密钥</string>
+    <string name="ai_key_hint">可在 aistudio.google.com 免费获取：打开后选择 Get API key</string>
+    <string name="ai_language">回答语言</string>
+    <string name="ai_language_auto">与应用相同</string>
+    <string name="ai_language_detail">用于 Gemini 的文字回答</string>
+    <string name="ai_test">测试</string>
+    <string name="ai_done">完成</string>
+
+    <!-- Settings dialog: test results -->
+    <string name="ai_test_ok">Gemini 工作正常：%1$s</string>
+    <string name="ai_test_failed">未成功：%1$s</string>
+    <string name="ai_test_waiting">正在联系 Google… %1$d 秒</string>
+    <string name="ai_no_voice">本机没有 %1$s 语音：请在 Android 设置 → 文字转语音 中添加。</string>
+
+    <!-- Spoken by the car, in the launcher's language -->
+    <string name="ai_say_ready">AI 技师已就绪。</string>
+    <plurals name="ai_say_new_codes">
+        <item quantity="other">%1$d 个新的发动机故障：%2$s。停车后再查看故障码图块。</item>
+    </plurals>
+    <plurals name="ai_say_new_codes_untitled">
+        <item quantity="other">%1$d 个新的发动机故障。停车后再查看故障码图块。</item>
+    </plurals>
+    <string name="ai_say_overheat">警告，发动机过热：%1$d 度。请在安全时靠边停车并关闭发动机。</string>
+    <string name="ai_say_not_charging">蓄电池没有在充电：发动机运转时为 %1$s 伏。请前往维修店，并关掉暂时不用的用电设备。</string>
+    <string name="ai_say_weak_battery">蓄电池电量偏弱：发动机关闭时为 %1$s 伏。请尽快检测。</string>
+
+    <!-- Fault codes tile: labels around the AI advice (in the mechanic's language, like the advice) -->
+    <string name="ai_verdict_ok">暂无明显紧急情况</string>
+    <string name="ai_verdict_soon">尽快检查</string>
+    <string name="ai_verdict_stop">请停止行驶</string>
+    <!-- When the built-in rules rate a fault more serious than the AI did (spoken, and shown in the verdict) -->
+    <string name="ai_rules_stop">此故障可能损坏发动机：请在安全时停车，修好后再继续行驶。</string>
+    <string name="ai_rules_soon">此故障需要在几天内送修：在此之前请轻柔驾驶。</string>
+    <string name="ai_rules_raised">内置安全规则给出的严重程度高于 AI 的判断。</string>
+    <string name="ai_disclaimer">AI 建议（%1$s）：可能有误。维修前请向修理厂确认。</string>
+    <string name="ai_details_parked">详细说明适合在停车后查看。你仍然可以开口提问。</string>
+    <string name="ai_check_first">先检查：%1$s</string>
+    <string name="ai_details">详情</string>
+    <string name="ai_close">关闭</string>
+    <string name="ai_detail_overview">概览</string>
+    <string name="ai_detail_meaning">含义</string>
+    <string name="ai_detail_symptoms">你可能注意到的现象</string>
+    <string name="ai_detail_causes">可能原因</string>
+    <string name="ai_detail_check_first">先检查这些</string>
+    <string name="ai_detail_checks">逐步检查</string>
+    <string name="ai_detail_repair">常见修理方式</string>
+    <string name="ai_detail_cost">费用估算</string>
+    <string name="ai_detail_diy">可以自己动手吗？</string>
+    <string name="ai_detail_driving">还能继续开吗？</string>
+    <string name="ai_ask">提问</string>
+    <string name="ai_ask_send">发送</string>
+    <string name="ai_ask_listening">正在听…请提问；你停下来后会自动发送。</string>
+    <string name="ai_ask_thinking">技师正在思考…</string>
+    <string name="ai_ask_you_asked">你问的是：%1$s</string>
+    <string name="ai_ask_nothing_heard">没有听到问题。请再点一次后提问。</string>
+    <string name="ai_ask_mic_denied">请允许使用麦克风，才能语音提问。</string>
+    <string name="ai_ask_mic_error">麦克风无法启动。</string>
+    <string name="ai_ask_failed">没有得到回答：%1$s</string>
+    <string name="ai_ask_replay">再听一遍</string>
+
+    <!-- Fault codes tile: status -->
+    <string name="ai_no_codes">没有故障码</string>
+    <string name="ai_cleared">已清除</string>
+    <string name="ai_scan_failed">扫描失败</string>
+    <string name="ai_clear_failed">清除失败</string>
+    <string name="ai_thinking">正在询问 AI 技师…</string>
+    <string name="ai_retry">重试</string>
+    <string name="ai_note_no_key">在设置 → 车辆 → AI 技师 中添加免费的 Gemini 密钥，即可获得通俗解释。</string>
+    <string name="ai_note_unavailable">AI 暂不可用：%1$s</string>
+
+    <!-- Why asking Gemini failed (follows "AI unavailable: " / "Didn't work: ") -->
+    <string name="ai_error_quota">今天的免费额度已用完</string>
+    <string name="ai_error_key_refused">密钥被拒绝</string>
+    <string name="ai_error_gemini">Gemini 错误 %1$d</string>
+    <string name="ai_error_empty">Gemini 返回了空回答</string>
+    <string name="ai_error_unreadable">Gemini 的回答无法读取</string>
+    <string name="ai_error_offline">没有网络连接</string>
+    <string name="ai_error_no_dns">没有网络：找不到 Google（请检查车机的 Wi-Fi 或热点）</string>
+    <string name="ai_error_no_access">Wi-Fi 已连接但无法上网（可能需要登录，或手机没有流量）</string>
+    <string name="ai_error_timeout">Google 没有及时响应：连接太慢或无法上网</string>
+    <string name="ai_error_gemini_busy">Google 的 AI 目前正忙，请过几分钟再试</string>
+    <string name="ai_error_tls">安全连接被拒绝：请检查车机的日期和时间</string>
+    <string name="ai_error_connect">无法连接到 Google</string>
+    <string name="ai_error_unknown">未知错误</string>
+    <string name="ai_say_overcharging">蓄电池电压过高：发动机运转时为 %1$s 伏。充电调节器可能有故障，请尽快检查。</string>
+    <!-- Asking the mechanic about the car as it is now (fault codes tile microphone, hands-free) -->
+    <string name="ai_ask_wheel_action">询问 AI 技师</string>
+    <!-- Spoken, in the mechanic's language -->
+    <string name="ai_ask_say_listening">我在听。</string>
+    <string name="ai_ask_say_nothing_heard">没有听到问题。</string>
+    <string name="ai_ask_say_no_key">AI 技师需要 Gemini 密钥。请在车辆设置的 AI 技师一项中添加。</string>
+    <string name="ai_ask_say_mic">尚未允许使用麦克风。请在故障码图块上点一次麦克风以授权。</string>
+    <string name="ai_gemini_live_missing">本机未安装 Gemini。</string>
+    <string name="ai_gemini_live_end">结束</string>
+    <string name="ai_gemini_live_show">显示 Gemini Live</string>
+    <string name="ai_live_connecting">正在连接</string>
+    <string name="ai_live_listening">正在听</string>
+    <string name="ai_live_thinking">正在思考</string>
+    <string name="ai_live_speaking">正在说</string>
+    <string name="ai_live_failed">Gemini 没有响应。请检查网络连接。</string>
+    <string name="ai_live_own">了解车辆情况的 Gemini</string>
+    <string name="ai_live_own_detail">使用你的 Gemini 密钥：它会读取车辆、行程和仪表盘，并据此行动。关闭后将使用 Google 的 Gemini 应用</string>
+</resources>

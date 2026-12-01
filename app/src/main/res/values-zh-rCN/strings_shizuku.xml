@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shizuku: the shell without root (ShizukuSettings.kt, ShizukuShell.kt), Settings → System → More tools -->
+    <string name="shizuku_search_detail">无需 ROOT 即可执行 shell 命令</string>
+    <string name="shizuku_detail_none">未安装。可让 Dashwheel 在没有 ROOT 的情况下使用 shell</string>
+    <string name="shizuku_detail_off">已安装，但未启动。请打开 Shizuku 来启动它</string>
+    <string name="shizuku_detail_old">版本过旧。请更新 Shizuku</string>
+    <string name="shizuku_detail_ask">正在运行。请在 Shizuku 中允许 Dashwheel</string>
+    <string name="shizuku_detail_on">使用中：shell 命令通过它执行</string>
+    <string name="shizuku_body">Shizuku 可执行原本需要 ROOT 的 shell 命令：移动应用窗口、车辆应用开关、音量键。已 ROOT 的车机可在开机时启动它；否则每次开机后需从 Shizuku 应用中启动。</string>
+    <string name="shizuku_get">获取 Shizuku</string>
+    <string name="shizuku_open">打开 Shizuku</string>
+    <string name="shizuku_allow">允许</string>
+    <plurals name="settings_shell_more">
+        <item quantity="other">本机上还有 %d 项功能需要 ROOT 或 Shizuku</item>
+    </plurals>
+</resources>

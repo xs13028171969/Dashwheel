@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Liquid skin -->
+    <string name="liquid_talk_cd">与助手对话</string>
+    <string name="liquid_show_dashboard">显示 %1$s</string>
+    <string name="liquid_speed_limit_cd">限速 %1$d</string>
+    <string name="liquid_arrival">到达 %1$s</string>
+    <string name="liquid_revs">转速</string>
+    <string name="liquid_rpm">转/分</string>
+    <string name="liquid_battery">蓄电池</string>
+    <string name="liquid_load">负荷</string>
+    <string name="liquid_coolant">冷却液</string>
+    <string name="liquid_engine">发动机</string>
+    <string name="liquid_range">续航</string>
+    <string name="liquid_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+    <string name="liquid_car_cd">你的车</string>
+    <string name="liquid_car_open_cd">你的车，有车门开着</string>
+    <string name="liquid_doors">车门</string>
+    <string name="liquid_doors_open">已打开</string>
+</resources>

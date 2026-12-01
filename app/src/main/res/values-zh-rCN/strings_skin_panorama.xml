@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Panorama skin -->
+    <string name="skin_panorama_talk">说话</string>
+    <string name="skin_panorama_talk_cd">与助手对话</string>
+    <string name="skin_panorama_revs">转速</string>
+    <string name="skin_panorama_rpm">转/分</string>
+    <string name="skin_panorama_gear">挡位 %1$s</string>
+    <string name="skin_panorama_fuel">燃油</string>
+    <string name="skin_panorama_fuel_range">燃油 · %1$s</string>
+    <string name="skin_panorama_coolant">冷却液</string>
+    <string name="skin_panorama_speed_limit_cd">限速 %1$d</string>
+    <string name="skin_panorama_battery">蓄电池</string>
+    <string name="skin_panorama_load">负荷</string>
+    <string name="skin_panorama_doors">车门</string>
+    <string name="skin_panorama_doors_closed">已关闭</string>
+    <string name="skin_panorama_doors_open">已打开</string>
+    <string name="skin_panorama_tyres">轮胎</string>
+    <string name="skin_panorama_service">保养</string>
+    <string name="skin_panorama_service_due">现已到期</string>
+    <string name="skin_panorama_car_cd">你的车</string>
+    <string name="skin_panorama_car_open_cd">你的车，有车门开着</string>
+    <string name="skin_panorama_next_turn">下一个转弯</string>
+    <string name="skin_panorama_arrival">到达 %1$s</string>
+    <string name="skin_panorama_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+    <plurals name="skin_panorama_service_days">
+        <item quantity="other">%d 天后</item>
+    </plurals>
+</resources>

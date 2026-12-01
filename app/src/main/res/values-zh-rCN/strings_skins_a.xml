@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cockpit skin: top bar -->
+    <string name="cockpit_apps">应用</string>
+    <string name="cockpit_layout">布局</string>
+    <string name="cockpit_screen_layout_desc">Google Maps 位置：%1$s</string>
+    <string name="cockpit_more">更多</string>
+    <string name="cockpit_time_desc">时间 %1$s</string>
+    <string name="cockpit_out">车外</string>
+    <string name="cockpit_connect_obd">连接 OBD</string>
+
+    <!-- Cockpit skin: dial faces (C/H = cold/hot coolant, E/F = empty/full tank) -->
+    <string name="cockpit_dial_rpm_title">×1000 转/分</string>
+    <string name="cockpit_dial_temp">水温</string>
+    <string name="cockpit_dial_fuel">燃油</string>
+    <string name="cockpit_dial_volt">电压</string>
+    <string name="cockpit_dial_load">负荷</string>
+    <string name="cockpit_dial_cold">C</string>
+    <string name="cockpit_dial_hot">H</string>
+    <string name="cockpit_dial_empty">E</string>
+    <string name="cockpit_dial_full">F</string>
+    <string name="cockpit_dial_fuel_title">燃油</string>
+    <string name="cockpit_unit_rpm">转/分</string>
+
+    <!-- Cockpit skin: telemetry and speed -->
+    <string name="cockpit_speed_rpm_caption">公里/小时 · %1$d 转/分</string>
+    <string name="cockpit_obd_off">OBD 关闭</string>
+    <string name="cockpit_battery">蓄电池</string>
+    <string name="cockpit_coolant">冷却液</string>
+    <string name="cockpit_speed_warning">超速提醒</string>
+    <string name="cockpit_tap_to_connect">点一下
+连接</string>
+
+    <!-- Cockpit skin: media -->
+    <string name="cockpit_tap_to_enable">点一下以启用</string>
+    <string name="cockpit_grant_media_access">授予媒体访问权限</string>
+    <string name="cockpit_previous">上一首</string>
+    <string name="cockpit_play">播放</string>
+    <string name="cockpit_pause">暂停</string>
+    <string name="cockpit_next">下一首</string>
+    <string name="cockpit_vu_left">L</string>
+    <string name="cockpit_vu_right">R</string>
+
+    <!-- Cockpit skin: navigation, clock, weather, range -->
+    <string name="cockpit_open_navigation">打开导航</string>
+    <string name="cockpit_tap_for_maps">点一下打开地图</string>
+    <string name="cockpit_open_alarms">打开闹钟</string>
+    <string name="cockpit_clock">时钟</string>
+    <string name="cockpit_loading">正在加载…</string>
+    <string name="cockpit_feels_wind">体感 %1$d° · 风 %2$d 公里/小时</string>
+    <string name="cockpit_fuel_settings">燃油信号设置</string>
+    <string name="cockpit_range">续航</string>
+
+    <!-- Cockpit skin: app toggles and launch bar -->
+    <string name="cockpit_open_app">打开 %1$s</string>
+    <string name="cockpit_launch_bar_empty">快捷栏：点铅笔图标来添加应用</string>
+    <string name="cockpit_edit_launch_bar">编辑快捷栏</string>
+
+    <!-- Orbit skin: top bar -->
+    <string name="orbit_all_apps">全部应用</string>
+    <string name="orbit_screen_layout_desc">Google Maps 位置：%1$s</string>
+    <string name="orbit_more">更多</string>
+
+    <!-- Orbit skin: speed dial and satellite bubbles -->
+    <string name="orbit_sat_coolant">冷却液</string>
+    <string name="orbit_sat_battery">蓄电池</string>
+    <string name="orbit_sat_load">负荷</string>
+    <string name="orbit_rpm_value">%1$s 转/分</string>
+    <string name="orbit_tap_to_connect">点一下连接</string>
+    <string name="orbit_connecting">正在连接…</string>
+    <string name="orbit_connect_obd">连接 OBD</string>
+
+    <!-- Orbit skin: media -->
+    <string name="orbit_tap_to_enable">点一下以启用</string>
+    <string name="orbit_start_music">在任意应用中开始播放音乐</string>
+    <string name="orbit_previous_track">上一首</string>
+    <string name="orbit_play">播放</string>
+    <string name="orbit_pause">暂停</string>
+    <string name="orbit_next_track">下一首</string>
+    <string name="orbit_grant_access">授予访问权限</string>
+
+    <!-- Orbit skin: navigation -->
+    <string name="orbit_tap_open_maps">点一下打开 Google Maps</string>
+    <string name="orbit_tap_allow_notifications">点一下以允许通知访问</string>
+
+    <!-- Orbit skin: clock and weather -->
+    <string name="orbit_open_alarms">打开闹钟</string>
+    <string name="orbit_feels">体感 %1$d°</string>
+    <string name="orbit_wind">风 %1$d 公里/小时</string>
+    <string name="orbit_feels_wind">体感 %1$d° · %2$d 公里/小时</string>
+    <string name="orbit_offline">离线</string>
+    <string name="orbit_loading">正在加载…</string>
+
+    <!-- Orbit skin: fuel and range -->
+    <string name="orbit_to_empty">还能行驶</string>
+    <string name="orbit_liters_in_tank">油箱约 %1$.0f 升</string>
+    <string name="orbit_via_source">来源 %1$s</string>
+    <string name="orbit_tap_to_recalibrate">点一下重新校准</string>
+    <string name="orbit_recalibrate_fuel">重新校准燃油</string>
+    <string name="orbit_fuel_percent">燃油 %1$d %%</string>
+
+    <!-- Orbit skin: launch bar -->
+    <string name="orbit_launch_bar_empty">快捷栏：点铅笔图标来添加应用</string>
+    <string name="orbit_edit_launch_bar">编辑快捷栏</string>
+</resources>

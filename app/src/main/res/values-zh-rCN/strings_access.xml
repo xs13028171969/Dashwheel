@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Play edition\'s disclosure dialogs before a system access page (AccessDisclosure.kt). -->
+    <string name="access_a11y_title">无障碍权限</string>
+    <string name="access_a11y_body">Dashwheel 使用 Android 的无障碍服务来并排打开两个应用，让方向盘按键执行你设定的操作（例如返回），并把你在手机上口述的内容输入到当前输入框。
+
+为此，它会看到哪些应用已打开、位置在哪里，以及你按下的按键和正在输入的框。它不会读取屏幕上的其他内容。所有信息都只留在本机，不会存储、发送或共享。
+
+使用 Companion 的触控板时，也只在手机指针所指的位置点击和滚动。</string>
+    <string name="access_notif_title">通知使用权</string>
+    <string name="access_notif_body">Dashwheel 会读取通知，以便在仪表盘上显示正在播放的内容、下一个转弯和新消息。这些信息只留在本机。</string>
+    <string name="access_open_settings">打开设置</string>
+    <string name="access_agree">同意</string>
+    <string name="access_not_now">暂不</string>
+    <string name="access_restricted_title">已被 Android 拦截</string>
+    <string name="access_restricted_body">对于从文件安装的应用，Android 会拦截此项。请打开设置并点一下 Dashwheel，然后到应用信息、⋮、允许受限设置，再试一次。</string>
+    <string name="access_app_info">应用信息</string>
+</resources>

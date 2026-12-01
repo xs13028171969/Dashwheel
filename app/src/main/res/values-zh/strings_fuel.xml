@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fuel prices nearby (FuelPrices.kt, FuelPricesTile.kt) -->
+    <string name="fuel_kind">油价</string>
+    <string name="fuel_kind_blurb">附近最便宜的加油站，点一下即可导航</string>
+    <string name="fuel_title">附近油价</string>
+    <string name="fuel_loading">正在查找加油站…</string>
+    <string name="fuel_none">在 %1$d 公里内没有出售该燃油的加油站。油价覆盖法国、西班牙，以及使用 Tankerkönig 密钥时的德国。</string>
+    <string name="fuel_error">目前无法获取油价</string>
+    <string name="fuel_cheapest">最便宜的 %1$s</string>
+    <string name="fuel_navigate">点一下开始导航</string>
+    <string name="fuel_allow_location">允许定位</string>
+    <plurals name="fuel_stations">
+        <item quantity="other">%2$d 公里内有 %1$d 座加油站</item>
+    </plurals>
+    <string name="fuel_nearest_first">加油站按距离排序</string>
+    <string name="fuel_nearest_first_detail">油价图块按距离而不是按价格排列加油站</string>
+</resources>

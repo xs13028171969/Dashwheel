@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Photos the phone sends for the car's AI to read (PhotoAsk.kt). -->
+    <string name="photo_error_picture">无法读取这张照片。</string>
+    <string name="photo_booklet_nothing">这一页上没有找到保养记录。</string>
+    <plurals name="photo_booklet_saved">
+        <item quantity="other">已保存来自手机的 %1$d 条保养项目</item>
+    </plurals>
+</resources>

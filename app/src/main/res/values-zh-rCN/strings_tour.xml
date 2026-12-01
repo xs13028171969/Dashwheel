@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- First-run tour (TourScreen.kt): six tips over the real dashboard -->
+    <string name="tour_welcome_kicker">欢迎使用 Dashwheel</string>
+    <string name="tour_welcome_title">基础功能快速导览</string>
+    <string name="tour_welcome_body">几条简短提示，大约一分钟。你可以随时停止。</string>
+    <string name="tour_topic_swipe">切换仪表盘</string>
+    <string name="tour_topic_arrange">移动和调整大小</string>
+    <string name="tour_topic_add">添加内容</string>
+    <string name="tour_topic_look">更改外观</string>
+    <string name="tour_topic_obd">车辆数据</string>
+    <string name="tour_topic_hands">解放双手</string>
+    <string name="tour_show_me">带我看一看</string>
+    <string name="tour_not_now">暂不</string>
+    <string name="tour_tip">提示 %1$d / %2$d</string>
+    <string name="tour_skip">跳过导览</string>
+    <string name="tour_next">下一步</string>
+    <string name="tour_back">返回</string>
+    <string name="tour_finish">完成</string>
+    <string name="tour_read_aloud">朗读</string>
+    <string name="tour_swipe_title">滑动以切换仪表盘</string>
+    <string name="tour_swipe_body">主页在中间。向左或向右滑动可到两侧的仪表盘。上方和下方还可以再放更多。</string>
+    <string name="tour_try_swipe">试一试：滑动屏幕</string>
+    <string name="tour_arrange_title">移动和调整图块大小</string>
+    <string name="tour_arrange_body">点图块可看选项，长按可移动，拖动边角可调整大小。长按仪表盘空白处也可以开始整理。</string>
+    <string name="tour_arrange_hint">以后也可以从菜单中的编辑仪表盘打开。</string>
+    <string name="tour_add_title">添加小组件或应用</string>
+    <string name="tour_add_body">点添加，即可把音乐、车辆数据、天气或任何应用放到此仪表盘上。</string>
+    <string name="tour_add_hint">赶时间？用模板可以一次填满整个仪表盘。</string>
+    <string name="tour_look_title">把它变成你的样子</string>
+    <string name="tour_look_body">打开菜单，然后到设置，再到外观。挑选主题以及白天或夜间颜色。</string>
+    <string name="tour_obd_title">插入 OBD 适配器</string>
+    <string name="tour_obd_body">它插在方向盘下方的接口里。在 Android 蓝牙设置中配对一次后，Dashwheel 会自行重新连接。</string>
+    <string name="tour_obd_off">未插入</string>
+    <string name="tour_obd_looking">正在查找</string>
+    <string name="tour_obd_connected">已连接</string>
+    <string name="tour_hands_title">请把目光留在路上</string>
+    <string name="tour_hands_body">方向盘按键可以切换仪表盘、切换歌曲或启动语音助手。遇到要紧的事，Dashwheel 会主动开口提醒。</string>
+    <string name="tour_hands_hint">请在设置、驾驶、方向盘按键中设置这些按键。</string>
+    <string name="tour_wheel_dashboard">下一个仪表盘</string>
+    <string name="tour_wheel_music">音乐</string>
+    <string name="tour_wheel_voice">语音助手</string>
+    <string name="tour_wheel_alerts">语音提醒</string>
+    <string name="tour_done_title">都准备好了</string>
+    <string name="tour_done_body">以后随时可在设置、通用、关于中再看一遍导览。</string>
+    <string name="tour_start_driving">开始驾驶</string>
+    <string name="tour_settings_row">基础功能导览</string>
+    <string name="tour_settings_row_detail">关于仪表盘的六条简短提示</string>
+</resources>

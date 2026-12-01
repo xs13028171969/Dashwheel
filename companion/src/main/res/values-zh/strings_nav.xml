@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The screen's layout: Home, Drives, Road watch and Tools, and Settings behind the gear. -->
+<resources>
+    <string name="tab_tools">工具</string>
+    <string name="settings_title">设置</string>
+    <string name="settings_connection">连接</string>
+    <string name="scan_code">扫描代码</string>
+    <string name="back">返回</string>
+    <string name="tools_fix">询问与修复</string>
+    <string name="tools_yours">把它变成你的</string>
+    <string name="tools_data">车辆数据</string>
+    <string name="tools_photo_detail">指示灯，或保养手册中的一页</string>
+    <string name="tools_look_detail">来自 3 张照片、一个 3D 模型或一个文件</string>
+    <string name="tools_reg_detail">为车辆提供车牌、VIN 和首次登记信息</string>
+    <string name="tools_send_detail">在任何应用中，用发送到车上分享地点或文字：地点会成为车辆的目的地，文字会输入到车机屏幕上。</string>
+    <string name="drives_all">全部行驶</string>
+    <string name="road_home_detail">把手机放在挡风玻璃后的支架上，即可监视路况。</string>
+    <string name="road_finder_ready">车辆识别器已就绪</string>
+    <string name="pair_setup_later">现在还无需允许任何权限：车辆配对后，设置会询问它所需要的权限。</string>
+</resources>

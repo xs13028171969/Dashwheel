@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared -->
+    <string name="info_waiting_gps">正在等待 GPS…</string>
+    <string name="info_no_gps">没有 GPS</string>
+    <string name="info_open">打开</string>
+    <string name="info_clear">清除</string>
+    <string name="info_reset">重置</string>
+    <string name="info_grant_access">授予访问权限</string>
+    <string name="info_connect">连接</string>
+
+    <!-- Weather tile -->
+    <string name="info_weather_title">天气</string>
+    <string name="info_weather_refresh">刷新天气</string>
+    <string name="info_weather_details">体感 %1$d° · 风速 %2$d 公里/小时</string>
+    <string name="info_weather_details_range">体感 %1$d° · 风速 %2$d 公里/小时 · %3$d° / %4$d°</string>
+    <string name="info_weather_loading">正在加载天气…</string>
+    <string name="info_weather_unavailable">天气不可用</string>
+    <string name="info_weather_unavailable_detail">天气不可用（%1$s）</string>
+    <string name="info_weather_no_internet">没有网络连接：请检查车机的 Wi-Fi 或热点</string>
+    <string name="info_weather_no_answer">天气服务没有响应</string>
+    <string name="info_as_of">截至 %1$s</string>
+
+    <!-- Weather conditions (WMO codes), also used by the skins -->
+    <string name="info_wx_clear">晴</string>
+    <string name="info_wx_mostly_clear">大部晴朗</string>
+    <string name="info_wx_partly_cloudy">多云</string>
+    <string name="info_wx_overcast">阴</string>
+    <string name="info_wx_fog">雾</string>
+    <string name="info_wx_drizzle">毛毛雨</string>
+    <string name="info_wx_freezing_drizzle">冻毛毛雨</string>
+    <string name="info_wx_rain">雨</string>
+    <string name="info_wx_freezing_rain">冻雨</string>
+    <string name="info_wx_snow">雪</string>
+    <string name="info_wx_showers">阵雨</string>
+    <string name="info_wx_snow_showers">阵雪</string>
+    <string name="info_wx_thunderstorm">雷暴</string>
+    <string name="info_wx_hail_storm">冰雹</string>
+    <string name="info_wx_unknown">未知</string>
+
+    <!-- Agenda tile -->
+    <string name="info_agenda_title">日程</string>
+    <string name="info_agenda_needs_access">显示日历中即将到来的事项</string>
+    <string name="info_agenda_allow">允许日历</string>
+    <string name="info_agenda_empty">未来 36 小时内没有安排</string>
+    <string name="info_agenda_no_title">无标题</string>
+    <string name="info_agenda_all_day">全天</string>
+
+    <!-- Quick dial tile -->
+    <string name="info_quickdial_title">快捷拨号</string>
+    <string name="info_quickdial_dialer">电话</string>
+    <string name="info_quickdial_needs_access">在这里显示你收藏的联系人</string>
+    <string name="info_quickdial_allow">允许联系人</string>
+    <string name="info_quickdial_empty">请在联系人应用中为联系人加星标，即可在这里看到</string>
+    <string name="info_quickdial_no_phone_app">本机没有找到电话应用</string>
+
+    <!-- Notifications tile -->
+    <string name="info_notif_title">通知</string>
+    <string name="info_notif_needs_access">显示来自应用的消息和提醒</string>
+    <string name="info_notif_empty">没有新通知</string>
+    <string name="info_notif_phone_access">请在手机上允许 Dashwheel 访问通知，即可在这里看到手机通知。</string>
+
+    <!-- Audio tile -->
+    <string name="info_audio_title">音频</string>
+    <string name="info_audio_mute">静音</string>
+    <string name="info_audio_unmute">取消静音</string>
+    <string name="info_audio_sound">声音</string>
+
+    <!-- Speed HUD tile (the title is also the Original theme's speed gauge label) -->
+    <string name="info_speed_title">车速</string>
+    <string name="info_speed_no_signal">没有信号</string>
+
+    <!-- Compass tile -->
+    <string name="info_compass_title">指南针</string>
+    <string name="info_compass_no_heading">移动一下以获取航向</string>
+    <string name="info_compass_altitude">海拔</string>
+    <string name="info_compass_gps_speed">GPS 车速</string>
+    <string name="info_compass_accuracy">精度</string>
+
+    <!-- Compass points (dial letters and heading abbreviations) -->
+    <string name="info_dir_n">北</string>
+    <string name="info_dir_ne">东北</string>
+    <string name="info_dir_e">东</string>
+    <string name="info_dir_se">东南</string>
+    <string name="info_dir_s">南</string>
+    <string name="info_dir_sw">西南</string>
+    <string name="info_dir_w">西</string>
+    <string name="info_dir_nw">西北</string>
+
+    <!-- Trip computer tile -->
+    <string name="info_trip_title">行程</string>
+    <string name="info_trip_since">自 %1$s 起</string>
+    <string name="info_trip_time">时间</string>
+    <string name="info_trip_moving">行驶时间</string>
+    <string name="info_trip_average">平均</string>
+    <string name="info_trip_top">最高</string>
+    <string name="info_trip_this_drive">本次行驶</string>
+    <string name="info_trip_since_fill">自上次加油</string>
+    <string name="info_trip_fuel">燃油</string>
+    <string name="info_trip_cost">费用</string>
+    <string name="info_trip_no_fill">还没有加油记录</string>
+    <string name="info_duration_hm">%1$d小时 %2$02d分</string>
+    <string name="info_duration_ms">%1$d分 %2$02d秒</string>
+
+    <!-- G-force tile -->
+    <string name="info_gforce_title">G 力</string>
+    <string name="info_gforce_reset_peaks">重置峰值</string>
+    <string name="info_gforce_lateral">横向</string>
+    <string name="info_gforce_accel_brake">加速 / 制动</string>
+    <string name="info_gforce_peaks">峰值</string>
+
+    <!-- Parking tile -->
+    <string name="info_parking_title">停车</string>
+    <string name="info_parking_prompt">记住车辆位置</string>
+    <string name="info_parking_save">保存停车位置</string>
+    <string name="info_parking_dir_right">停车位置在右侧 %1$d°</string>
+    <string name="info_parking_dir_left">停车位置在左侧 %1$d°</string>
+    <string name="info_parking_distance_unknown">距离未知</string>
+    <string name="info_parking_parked">停于 %1$s</string>
+    <string name="info_parking_parked_dir">停于 %1$s · %2$s</string>
+    <string name="info_parking_walk">步行前往</string>
+    <string name="info_parking_map_label">停放的车辆</string>
+    <string name="info_ago_just_now">刚刚</string>
+    <string name="info_ago_minutes">%1$d 分钟前</string>
+    <string name="info_ago_hours">%1$d 小时 %2$02d 分钟前</string>
+    <string name="info_ago_days">%1$d 天前</string>
+
+    <!-- Media tile (both the current and the Original theme) -->
+    <string name="info_now_playing">正在播放</string>
+    <string name="info_paused">已暂停</string>
+    <string name="info_nothing_playing">没有在播放</string>
+    <string name="info_media_access_needed">需要媒体访问权限</string>
+    <string name="info_media_tap_to_enable">点一下以启用</string>
+    <string name="info_media_previous">上一首</string>
+    <string name="info_media_play_pause">播放/暂停</string>
+    <string name="info_media_next">下一首</string>
+    <string name="info_media_grant_access">授予媒体访问权限</string>
+
+    <!-- Original theme telemetry tile -->
+    <string name="info_telemetry_title">发动机仪表</string>
+    <string name="info_obd_live">实时</string>
+    <string name="info_gauge_rpm">转速</string>
+    <string name="info_unit_rpm">转/分</string>
+    <string name="info_chip_coolant">冷却液</string>
+    <string name="info_chip_load">负荷</string>
+    <string name="info_chip_battery">蓄电池</string>
+
+    <!-- Directions tile -->
+    <string name="info_directions_title">转向提示</string>
+    <string name="info_directions_no_route">没有路线</string>
+    <string name="info_directions_access_title">需要通知访问权限</string>
+    <string name="info_directions_access_hint">转向提示来自 Google Maps 的导航通知。</string>
+    <string name="info_directions_idle_title">没有进行中的路线</string>
+    <string name="info_directions_idle_hint">在 Google Maps 或 Waze 中开始导航后，下一个转弯会显示在这里。</string>
+    <string name="info_directions_open_maps">打开 %1$s</string>
+    <string name="info_nav_continue">继续</string>
+
+    <!-- Map navigator (MapLibre panel) -->
+    <string name="info_map_where_to">去哪里？</string>
+    <string name="info_map_search">搜索</string>
+    <string name="info_map_clear_route">清除路线</string>
+    <string name="info_map_ready">可以开始导航</string>
+    <string name="info_map_start">开始</string>
+    <string name="info_map_gps_not_ready">GPS 尚未就绪：点开始仍会打开 Google Maps</string>
+    <string name="info_map_no_route">未找到路线</string>
+    <string name="info_map_routing_failed">路线规划失败</string>
+    <string name="info_map_routing_failed_detail">路线规划失败（%1$s）</string>
+    <string name="info_map_address_not_found">未找到该地址</string>
+    <string name="info_map_duration_hm">%1$d 小时 %2$02d 分钟</string>
+    <string name="info_map_duration_min">%1$d 分钟</string>
+    <string name="info_map_stop">停止</string>
+    <string name="info_map_arrived">你已到达</string>
+    <string name="info_map_rerouting">正在寻找新路线</string>
+    <string name="info_map_voice_on">打开语音</string>
+    <string name="info_map_voice_off">关闭语音</string>
+    <string name="info_map_other_app">在 Google Maps 或 Waze 中导航</string>
+    <string name="info_audio_by_keys">音量通过车机音量键调节</string>
+    <string name="info_audio_unavailable">无法从这里调节音量：请使用旋钮</string>
+    <string name="info_map_stop_title">要停止导航吗？</string>
+    <string name="info_map_stop_body">地图将停止提供转向提示。可从地图重新开始。</string>
+    <string name="info_directions_running_title">%1$s 正在运行</string>
+    <string name="info_directions_running_hint">它的下一个转弯目前还无法在这里读取。</string>
+</resources>

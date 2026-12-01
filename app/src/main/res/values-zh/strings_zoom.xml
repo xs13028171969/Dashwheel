@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Per-tile zoom while arranging (DashboardGrid.kt) -->
+    <string name="zoom_button">文字和图标大小</string>
+    <string name="zoom_out">更小</string>
+    <string name="zoom_in">更大</string>
+    <string name="zoom_reset">重置为 100%%</string>
+    <string name="zoom_page">文字大小</string>
+    <string name="zoom_percent">%1$d %%</string>
+    <string name="zoom_window_inside">只要不是 100%%，应用就会按该大小在图块内运行。</string>
+</resources>

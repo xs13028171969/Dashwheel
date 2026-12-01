@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ask about a photo (PhotoAskCard.kt): the car's AI reads a warning light or a service booklet page. -->
+    <string name="photo_title">询问一张照片</string>
+    <string name="photo_detail">拍一张指示灯照片以了解其含义，或拍一页保养手册，以填写车辆的保养计划。</string>
+    <string name="photo_offline">请先把手机连接到车辆：由车上的 AI 读取照片。</string>
+    <string name="photo_kind_light">指示灯</string>
+    <string name="photo_kind_booklet">保养手册</string>
+    <string name="photo_take">拍照</string>
+    <string name="photo_choose">选择一张</string>
+    <string name="photo_asking">车辆正在询问其 AI…</string>
+    <string name="photo_no_answer">车辆没有响应。请更新车上的 Dashwheel，或再试一次。</string>
+    <string name="photo_unreadable">无法打开这张照片。</string>
+    <string name="photo_privacy">照片会经车辆发送到 Google 的 AI，然后从此手机删除。</string>
+    <string name="photo_severity_ok">可以继续行驶</string>
+    <string name="photo_severity_soon">尽快检查</string>
+    <string name="photo_severity_stop">请在安全时停车</string>
+    <string name="photo_booklet_send">保存到车上</string>
+    <string name="photo_booklet_sent">已保存到车辆的保养计划</string>
+    <string name="photo_every_km_months">每 %1$d 公里或 %2$d 个月</string>
+    <string name="photo_every_km">每 %1$d 公里</string>
+    <string name="photo_every_months">每 %1$d 个月</string>
+    <string name="photo_done_date_km">上次完成于 %1$s，里程 %2$d 公里</string>
+    <string name="photo_done_date">上次完成于 %1$s</string>
+    <string name="photo_done_km">上次完成于 %1$d 公里</string>
+</resources>

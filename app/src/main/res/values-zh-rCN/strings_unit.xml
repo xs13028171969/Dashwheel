@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The head unit firmware family and what it lets Dashwheel do (UnitPlatform, Settings, System, Head unit). -->
+<resources>
+    <string name="unit_fyt_keys_note">需要 shell。部分固件会保留音量和静音，只交出语音键</string>
+    <string name="unit_mtc_whitelist_title">保持 Dashwheel 处于运行</string>
+    <string name="unit_mtc_whitelist_detail">请把 Dashwheel 加入车机的休眠白名单（BootControl 应用，或 ROM 改装设置）。否则熄火时固件会把它停掉。</string>
+    <string name="unit_reglink_duraspeed_title">关闭 DuraSpeed</string>
+    <string name="unit_reglink_duraspeed_detail">联发科的后台节省功能会在熄火时停止 Dashwheel。一旦 Dashwheel 可以写入安全设置，就会在每次启动时自行关闭它。</string>
+    <string name="unit_reglink_quickboot_title">关闭快速开机</string>
+    <string name="unit_reglink_quickboot_detail">在车机的工厂设置中关闭。这样车机会正常启动，而不是在快速休眠前结束应用。</string>
+    <string name="unit_reglink_whitelist_title">把 Dashwheel 加入车机白名单</string>
+    <string name="unit_reglink_whitelist_detail">固件有三份名单，分别允许应用启动、在后台运行，以及在休眠后继续存在。Dashwheel 会用 ROOT 把自己加进去。</string>
+</resources>

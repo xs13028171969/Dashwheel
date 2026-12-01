@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Road watch (RoadAlertOverlay.kt): warnings from the camera of the phone behind the windscreen. -->
+    <string name="alert_kind_road">路况监视</string>
+    <string name="alert_kind_road_title">路况监视警告</string>
+    <string name="alert_road_detail">实验性。来自挡风玻璃后方手机摄像头的警告</string>
+    <string name="alert_road_how">实验性。请在 Dashwheel Companion 中开始路况监视，把手机放在挡风玻璃后的支架上。前方车辆快速靠近时始终会提醒。</string>
+    <string name="alert_road_lanes">车道偏离提醒</string>
+    <string name="alert_road_lanes_detail">车速达到 60 公里/小时后，车轮压线就会提醒；打开转向灯时不会提醒</string>
+    <string name="alert_road_moved_off">前车起步</string>
+    <string name="alert_road_moved_off_detail">堵车停下时：前方车辆驶离会用一句话提醒</string>
+    <string name="alert_speak_road_detail">跟车过近和前车起步会朗读出来。前方车辆和车道偏离始终会提示音。</string>
+    <string name="road_warn_collision">刹车，前方有车</string>
+    <string name="road_warn_lane_left">注意左侧标线</string>
+    <string name="road_warn_lane_right">注意右侧标线</string>
+    <string name="road_warn_close">距离过近</string>
+    <string name="road_warn_moved_off">车辆开始移动</string>
+    <string name="road_say_close">请保持车距</string>
+    <string name="road_say_moved_off">前方车流已经开始移动</string>
+</resources>

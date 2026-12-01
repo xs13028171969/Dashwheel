@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Experimental advanced readings (PidExplorer.kt, PidExplorerDialog.kt) -->
+    <string name="explore_title">高级读数</string>
+    <string name="explore_settings_detail">实验性：碳载量等，由 AI 提议并由车辆确认</string>
+    <string name="explore_soot_load">碳载量</string>
+    <string name="explore_dpf_temp">滤清器温度</string>
+    <string name="explore_dpf_pressure">滤清器压差</string>
+    <string name="explore_regen">再生</string>
+    <string name="explore_km_since_regen">距上次再生</string>
+    <string name="explore_additive">添加剂余量</string>
+    <string name="explore_oil_temp">机油温度</string>
+    <string name="explore_explanation">实验性：AI 会提议该车自己的诊断请求，并保留车辆以合理、稳定数值作答的那些。被保留的读数仍有可能不准确。</string>
+    <string name="explore_search">用 AI 搜索</string>
+    <string name="explore_searching">正在尝试这些请求… %1$d 秒</string>
+    <string name="explore_verified">已确认的读数</string>
+    <string name="explore_none_verified">还没有。请在发动机运转时连接适配器，然后搜索。</string>
+    <string name="explore_results">已尝试</string>
+    <string name="explore_forget">全部重置</string>
+    <string name="explore_v_no_answer">无应答</string>
+    <string name="explore_v_refused">被拒绝</string>
+    <string name="explore_v_unreadable">无法读取</string>
+    <string name="explore_v_implausible">不合理</string>
+    <string name="explore_v_unstable">不稳定</string>
+    <string name="explore_v_ok">已确认</string>
+    <string name="explore_silent">适配器没有回应</string>
+    <string name="explore_not_in_demo">演示模式下不可用</string>
+    <string name="explore_nothing_found">没有得到确认。这辆车可能只向维修厂设备提供这些数据。</string>
+    <string name="explore_source_standard">标准</string>
+    <string name="explore_source_ai">AI</string>
+    <string name="explore_regen_yes">正在再生</string>
+    <string name="explore_regen_no">未在再生</string>
+    <string name="explore_soot_status">碳载量 %1$d %%</string>
+</resources>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paper skin -->
+    <string name="paper_map">地图</string>
+    <string name="paper_map_cd">打开地图</string>
+    <string name="paper_music">音乐</string>
+    <string name="paper_music_cd">打开音乐播放器</string>
+    <string name="paper_phone">电话</string>
+    <string name="paper_phone_cd">打开电话</string>
+    <string name="paper_talk">说话</string>
+    <string name="paper_talk_cd">与助手对话</string>
+    <string name="paper_refreshed">已于 %1$s 刷新</string>
+    <string name="paper_arrival">到达</string>
+    <string name="paper_speed">车速</string>
+    <string name="paper_limit">限速 %1$d</string>
+    <string name="paper_limit_label">限速</string>
+    <string name="paper_rain_next">未来 %1$d 小时有雨</string>
+    <string name="paper_dry_next">未来 %1$d 小时无雨</string>
+    <string name="paper_rain_from">从 %1$s 开始</string>
+    <string name="paper_rain_until">直到 %1$s</string>
+    <string name="paper_coolant">冷却液</string>
+    <string name="paper_battery">蓄电池</string>
+    <string name="paper_revs">转速</string>
+    <string name="paper_rpm">转/分</string>
+    <string name="paper_load">负荷</string>
+    <string name="paper_intake">进气</string>
+    <string name="paper_range">续航</string>
+    <string name="paper_fuel">燃油</string>
+    <string name="paper_litres">升</string>
+    <string name="paper_prev">上一首</string>
+    <string name="paper_play">播放</string>
+    <string name="paper_pause">暂停</string>
+    <string name="paper_next">下一首</string>
+    <string name="paper_no_route">没有路线</string>
+    <string name="paper_edit">编辑</string>
+    <string name="paper_connect">连接</string>
+    <string name="paper_launch_bar_empty">用编辑来添加应用</string>
+</resources>

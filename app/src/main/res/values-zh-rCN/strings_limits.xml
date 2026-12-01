@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings, Driving, Speed limits on the unit: the roads kept for when no map data server answers (SpeedLimitStore.kt). -->
+    <string name="limits_kept_title">本机上的限速</string>
+    <string name="limits_kept_row_detail">在地图数据服务器不可用时使用</string>
+    <string name="limits_kept_explanation">你行驶过的道路限速会保存在本机；若在这里请求车辆周围的区域，也会保存下来。当地图数据服务器无响应时，图块和语音提醒会改用这些数据。区域数据每月会重新读取一次。</string>
+    <string name="limits_kept_radius">车辆周围区域</string>
+    <string name="limits_kept_download">下载</string>
+    <string name="limits_kept_downloading">正在下载 %1$d%%</string>
+    <string name="limits_kept_failed">没有地图数据服务器响应。请稍后再试。</string>
+    <string name="limits_kept_no_position">还不知道车辆位置。</string>
+    <string name="limits_kept_section">已保存在本机</string>
+    <string name="limits_kept_no_area">还没有区域数据</string>
+    <plurals name="limits_kept_roads">
+        <item quantity="other">%d 条道路</item>
+    </plurals>
+</resources>

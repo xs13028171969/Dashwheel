@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Simple skin -->
+    <string name="skin_simple_talk">说话</string>
+    <string name="skin_simple_talk_cd">与助手对话</string>
+    <string name="skin_simple_doors_closed">车门已关</string>
+    <string name="skin_simple_fuel_chip">燃油 %1$d %% · %2$s</string>
+    <string name="skin_simple_fuel_chip_short">燃油 %1$d %%</string>
+    <string name="skin_simple_speed_limit_cd">限速 %1$d</string>
+    <string name="skin_simple_no_signal_connect">没有信号。点一下连接 OBD</string>
+    <string name="skin_simple_car_cd">你的车</string>
+    <string name="skin_simple_car_open_cd">你的车，有车门开着</string>
+    <string name="skin_simple_launch_bar_empty">还没有应用。点铅笔图标来添加。</string>
+</resources>

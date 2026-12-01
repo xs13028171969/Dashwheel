@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Canvas theme (CanvasSkin.kt): the journey line and its glass tiles. -->
+    <string name="canvas_rain">下雨</string>
+    <string name="canvas_rain_stops">雨停</string>
+    <string name="canvas_break">休息</string>
+    <string name="canvas_sunset">日落</string>
+    <string name="canvas_fuel_left">剩余燃油可行驶 %1$d 公里</string>
+    <string name="canvas_rain_from">降雨开始于 %1$s</string>
+    <string name="canvas_rain_until">降雨持续到 %1$s</string>
+    <string name="canvas_tab_map">地图</string>
+    <string name="canvas_tab_media">媒体</string>
+    <string name="canvas_tab_car">车辆</string>
+    <string name="canvas_tab_info">信息</string>
+    <string name="canvas_tab_trip">行程</string>
+    <string name="canvas_tab_phone">手机</string>
+    <string name="canvas_tab_weather">天气</string>
+    <string name="canvas_tab_service">保养</string>
+    <string name="canvas_when_parked">驻车</string>
+    <string name="canvas_when_driving">行驶中</string>
+    <string name="canvas_when_fault">发动机故障</string>
+    <string name="canvas_when_navigating">导航中</string>
+    <string name="canvas_when_low_fuel">油量偏低</string>
+    <string name="canvas_tab_add">添加</string>
+    <string name="canvas_tab_remove">移除仪表盘</string>
+    <string name="canvas_tab_done">完成</string>
+    <string name="canvas_tab_name">名称</string>
+    <string name="canvas_tab_when">在以下情况自动显示</string>
+    <string name="canvas_tab_when_hint">驻车是指行驶结束后停稳 2 分钟，不会在刚启动时触发。再点一次已选中的项即可关闭。</string>
+    <string name="canvas_map_title">在仪表盘下方</string>
+    <string name="canvas_map_builtin">内置地图</string>
+    <string name="canvas_map_builtin_hint">Dashwheel 自带的地图，可滑动切换仪表盘。</string>
+    <string name="canvas_map_app_hint">该应用在图块下方运行，并接收图块未处理的所有触摸。侧栏中的标签页用来代替滑动：长按可命名。</string>
+    <string name="canvas_bar_add_title">添加到栏</string>
+    <string name="canvas_bar_add_dashboard">仪表盘</string>
+    <string name="canvas_bar_add_dashboard_detail">一组新的小组件，带有自己的名称和位置。</string>
+    <string name="canvas_bar_add_dashboard_short">添加仪表盘</string>
+    <string name="canvas_bar_add_app">应用</string>
+    <string name="canvas_bar_add_app_detail">点一下即可打开。它的图标位于各仪表盘下方。</string>
+    <string name="canvas_bar_add_app_short">添加应用</string>
+    <string name="canvas_tab_new">新建仪表盘</string>
+    <string name="canvas_tab_place">在栏中的位置</string>
+    <string name="canvas_tab_where">放置位置</string>
+    <string name="canvas_tab_create">创建</string>
+    <string name="canvas_bar_app_remove">从栏中移除</string>
+    <string name="canvas_tab_engine">发动机</string>
+    <string name="canvas_tab_checks">检查项</string>
+    <string name="canvas_tab_eco">经济</string>
+    <string name="canvas_when_taken">%1$s：现已用于 %2$s</string>
+    <string name="canvas_when_take_title">要从 %2$s 取走 %1$s 吗？</string>
+    <string name="canvas_when_take_body">它将不再在那里自动显示。</string>
+    <string name="canvas_when_take">取走</string>
+</resources>
